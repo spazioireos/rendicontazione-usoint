@@ -150,7 +150,7 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   /* ===== 4. Dipendenti: le pastiglie nel Tabellone di novembre ===== */
   dip = await apriDip(ctx);
   const P1 = await pastiglie(dip);
-  chk('B10-13', 'timesheets W1 (si)', 'Dipendenti · ROSSI', 'pastiglia', '«📨 Chiede ferie/permessi a completamento»', P1['ROSSI MARIO'], P1['ROSSI MARIO'] === '📨 Chiede ferie/permessi a completamento');
+  chk('B10-13', 'timesheets W1 (si)', 'Dipendenti · ROSSI', 'pastiglia', '«+ Chiede ferie/permessi a completamento» (ver212: + blu elettrico al posto della busta)', P1['ROSSI MARIO'], P1['ROSSI MARIO'] === '+ Chiede ferie/permessi a completamento');
   chk('B10-14', 'timesheets W2 (no)', 'Dipendenti · BIANCHI', 'pastiglia', '«Lascia così»', P1['BIANCHI ANNA'], P1['BIANCHI ANNA'] === 'Lascia così');
   chk('B10-15', 'timesheets W3 (non chiuso)', 'Dipendenti · VERDI', 'pastiglia', '«Mese non ancora chiuso in Fogli ore»', P1['VERDI LUCA'], P1['VERDI LUCA'] === 'Mese non ancora chiuso in Fogli ore');
   chk('B10-16', 'timesheets W9 (esterno)', 'Dipendenti', 'l\'esterno non compare nel Tabellone', 'nessuna scheda ESTERNI PIA', JSON.stringify(Object.keys(P1)), !('ESTERNI PIA' in P1));

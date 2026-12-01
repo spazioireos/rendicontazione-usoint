@@ -45,7 +45,7 @@ const vis = a => a.map((x, i) => x ? M[i] + ':' + x : '').filter(Boolean).join('
   await K.colScheda(col, "FERRARE' LUCA"); ts = await K.colTS(col);
   chk('B4-05', 'Fogli ore (FERRARÈ LUCA + FERRARE\' LUCA)', 'Collaboratori', 'omonimi per accento/apostrofo', 'TS ?', vis(ts), ts[0] === 'TS ?');
   await K.colScheda(col, 'BLU LINO'); ts = await K.colTS(col);
-  chk('B4-06', 'Fogli ore (normale 2 h + light 3 h, stesso nome)', 'Collaboratori · BLU LINO', 'normali + light sommati', 'Gen:TS 5', vis(ts), ts[0] === 'TS 5');
+  chk('B4-06', 'Fogli ore (normale 2 h + light 3 h, stesso nome)', 'Collaboratori · BLU LINO', 'account e riga light della stessa persona NON si sommano (Collaboratori rev 28, Christian 29/11/2026: «non devono sommarsi»): vale l\'account che ha ore', 'Gen:TS 2', vis(ts), ts[0] === 'TS 2');
   await K.colScheda(col, 'ZETA SENZACONTO'); ts = await K.colTS(col);
   chk('B4-07', '—', 'Collaboratori · ZETA SENZACONTO', 'nessun abbinamento', '(nessuno)', vis(ts), ts.every(x => !x));
   /* le celle non vengono toccate */

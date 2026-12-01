@@ -227,3 +227,15 @@ di spalmatura col costo del mese (125 € contro i 100 € della ver157). **14/0
 - `uso-ver161.cjs` (ver161): vincolato, spesa in un anno senza budget e senza riporto → ⛔ sul personale e sui beni; libero, anno senza spesa e anno
   coperto dal riporto → nessun ⛔ (confronto con la ver160 in `/uso160/`).
 - `uso-ver160b.cjs` (ver160): stessa persona cessata su due voci, due subentranti dallo stesso giorno: ognuna trova il subentrante della sua voce.
+
+## Collaudo integrato del 01/12/2026 (Fogli ore rev 27 e Dipendenti ver212 sul ramo; Collaboratori rev 28, USOINT ver162, integrata rev 8 come su `main`)
+
+| Livello | Batterie | Esito |
+|---|---|---|
+| A | Fogli ore `fo-a01`…`a07`, `fo-rev22/23/25/26/27`, `fo-audit-a/b/tour`, `vfa-unit`, `vfa-e2e` | 469/469 |
+| A | Collaboratori `col-a01-*`, `col-rev21/22/25/26/27/28` | 352 superati + 1 non verificato (X04 Drive) + 1 informativo |
+| A | Dipendenti `a01`…`a08`, `ver187`, `ver203/204/206/208/209/210/211` | 428/428 (a07 e ver211 con attese aggiornate) |
+| A | USOINT `uso-a01-*`, `uso-cess`, `uso-ver156…162`, `uso-ver158b`, `int-a01-integrata` | 369/369 |
+| B | `ic-01-b1`…`b10`, `ic-02-b8b` | 166 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15, coperto da b2b) |
+
+⚠️ Attese aggiornate, non aggirate: `ic-01-b10` B10-13 (la pastiglia ha il «+» blu elettrico dalla ver212) e `ic-01-b4` B4-06 (account e riga light della stessa persona non si sommano dalla rev 28 di Collaboratori: «non devono sommarsi»).
