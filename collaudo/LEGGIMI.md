@@ -239,3 +239,16 @@ di spalmatura col costo del mese (125 € contro i 100 € della ver157). **14/0
 | B | `ic-01-b1`…`b10`, `ic-02-b8b` | 166 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15, coperto da b2b) |
 
 ⚠️ Attese aggiornate, non aggirate: `ic-01-b10` B10-13 (la pastiglia ha il «+» blu elettrico dalla ver212) e `ic-01-b4` B4-06 (account e riga light della stessa persona non si sommano dalla rev 28 di Collaboratori: «non devono sommarsi»).
+
+## Collaudo integrato del 02/12/2026 (versioni su `main`: Fogli ore rev 28 · Collaboratori rev 28 · Dipendenti ver221 · USOINT ver162 · integrata rev 8)
+
+| Livello | Batterie | Esito |
+|---|---|---|
+| A | Fogli ore 21 script (`fo-a01`…`a07`, `fo-rev18…28`, `fo-audit-a/b/tour`, `vfa-unit`, `vfa-e2e`) | 556/556 |
+| A | Collaboratori `col-a01-*`, `col-rev21/22/25/26/27/28` | 352 superati + 1 non verificato (X04 Drive) + 1 informativo |
+| A | Dipendenti 25 script (`a01`…`a08`, `ver187`, `ver203…221`) | 0 falliti (ver209 S06 e ver216 V09 riallineate alle ver217/ver221) |
+| A | USOINT 31 script (`uso-a01-*`, `uso-cess`, `uso-ver139…162`, `uso-ver158b/159b/160b`) + `int-a01-integrata` banco e LIVE | 0 falliti · 20/0 · 20/0 |
+| B | `ic-01-b1`…`b10`, `ic-02-b8b` | 165 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15, coperto da b2b) |
+| Regole | `test-regole.mjs` su pubblicate e su `regole-29nov26.rules`; `audit-regole.mjs` | 60/60 · 60/60 · 19/19 come atteso |
+
+Dati veri (nello scratchpad, mai qui): Dipendenti ver221 contro ver211 sui backup del 19/11 (217 schede) e del 28/11 (220 schede): C, Risultato, Tetto, TS, «Da inserire a cedolino», costo orario e `cedOre` identici. Pages identico byte per byte a `main` per le cinque pagine.
