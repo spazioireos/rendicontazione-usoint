@@ -84,6 +84,14 @@ stessa app.** In USOINT e Dipendenti il numero finisce anche nei nomi dei file e
 
 ## 5. Lavori fatti e attivi
 
+### 5.0-sedecies COLLAUDO INTEGRATO DEL 03/12/2026 — Fogli ore rev 30 · Collaboratori rev 28 · Dipendenti ver224 · USOINT ver162 · integrata rev 9 · Anagrafiche rev 2
+Livello A: Fogli ore 602/602 · Collaboratori 352 + 1 non verificato (Drive) + 1 informativo · Dipendenti 656/656 · USOINT 553/553 ·
+integrata 22/0 · Anagrafiche 40/0. Livello B: 179 superati, 0 falliti, 2 parziali noti (B1-10, B4-09: le pagine aperte non si
+aggiornano da sole), 1 non verificato (B2-15, coperto dalle regole vere). Prova nuova `ic-03-b11-anagrafiche` (Dipendenti e
+Collaboratori → Anagrafiche con i dati prodotti dalle app vere) 14/0 su 3 cicli. Regole pubblicate 03dic26: 60/60, 12/0, 19/19.
+Nessuna anomalia nuova nelle app; corrette due cose del collaudo (B2b sulle regole vere di oggi) e due righe vecchie di questo file
+(§12.2, §13). Dettagli in `collaudo/LEGGIMI.md`.
+
 ### 5.0-quindecies CHIUSURA OBBLIGATORIA DEL MESE E DOMANDA FERIE/PERMESSI — Fogli ore rev 19 · Dipendenti ver187 (19/11/2026; su `main` dal 20/11/2026; scelta «A»: partenza da novembre 2026, ottobre non chiesto)
 
 Decisioni di Christian: la domanda è solo la sua frase, senza numeri; chiusura obbligatoria per tutti (A1), la domanda solo ai
@@ -2882,6 +2890,10 @@ codici in `CODICI`/`CODE_SET`). Totale mese = `totOfRec(rec,y,m)`.
    servono.
 2. **Abbinamento solo per nome**: non c'è un codice fiscale condiviso; i nomi devono essere scritti
    uguali (maiuscole e spazi non contano). Dove differiscono, l'abbinamento salta **in silenzio**.
+   ⚠️ **Aggiornato il 03/12/2026 (collaudo integrato)**: Dipendenti ↔ Fogli ore usa l'account agganciato (`dp.foUid`, ver158);
+   Dipendenti ↔ USOINT il codice operatore (`usoint-codici`, ver136); accenti e apostrofo finale si equivalgono (ver130/149);
+   omonimi e nomi non trovati sono **segnalati**, non più silenziosi. Collaboratori ↔ Fogli ore resta per nome («TS ?» sugli
+   omonimi). Il codice fiscale condiviso c'è ora in **Anagrafiche** (Fase 1); le Fasi 2-3 (lettura da lì) sono da fare.
 3. **Sicurezza del progetto degli esterni — VERIFICATA e RISOLTA il 30/10/2026**: la
    registrazione è aperta e i dati stanno in collection globali, quindi tutto dipende dalle
    regole Firestore. Le regole fino a quel giorno avevano **due falle dimostrate** con
@@ -2933,7 +2945,7 @@ codici in `CODICI`/`CODE_SET`). Totale mese = `totOfRec(rec,y,m)`.
 
 ## 13. Prossimi passi
 
-1. **Provare USOINT** (ramo) → al "porta su main" diventa attiva.
+1. **Provare USOINT** (ramo) → al "porta su main" diventa attiva.  ⚠️ *Superato: USOINT è su `main` e online da tempo. Prossimi passi veri: vedi il collaudo integrato del 03/12/2026 in `collaudo/LEGGIMI.md`.*
 2. Eventuale **login unico** su tutte le app (rimandato, §10).
 3. Eventuale verifica delle **regole di sicurezza Firestore** dell'app degli esterni.
 

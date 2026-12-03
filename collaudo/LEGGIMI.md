@@ -260,3 +260,19 @@ backup scritti a mano): email cambiata in ANAGRAFICA di Dipendenti e salvata col
 (⬇ Backup) → trasferito (stesso CF = una scheda sola con dip e col, dato diverso fra «da controllare», atti esclusi); seconda modifica in
 Dipendenti → ritrasferimento senza doppioni, il valore diverso va «da controllare»; nessuna scrittura fuori da `anagrafiche`;
 archivio di Collaboratori intatto; pulsante «Anagrafiche» della pagina integrata su `/anag/?v=…`; 0 errori. Banco comune 8340. **14/0**.
+
+## Collaudo integrato del 03/12/2026 (versioni su `main` = ramo = online: Fogli ore rev 30 · Collaboratori rev 28 · Dipendenti ver224 · USOINT ver162 · integrata rev 9 · Anagrafiche rev 2)
+
+| Livello | Batterie | Esito |
+|---|---|---|
+| A | Fogli ore 23 script (`fo-a01`…`a07`, `fo-rev18…30`, `fo-audit-a/b/tour`, `vfa-unit`, `vfa-e2e`) | 602/602 |
+| A | Collaboratori 14 script (`col-a01-*`, `col-rev21/22/25/26/27/28`) | 352 superati + 1 non verificato (X04 Drive) + 1 informativo |
+| A | Dipendenti 28 script (`a01`…`a08`, `ver187`, `ver203…224`) | 656/656 |
+| A | USOINT 30 script (`uso-a01-*`, `uso-cess`, `uso-ver139…162`, `uso-ver158b/159b/160b`) + `int-a01-integrata` | 553/553 · 22/0 |
+| A | Anagrafiche `fa-fase1` | 40/0 |
+| B | `ic-01-b1`…`b10`, `ic-02-b8b`, `ic-03-b11` (nuovo, 3 cicli 14/0) | 179 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15, coperto da b2b) |
+| Regole | `test-regole.mjs`, `test-anagrafiche.mjs`, `audit-regole.mjs` su `regole-03dic26.rules` (pubblicate) | 60/60 · 12/0 · 19/19 come atteso |
+
+⚠️ `ic-01-b2b` provava ancora le regole del 03/11: ora prova `regole-03dic26.rules` (quelle pubblicate), `RULES=<file>` per un altro testo:
+**aggiornata, non aggirata** (16/0). Pages identico byte per byte a `main` per le sei pagine. Non verificati: Firebase vero, telefono vero,
+Safari/iOS.
