@@ -9,7 +9,7 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 9 · 03dic26`, online dal 03/12/2026: «Nu\*») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 9 · 03dic26`, su `main` e online dal 03/12/2026: «Nu\*», «Main e correggi») nella barra.
   🟨 **rev 9 (03/12/2026, Christian: «Chiamalo solo Anagrafiche», poi «Nu\* però l'intestazione sia color ambra e scritte in viola melanzana grassetto. Le linguette stiano su una sola riga»)**:
   quinto pulsante **«🪪 Anagrafiche»** (apre `https://spazioireos.github.io/anagrafiche/`, il Foglio anagrafiche); barra **ambra** `#fbbf24` con titolo, targhetta e
   pulsanti in **viola melanzana** `#4a1942` grassetto (pulsante acceso bianco col bordo melanzana); i pulsanti stanno su **una sola riga**: sul computer
@@ -40,11 +40,11 @@ USOINT sta per **"uso interno"**.
   Layout a colonna con flexbox e **nessuna altezza fissa**: la barra si adatta da sé se i
   pulsanti vanno a capo (con altezza fissa, su tablet la seconda riga di pulsanti finiva
   nascosta sotto l app).
-- 🌐 **ATTENZIONE: il sito pubblico di QUESTO repository (USOINT e pagina integrata) è pubblicato dal RAMO DI LAVORO
-  `claude/integrated-app-feasibility-8d1wg0`, non da `main`** (misurato il 27/11/2026 dalle esecuzioni «pages build and deployment»:
-  le ultime 100 su `main` si fermano al 28/10/2026, da lì in poi tutte dal ramo). Quindi **ogni push sul ramo va online subito**, anche
-  un'anteprima. Le altre tre app pubblicano da `main`. Finché la sorgente di Pages non torna su `main` (lo cambia Christian: Settings →
-  Pages → Branch), **non spingere sul ramo un `index.html` non approvato**: tenerlo in locale o su un altro ramo fino al Nu\*.
+- 🌐 **Il sito pubblico di QUESTO repository (USOINT e pagina integrata) si pubblica da `main`** (verificato il 03/12/2026 dalle esecuzioni
+  «pages build and deployment»: l'ultima è da `main` il 02/12/2026, e i salvataggi del 03/12 sul ramo di lavoro non hanno fatto partire nessuna
+  pubblicazione). Dal 27/11 al 02/12/2026 si pubblicava invece dal ramo di lavoro `claude/integrated-app-feasibility-8d1wg0`: la sorgente l'ha
+  riportata su `main` Christian (Settings → Pages). Quindi, come nelle altre app, **sul ramo si lavora e si prova, online va solo ciò che arriva su
+  `main` col suo «main»/«Nu\*»**.
 - **Dati**: Firebase progetto `rendicontazione-usoint`, percorso `users/{uid}/kv/<chiave>`
   (specchio di localStorage). Chiavi: `usoint-idx`, `usoint-p-<id>`, `usoint-orelav`,
   `usoint-tariffe`, `usoint-simul`, **`usoint-codici`** (dalla ver136: codice operatore → riga).
