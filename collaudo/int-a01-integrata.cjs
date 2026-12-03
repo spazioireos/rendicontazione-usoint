@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
 const LIVE = process.argv[2] === 'live';
 const URL = LIVE ? 'https://spazioireos.github.io/rendicontazione-usoint/integrata/' : 'http://127.0.0.1:' + (process.env.PORTA || '8340') + '/integrata/index.html';
 const PRE = LIVE ? 'L' : 'B';
-const SEZ = LIVE ? [['btn-collaboratori', '/ore-e-importi-collaboratori/'], ['btn-dipendenti', '/ore-mensili-dipendenti/'], ['btn-rendicontazione', '/rendicontazione-usoint/?'], ['btn-fogliore', '/spazioireos-foglio-ore/']]
-  : [['btn-collaboratori', '/col/'], ['btn-dipendenti', '/dip/'], ['btn-rendicontazione', '/uso/'], ['btn-fogliore', '/fo/']];
+const SEZ = LIVE ? [['btn-collaboratori', '/ore-e-importi-collaboratori/'], ['btn-dipendenti', '/ore-mensili-dipendenti/'], ['btn-rendicontazione', '/rendicontazione-usoint/?'], ['btn-fogliore', '/spazioireos-foglio-ore/'], ['btn-anagrafiche', '/anagrafiche/']]
+  : [['btn-collaboratori', '/col/'], ['btn-dipendenti', '/dip/'], ['btn-rendicontazione', '/uso/'], ['btn-fogliore', '/fo/'], ['btn-anagrafiche', '/anag/']];
 let ok = 0, ko = 0;
 function c(id, f, a, e, cond) { const st = cond ? 'SUPERATO' : 'FALLITO'; cond ? ok++ : ko++; console.log((cond ? 'OK  ' : 'KO  ') + `${PRE}${id} | ${f} | atteso: ${a} | effettivo: ${String(e).slice(0, 200)} | ${st}`); }
 (async () => {
@@ -23,9 +23,11 @@ function c(id, f, a, e, cond) { const st = cond ? 'SUPERATO' : 'FALLITO'; cond ?
   const rev = await page.textContent('.rev');
   const REVI = (require('fs').readFileSync(__dirname + '/../integrata/index.html', 'utf8').match(/rev \d+ · \d{2}[a-z]{3}\d{2}/) || [''])[0];   /* si legge dal file: non invecchia */
   c('03', 'targhetta', REVI, rev, rev.indexOf(REVI) !== -1 && !!REVI);
-  c('04', 'quattro pulsanti', '4', await page.locator('nav.pulsanti .btn').count(), await page.locator('nav.pulsanti .btn').count() === 4);
+  c('04', 'cinque pulsanti (rev 9: + Anagrafiche)', '5', await page.locator('nav.pulsanti .btn').count(), await page.locator('nav.pulsanti .btn').count() === 5);
   const g = await page.evaluate(() => ({ barra: Math.round(document.querySelector('.barra').getBoundingClientRect().height), btn: Array.from(document.querySelectorAll('.btn')).map(x => Math.round(x.getBoundingClientRect().height)), rev: getComputedStyle(document.querySelector('.rev')).fontSize, tit: getComputedStyle(document.querySelector('.titolo')).fontSize, bf: getComputedStyle(document.querySelector('.btn')).fontSize, sw: document.documentElement.scrollWidth }));
-  c('05', 'barra a 1280px', '62px', g.barra, g.barra === 62);
+  c('05', 'barra a 1280px (rev 9: titolo sopra, pulsanti su una riga sotto)', '91px', g.barra, g.barra === 91);
+  const col = await page.evaluate(() => ({ bg: getComputedStyle(document.querySelector('.barra')).backgroundColor, t: getComputedStyle(document.querySelector('.titolo')).color, b: getComputedStyle(document.querySelector('.btn')).color, fw: getComputedStyle(document.querySelector('.btn')).fontWeight }));
+  c('05b', 'rev 9: barra ambra, scritte viola melanzana in grassetto', 'rgb(251, 191, 36) · rgb(74, 25, 66) · 800', JSON.stringify(col), col.bg === 'rgb(251, 191, 36)' && col.t === 'rgb(74, 25, 66)' && col.b === 'rgb(74, 25, 66)' && col.fw === '800');
   c('06', 'pulsanti alti 48px, scritta 16px, titolo 19px', '48 · 16px · 19px', g.btn.join(',') + ' · ' + g.bf + ' · ' + g.tit, g.btn.every(h => h === 48) && g.bf === '16px' && g.tit === '19px');
   c('07', 'targhetta della pagina: misura (rilievo 🟡 dell\'11/11)', 'misura', g.rev, true);
   // apertura iniziale: una sola richiesta del documento dell'app
@@ -43,17 +45,17 @@ function c(id, f, a, e, cond) { const st = cond ? 'SUPERATO' : 'FALLITO'; cond ?
     const att = await page.evaluate(id => document.getElementById(id).classList.contains('attivo') && document.querySelectorAll('.btn.attivo').length === 1, id);
     c('09-' + id, 'pulsante ' + id, 'apre ' + perc + ' con ?v=, una richiesta, pulsante attivo', src.replace(/^https?:\/\/[^/]+/, '') + ' · richieste ' + nuove.length + ' · attivo ' + att, src.includes(perc.replace('?', '')) && /[?&]v=\d+/.test(src) && (nuove.length === 1 || (id === 'btn-collaboratori' && nuove.length === 0)) && att);
   }
-  c('10', '?v= diverso a ogni apertura', '4 valori diversi', vs.join(','), new Set(vs.filter(Boolean)).size === vs.filter(Boolean).length && vs.filter(Boolean).length >= 3);
+  c('10', '?v= diverso a ogni apertura', 'valori diversi', vs.join(','), new Set(vs.filter(Boolean)).size === vs.filter(Boolean).length && vs.filter(Boolean).length >= 3);
   const srcPrima = await page.getAttribute('#app', 'src'); const n1 = docs.length;
-  await page.click('#btn-fogliore'); await page.waitForTimeout(800);
+  await page.click('#btn-anagrafiche'); await page.waitForTimeout(800);   /* rev 9: l'ultima sezione aperta dal giro è Anagrafiche */
   c('11', 'ripremere la sezione aperta', 'non ricarica (stesso src, nessuna richiesta)', ((await page.getAttribute('#app', 'src')) === srcPrima) + ' · ' + (docs.length - n1), (await page.getAttribute('#app', 'src')) === srcPrima && docs.length === n1);
-  c('12', 'titolo della scheda del browser', '«Spazio Ireos – Fogli ore»', await page.title(), (await page.title()) === 'Spazio Ireos – Fogli ore');
+  c('12', 'titolo della scheda del browser', '«Spazio Ireos – Anagrafiche»', await page.title(), (await page.title()) === 'Spazio Ireos – Anagrafiche');
   await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1000);
-  c('13', 'ricarica: riapre l\'ultima sezione', 'Fogli ore attivo', await page.evaluate(() => document.querySelector('.btn.attivo') && document.querySelector('.btn.attivo').id), await page.evaluate(() => document.querySelector('.btn.attivo') && document.querySelector('.btn.attivo').id) === 'btn-fogliore');
+  c('13', 'ricarica: riapre l\'ultima sezione', 'Anagrafiche attivo', await page.evaluate(() => document.querySelector('.btn.attivo') && document.querySelector('.btn.attivo').id), await page.evaluate(() => document.querySelector('.btn.attivo') && document.querySelector('.btn.attivo').id) === 'btn-anagrafiche');
   for (const w of [390, 768, 1700]) {
     await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(300);
-    const m = await page.evaluate(() => ({ barra: Math.round(document.querySelector('.barra').getBoundingClientRect().height), btn: Array.from(document.querySelectorAll('.btn')).map(x => Math.round(x.getBoundingClientRect().height)), sw: document.documentElement.scrollWidth, iw: innerWidth, area: Math.round(document.querySelector('.area').getBoundingClientRect().bottom), vh: innerHeight, frame: Math.round(document.getElementById('app').getBoundingClientRect().height) }));
-    c('14-' + w, 'a ' + w + 'px', 'niente scorrimento laterale, pulsanti ≥ 46, iframe fino in fondo', 'barra ' + m.barra + ' · pulsanti ' + m.btn.join(',') + ' · ' + m.sw + ' su ' + m.iw + ' · area fino a ' + m.area + '/' + m.vh, m.sw <= m.iw && m.btn.every(h => h >= 46) && m.area === m.vh && m.frame > 300);
+    const m = await page.evaluate(() => ({ barra: Math.round(document.querySelector('.barra').getBoundingClientRect().height), btn: Array.from(document.querySelectorAll('.btn')).map(x => Math.round(x.getBoundingClientRect().height)), sw: document.documentElement.scrollWidth, righe: new Set(Array.from(document.querySelectorAll('.pulsanti .btn')).map(x => Math.round(x.getBoundingClientRect().top))).size, iw: innerWidth, area: Math.round(document.querySelector('.area').getBoundingClientRect().bottom), vh: innerHeight, frame: Math.round(document.getElementById('app').getBoundingClientRect().height) }));
+    c('14-' + w, 'a ' + w + 'px', 'niente scorrimento laterale, pulsanti ≥ 46 su una riga, iframe fino in fondo', 'barra ' + m.barra + ' · pulsanti ' + m.btn.join(',') + ' · righe ' + m.righe + ' · ' + m.sw + ' su ' + m.iw + ' · area fino a ' + m.area + '/' + m.vh, m.sw <= m.iw && m.btn.every(h => h >= 46) && m.righe === 1 && m.area === m.vh && m.frame > 300);
   }
   c('15', 'errori di pagina (pagina integrata)', '0', errori.length + ' ' + errori.slice(0, 2).join('|'), errori.length === 0);
   console.log(`\n=== int-a01-integrata ${LIVE ? 'LIVE' : 'banco'}: ${ok} superati, ${ko} falliti ===`);

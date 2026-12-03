@@ -7,7 +7,8 @@
 #   col/       <- ore-e-importi-collaboratori/index.html
 #   dip/       <- ore-mensili-dipendenti/index.html          (con la finta Firebase: FB_READY resta vero)
 #   uso/       <- rendicontazione-usoint/index.html
-#   integrata/ <- rendicontazione-usoint/integrata/index.html (link live -> ../fo/ ../col/ ../dip/ ../uso/)
+#   anag/      <- anagrafiche/index.html (Foglio anagrafiche, dal 03/12/2026)
+#   integrata/ <- rendicontazione-usoint/integrata/index.html (link live -> ../fo/ ../col/ ../dip/ ../uso/ ../anag/)
 #   lib/       <- librerie npm + fakefb.js
 set -e
 QUI="$(cd "$(dirname "$0")" && pwd)"
@@ -16,6 +17,7 @@ BASE="$(cd "$QUI/../../.." && pwd)"          # cartella che contiene i quattro r
 B="$QUI/.banco"; N="$QUI/.strumenti/node_modules"
 FO="${FO_REPO:-$BASE/spazioireos-foglio-ore}"; COL="${COL_REPO:-$BASE/ore-e-importi-collaboratori}"
 DIP="${DIP_REPO:-$BASE/ore-mensili-dipendenti}"; USO="${USO_REPO:-$BASE/rendicontazione-usoint}"
+ANA="${ANA_REPO:-$BASE/anagrafiche}"
 
 if [ ! -f "$N/xlsx0201/dist/xlsx.full.min.js" ] || [ ! -d "$N/babel-7239" ]; then
   mkdir -p "$QUI/.strumenti"
@@ -25,7 +27,7 @@ if [ ! -f "$N/xlsx0201/dist/xlsx.full.min.js" ] || [ ! -d "$N/babel-7239" ]; the
      xlsx0201@https://cdn.sheetjs.com/xlsx-0.20.1/xlsx-0.20.1.tgz)
 fi
 
-mkdir -p "$B/lib" "$B/fo" "$B/col" "$B/dip" "$B/uso" "$B/integrata"
+mkdir -p "$B/lib" "$B/fo" "$B/col" "$B/dip" "$B/uso" "$B/integrata" "$B/anag"
 cp "$N/react/umd/react.production.min.js"            "$B/lib/react.js"
 cp "$N/react-dom/umd/react-dom.production.min.js"    "$B/lib/react-dom.js"
 cp "$N/@babel/standalone/babel.min.js"                "$B/lib/babel.js"          # Dipendenti (unpkg, ultima)
@@ -42,6 +44,7 @@ echo "fo:";        python3 "$QUI/localizza.py" "$FO/index.html"  "$B/fo/index.ht
 echo "col:";       python3 "$QUI/localizza.py" "$COL/index.html" "$B/col/index.html"
 echo "dip:";       python3 "$QUI/localizza.py" "$DIP/index.html" "$B/dip/index.html"
 echo "uso:";       python3 "$QUI/localizza.py" "$USO/index.html" "$B/uso/index.html"
+if [ -f "$ANA/index.html" ]; then echo "anag:"; python3 "$QUI/localizza.py" "$ANA/index.html" "$B/anag/index.html"; fi
 echo "integrata:"; python3 "$QUI/localizza.py" "$USO/integrata/index.html" "$B/integrata/index.html" --integrata
 cat > "$B/index.html" <<'EOF'
 <!doctype html><meta charset="utf-8"><title>Banco comune</title>

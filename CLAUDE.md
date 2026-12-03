@@ -9,7 +9,15 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 8 · 21nov26`, su `main` dal 21/11/2026: «Main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 9 · 03dic26`, online dal 03/12/2026: «Nu\*») nella barra.
+  🟨 **rev 9 (03/12/2026, Christian: «Chiamalo solo Anagrafiche», poi «Nu\* però l'intestazione sia color ambra e scritte in viola melanzana grassetto. Le linguette stiano su una sola riga»)**:
+  quinto pulsante **«🪪 Anagrafiche»** (apre `https://spazioireos.github.io/anagrafiche/`, il Foglio anagrafiche); barra **ambra** `#fbbf24` con titolo, targhetta e
+  pulsanti in **viola melanzana** `#4a1942` grassetto (pulsante acceso bianco col bordo melanzana); i pulsanti stanno su **una sola riga**: sul computer
+  sotto il titolo (barra 91px a 1280 e 1700), sul telefono la fila scorre di lato dentro la barra (112px a 390, prima 224) e il pulsante acceso si porta
+  in vista da solo (`segna`). Misure dei caratteri, altezze minime dei pulsanti, telaio senza altezze fisse e comportamento delle sezioni identici.
+  ⚠️ Dicitura «Anagrafiche» di Christian. **Provato**: `collaudo/int-a01-integrata.cjs` **22/0** (B04, B05, B11-B13 aggiornati al quinto pulsante; nuovi B05b e la
+  riga unica in B14), `ic-01-b5-integrata` 12/0. Il banco comune serve anche `anag/` (`prepara-comune.sh`, `localizza.py`).
+  Prima: `rev 8 · 21nov26` (su `main` dal 21/11/2026: «Main»).
   🔤 **rev 8 (21/11/2026, Christian: «5 sistema»)**: la targhetta passa da 12 a **12,5px** (§10.6). Nient'altro.
   🔄 **L'app arriva sempre fresca** (rev 5, 05/11/2026, scelta **A** di Christian dopo che aveva
   visto la ver90 quando su Pages c'era già la ver92). L'indirizzo dentro l'`iframe` era **sempre
