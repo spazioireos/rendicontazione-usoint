@@ -1,12 +1,13 @@
 // B2b — regole Firestore vere (emulatore ufficiale) sui passaggi FRA le app. SOLO DATI INVENTATI.
 // Avvia l'emulatore dal jar in ~/.cache/firebase/emulators con le regole in vigore
-// (spazioireos-foglio-ore/regole-firestore/regole-residui-03nov26.rules) e prova via REST con token non firmati.
+// (spazioireos-foglio-ore/regole-firestore/regole-03dic26.rules, pubblicate dal 03/12/2026; RULES=<file> per un altro testo)
+// e prova via REST con token non firmati.
 const { spawn } = require('child_process');
 const path = require('path'), os = require('os'), fs = require('fs');
 const K = require('./ic-01-comune.cjs');
 const PORT = process.env.EMU_PORT || '8096', PJ = 'demo-ic-interconn';
 const JAR = path.join(os.homedir(), '.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar');
-const RULES = path.join(__dirname, '../../../spazioireos-foglio-ore/regole-firestore/regole-residui-03nov26.rules');
+const RULES = path.join(__dirname, '../../../spazioireos-foglio-ore/regole-firestore/', process.env.RULES || 'regole-03dic26.rules');
 const B = 'http://127.0.0.1:' + PORT + '/v1/projects/' + PJ + '/databases/(default)/documents/';
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 function tok(uid, email) { const n = Math.floor(Date.now() / 1000); return b64({ alg: 'none', typ: 'JWT' }) + '.' + b64({ iss: 'https://securetoken.google.com/' + PJ, aud: PJ, auth_time: n, user_id: uid, sub: uid, iat: n, exp: n + 3600, email, email_verified: true, firebase: { identities: { email: [email] }, sign_in_provider: 'password' } }) + '.'; }
