@@ -252,3 +252,11 @@ di spalmatura col costo del mese (125 € contro i 100 € della ver157). **14/0
 | Regole | `test-regole.mjs` su pubblicate e su `regole-29nov26.rules`; `audit-regole.mjs` | 60/60 · 60/60 · 19/19 come atteso |
 
 Dati veri (nello scratchpad, mai qui): Dipendenti ver221 contro ver211 sui backup del 19/11 (217 schede) e del 28/11 (220 schede): C, Risultato, Tetto, TS, «Da inserire a cedolino», costo orario e `cedOre` identici. Pages identico byte per byte a `main` per le cinque pagine.
+
+## Prova nuova del 03/12/2026: `interconnessioni/ic-03-b11-anagrafiche.cjs`
+
+Dipendenti e Collaboratori → Anagrafiche con i dati **prodotti dalle app vere** (`fa-fase1.cjs` di Anagrafiche usa un documento e un
+backup scritti a mano): email cambiata in ANAGRAFICA di Dipendenti e salvata col 💾 → trasferita; backup scaricato da Collaboratori
+(⬇ Backup) → trasferito (stesso CF = una scheda sola con dip e col, dato diverso fra «da controllare», atti esclusi); seconda modifica in
+Dipendenti → ritrasferimento senza doppioni, il valore diverso va «da controllare»; nessuna scrittura fuori da `anagrafiche`;
+archivio di Collaboratori intatto; pulsante «Anagrafiche» della pagina integrata su `/anag/?v=…`; 0 errori. Banco comune 8340. **14/0**.
