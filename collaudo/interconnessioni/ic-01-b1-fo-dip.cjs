@@ -39,6 +39,8 @@ async function righeConfronto(page) {
     document.querySelectorAll('div').forEach(d => {
       const t = d.innerText || '';
       if (/^ℹ️ Confronto con "Fogli ore"/.test(t) && d.children.length < 12) { const m = t.match(/— ([^·]+?) ·/); if (m) out[m[1].trim()] = t.replace(/\s+/g, ' '); }
+      /* Dipendenti ver224: la riga è diventata il riquadro «📋 Totale ore mese da Fogli ore» (stessi numeri, più dettagli) */
+      if (/^📋 Totale ore mese da Fogli ore/.test(t) && d.classList.contains('fo-tot')) { const m = t.match(/— ([^\n]+)/); if (m) out[m[1].trim()] = t.replace(/\s+/g, ' '); }
       if (/^⚠️ Due persone con lo stesso nome/.test(t) && d.children.length < 12) { const m = t.match(/— ([^·]+?) ·/); if (m) out['OMON:' + m[1].trim()] = t.replace(/\s+/g, ' '); }
     });
     return out;
@@ -76,10 +78,10 @@ async function righeConfronto(page) {
   const dip = await K.pagina(ctx);
   await K.loginDip(dip);
   await K.dipMese(dip, 'Ott');
-  await K.aspettaTesto(dip, /Confronto con "Fogli ore"/, 15000);
+  await K.aspettaTesto(dip, /Confronto con "Fogli ore"|Totale ore mese da Fogli ore/, 15000);
   let r = await righeConfronto(dip);
   const rr = r['ROSSI MARIO'] || '';
-  chk('B1-03', 'Fogli ore', 'Dipendenti · Ott 2026', 'ore di ROSSI MARIO (2 servizi, formati 900/14.30/16h30/9)', '8,000 h', rr, /ore sul foglio ore: 8,000 h/.test(rr));
+  chk('B1-03', 'Fogli ore', 'Dipendenti · Ott 2026', 'ore di ROSSI MARIO (2 servizi, formati 900/14.30/16h30/9)', '8,000 h', rr, /(ore sul foglio ore|Ordinarie \+ indirette): 8,000 h/.test(rr));
   chk('B1-04', 'Fogli ore', 'Dipendenti · Ott 2026', 'assenza su 2 servizi contata una volta', 'FERIE 1 gg', rr, /FERIE 1 gg/.test(rr) && !/FERIE 2 gg/.test(rr));
   chk('B1-05', 'Fogli ore', 'Dipendenti · Ott 2026', 'totale discordante (Dipendenti 8 h celle = 5+3)', 'nessun «totale mese» (8 = 8)', rr, !/totale mese/.test(rr));
   const rf = r["FERRARE' LUCA"] || '';
@@ -100,7 +102,7 @@ async function righeConfronto(page) {
   const senzaRic = r['ROSSI MARIO'] || '';
   riga('B1-10', 'Fogli ore (modifica +2 h)', 'Dipendenti già aperto', 'propagazione cambiando mese e tornando', '10,000 h (oppure dichiarato che serve ricaricare)', senzaRic,
     /10,000 h/.test(senzaRic) ? 'SUPERATO' : 'PARZIALE');
-  await dip.reload(); await dip.waitForSelector('.app-header', { timeout: 40000 }); await K.dipMese(dip, 'Ott'); await K.aspettaTesto(dip, /Confronto con/, 15000); await K.attesa(800);
+  await dip.reload(); await dip.waitForSelector('.app-header', { timeout: 40000 }); await K.dipMese(dip, 'Ott'); await K.aspettaTesto(dip, /Confronto con|Totale ore mese da Fogli ore/, 15000); await K.attesa(800);
   r = await righeConfronto(dip);
   chk('B1-11', 'Fogli ore (modifica +2 h)', 'Dipendenti ricaricato', 'propagazione dopo ricarica', '10,000 h', r['ROSSI MARIO'] || '', /10,000 h/.test(r['ROSSI MARIO'] || ''));
 
@@ -117,7 +119,7 @@ async function righeConfronto(page) {
     fu['ROSSI MARIO'] === 'W1' && fu['BIANCHI PAOLO'] === 'W5' && fu["FERRARE' LUCA"] === 'W2' && !fu['VERDI ANNA'] && !fu['NERI CARLA']);
   if (!(fu['BIANCHI PAOLO'] === 'W5')) console.log('   dialogo aggancio: ' + dlgAgg.slice(0, 400));
   await dip.evaluate(p => { const u = window.__fakefb.get(p, 'users/W5'); window.__fakefb.seed(p, { 'users/W5': Object.assign({}, u, { cognome: 'BIANCHI-SERRA', nome: 'PAOLO', name: 'BIANCHI-SERRA PAOLO' }) }); }, FO);
-  await dip.reload(); await dip.waitForSelector('.app-header', { timeout: 40000 }); await K.dipMese(dip, 'Ott'); await K.aspettaTesto(dip, /Confronto con/, 15000); await K.attesa(800);
+  await dip.reload(); await dip.waitForSelector('.app-header', { timeout: 40000 }); await K.dipMese(dip, 'Ott'); await K.aspettaTesto(dip, /Confronto con|Totale ore mese da Fogli ore/, 15000); await K.attesa(800);
   r = await righeConfronto(dip);
   chk('B1-13', 'Fogli ore (BIANCHI rinominato BIANCHI-SERRA)', 'Dipendenti (foUid W5)', 'il legame regge al cambio di nome', 'riga BIANCHI PAOLO 5,000 h', r['BIANCHI PAOLO'] || '(nessuna riga)', /5,000 h/.test(r['BIANCHI PAOLO'] || ''));
 
