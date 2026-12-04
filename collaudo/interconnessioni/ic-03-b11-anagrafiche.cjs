@@ -104,6 +104,29 @@ const perNome = (o, n) => Object.values(o).filter(a => (a.cognome + ' ' + a.nome
   let tit = ''; try { const fr = ig.frames().find(f => /\/anag\//.test(f.url())); tit = fr ? await fr.title() : ''; } catch (e) {}
   chk('B11-12', 'Pagina integrata', 'Anagrafiche', 'pulsante «Anagrafiche»', 'iframe su /anag/?v=… con titolo «Anagrafiche»', src.replace(K.URL, '') + ' · ' + tit, /\/anag\/\?v=\d+/.test(src) && tit === 'Anagrafiche');
 
+  /* 8) Fasi 2 e 3 (Dipendenti ver226, Collaboratori rev 29): una modifica fatta in Anagrafiche arriva nelle due app, grigia */
+  await an.bringToFront();
+  await an.locator('.voce', { hasText: 'ROSSI MARIO' }).first().click(); await K.attesa(400);
+  await an.fill('[data-campo="email"]', 'mario.centrale@esempio.it'); await an.locator('[data-campo="email"]').dispatchEvent('change'); await K.attesa(300);
+  await an.click('#btnSalva'); await K.attesa(1000);
+  d = await anagDb(an);
+  chk('B11-14', 'Anagrafiche (💾)', 'Firestore anagrafiche', 'email cambiata nell\'archivio', 'mario.centrale@esempio.it', (perNome(d, 'ROSSI MARIO')[0] || {}).email, (perNome(d, 'ROSSI MARIO')[0] || {}).email === 'mario.centrale@esempio.it');
+  const nAnag = lo => lo.filter(o => /set|update|delete|batch/i.test(o.op) && /"?anagrafiche\//.test(JSON.stringify([o.path, o.data]))).length;
+  const nPrima = nAnag(await K.logOps(an));
+  await dip.bringToFront(); await dip.reload(); await dip.waitForSelector('.app-header', { timeout: 40000 }); await K.attesa(1500);
+  await dip.locator('.tabs .tab').nth(13).click(); await K.attesa(1200);
+  await dip.locator('.ana-wrap button').filter({ hasText: 'ROSSI MARIO' }).first().click(); await K.attesa(500);
+  const em2 = dip.locator('.ana-sheet .field').filter({ has: dip.locator('label', { hasText: /^Email$/ }) }).first().locator('input').first();
+  const boxD = (await dip.locator('.ana-cen-box').innerText().catch(() => '')).replace(/\s+/g, ' ');
+  chk('B11-15', 'Anagrafiche', 'Dipendenti (ANAGRAFICA)', 'Fase 2: email di Anagrafiche, grigia, riquadro', 'mario.centrale@esempio.it, casella spenta, «arrivano da Anagrafiche»', (await em2.inputValue()) + ' · ' + (await em2.isDisabled()) + ' · ' + boxD.slice(0, 60), (await em2.inputValue()) === 'mario.centrale@esempio.it' && (await em2.isDisabled()) && /arrivano da Anagrafiche/.test(boxD));
+  await col.bringToFront(); await K.colCollega(col); await K.attesa(1500);
+  await K.colScheda(col, 'BIANCHI ANNA'); await col.evaluate(() => { A.anagOpen = true; render(); }); await K.attesa(600);
+  const emC = await col.evaluate(() => { for (let i = 0; i < A.d.length; i++) if (A.d[i].name === 'BIANCHI ANNA') return [A.d[i].anag.email, A.d[i].anaId || '', A.d[i].anag.indDom].join(' · '); });
+  const boxC = (await col.locator('.ana-cen-box').innerText().catch(() => '')).replace(/\s+/g, ' ');
+  chk('B11-16', 'Anagrafiche', 'Collaboratori (ANAGRAFICA)', 'Fase 3: dati della scheda di Anagrafiche (email di Dipendenti, domicilio di Collaboratori)', 'anna@esempio.it · A… · VIA DUE 2 e «arrivano da Anagrafiche»', emC + ' · ' + boxC.slice(0, 60), /^anna@esempio\.it · A\w+ · VIA DUE 2$/.test(emC) && /arrivano da Anagrafiche/.test(boxC));
+  const nDopo = nAnag(await K.logOps(an));
+  chk('B11-17', 'Dipendenti / Collaboratori', 'Firestore anagrafiche', 'le due app leggono e basta', 'nessuna scrittura in anagrafiche mentre Dipendenti e Collaboratori leggono', nPrima + ' → ' + nDopo, nPrima > 0 && nDopo === nPrima);
+
   const err = pagine.flatMap(p => p.__errori);
   chk('B11-13', 'tutte', '—', 'errori di pagina', '0', err.length + ' ' + err.slice(0, 3).join(' | '), err.length === 0);
   K.riepilogo('ic-03-b11-anagrafiche');

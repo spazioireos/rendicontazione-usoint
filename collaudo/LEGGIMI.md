@@ -260,6 +260,9 @@ backup scritti a mano): email cambiata in ANAGRAFICA di Dipendenti e salvata col
 (⬇ Backup) → trasferito (stesso CF = una scheda sola con dip e col, dato diverso fra «da controllare», atti esclusi); seconda modifica in
 Dipendenti → ritrasferimento senza doppioni, il valore diverso va «da controllare»; nessuna scrittura fuori da `anagrafiche`;
 archivio di Collaboratori intatto; pulsante «Anagrafiche» della pagina integrata su `/anag/?v=…`; 0 errori. Banco comune 8340. **14/0**.
+**Dal 04/12/2026 (Fasi 2 e 3) 18 controlli**: un'email cambiata e salvata in Anagrafiche arriva in Dipendenti (ver226, dopo il ricaricamento) e in
+Collaboratori (rev 29, col «☁ Collega Fogli ore»), grigia e col riquadro «arrivano da Anagrafiche»; mentre le due app leggono, nessuna scrittura in
+`anagrafiche`. **18/0 su 3 giri.**
 
 ## Collaudo integrato del 03/12/2026 (versioni su `main` = ramo = online: Fogli ore rev 30 · Collaboratori rev 28 · Dipendenti ver224 · USOINT ver162 · integrata rev 9 · Anagrafiche rev 2)
 
