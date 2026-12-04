@@ -9,7 +9,7 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 10 · 04dic26`, sul ramo di lavoro in attesa del «Nu\*»; su `main` e online la `rev 9 · 03dic26`) nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 10 · 04dic26`, su `main` e online dal 04/12/2026, «Nu\* main»; prima la `rev 9 · 03dic26`) nella barra.
   🔤 **rev 10 (04/12/2026, Christian: «l'intestazione SPAZIO IREOS GESTIONALE INTEGRATO abbia i pulsanti a lato, sì da compattare tutto in una riga. usa il
   font LEELAWADEE»)**: titolo, targhetta e cinque pulsanti su **una riga** (barra 62px a 1280 e 1700, era 91); carattere `'Leelawadee UI', Leelawadee`
   (c'è solo su Windows; altrove resta Inter). Per farci stare tutto: fra 1100 e 1440px titolo 17px e pulsanti 15px, fino a 1300px titolo 16px; sotto 1100
