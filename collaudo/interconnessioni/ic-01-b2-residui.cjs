@@ -108,13 +108,15 @@ async function pubblica(dip) {
   await K.attesa(500);
   const confDel = dip.__dialoghi.slice(nDlg0).map(d => d.msg).join(' | ');
   riga('B2-12', 'Dipendenti (✕ massimale)', '—', 'il ✕ del massimale chiede conferma? (§10.1, osservazione)', 'conferma', confDel ? confDel.slice(0, 120) : 'nessuna conferma: tolto subito (solo in memoria, serve 💾)', confDel ? 'SUPERATO' : 'PARZIALE');
-  await K.dipSalva(dip);
+  await K.dipSalva(dip); await K.attesa(2500);
+  /* dalla ver225 di Dipendenti il 💾 ripubblica da solo: il residuo deve essere già tolto qui, senza premere 📤 */
+  const dbAuto = await K.dump(dip, FO);
   await K.dipMese(dip, 'Ott');
   dl = await pubblica(dip);
   const confT = dl.find(d => /Vuoi pubblicare|niente da pubblicare/.test(d)) || dl.join(' | ');
   const db3 = await K.dump(dip, FO);
-  chk('B2-13', 'Dipendenti (massimale tolto)', 'residui/W1', 'residuo cancellato, conferma lo dice', 'documento assente · «VIENE TOLTO il residuo»', 'doc: ' + JSON.stringify(db3['residui/W1'] || null) + ' · ' + confT.replace(/\n/g, ' ').slice(0, 200),
-    !db3['residui/W1'] && /TOLTO/.test(confT));
+  chk('B2-13', 'Dipendenti (massimale tolto + 💾)', 'residui/W1', 'residuo cancellato da solo al 💾 (ver225); il pulsante dopo non trova più niente da togliere', 'documento assente già dopo il 💾 e dopo il 📤', 'dopo il 💾: ' + JSON.stringify(dbAuto['residui/W1'] || null) + ' · dopo il 📤: ' + JSON.stringify(db3['residui/W1'] || null) + ' · ' + confT.replace(/\n/g, ' ').slice(0, 120),
+    !dbAuto['residui/W1'] && !db3['residui/W1']);
   await dip.close();
   await K.loginFO(fo, 'rossi@prova.it');
   pan = await pannelloFO(fo);
