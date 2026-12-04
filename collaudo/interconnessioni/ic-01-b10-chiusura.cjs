@@ -45,7 +45,7 @@ async function pastiglie(dip) {
   await dip.waitForFunction(() => document.querySelectorAll('.emp-head .chiu-pill').length >= 1, null, { timeout: 15000 }).catch(() => {});
   await K.attesa(500);
   return dip.evaluate(() => { const o = {}; document.querySelectorAll('.emp-card').forEach(c => { const n = c.querySelector('.emp-head .nome'); if (!n) return;
-    const p = c.querySelector('.emp-head .chiu-pill'); o[n.textContent.trim()] = p ? p.textContent.trim() : null; }); return o; });
+    const p = Array.from(c.querySelectorAll('.emp-head .chiu-pill')).map(x => x.textContent.trim()); o[n.textContent.trim()] = p.length ? p.join(' | ') : null;   /* ver227: lo stato e, se c'è, la risposta */ }); return o; });
 }
 async function pubblica(dip) {
   const n0 = dip.__dialoghi.length;
@@ -83,7 +83,7 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   chk('B10-00a', '—', 'Dipendenti', 'versione servita dal banco (letta dal file)', VD, targa, new RegExp(VD).test(targa));
   const P0 = await pastiglie(dip);
   chk('B10-01', 'Fogli ore (ore di novembre, mese aperto)', 'Dipendenti · Tabellone nov 2026', 'pastiglia PRIMA della chiusura', 'tutti e tre «Mese non ancora chiuso in Fogli ore»', JSON.stringify(P0),
-    ['ROSSI MARIO', 'BIANCHI ANNA', 'VERDI LUCA'].every(n => P0[n] === 'Mese non ancora chiuso in Fogli ore'));
+    ['ROSSI MARIO', 'BIANCHI ANNA', 'VERDI LUCA'].every(n => P0[n] === '✎ Foglio ore compilato · mese NON chiuso'));
   const dl = await pubblica(dip);
   const conf = (dl.find(d => /Vuoi/.test(d)) || '').replace(/\n/g, ' ');
   const esito = (dl.filter(d => /Pubblicati|Segnalati|Nessun residuo/.test(d) && !/Vuoi/.test(d)).join(' | ')).replace(/\n/g, ' ');
@@ -150,9 +150,9 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   /* ===== 4. Dipendenti: le pastiglie nel Tabellone di novembre ===== */
   dip = await apriDip(ctx);
   const P1 = await pastiglie(dip);
-  chk('B10-13', 'timesheets W1 (si)', 'Dipendenti · ROSSI', 'pastiglia', '«+ Chiede ferie/permessi a completamento» (ver212: + blu elettrico al posto della busta)', P1['ROSSI MARIO'], P1['ROSSI MARIO'] === '+ Chiede ferie/permessi a completamento');
-  chk('B10-14', 'timesheets W2 (no)', 'Dipendenti · BIANCHI', 'pastiglia', '«Lascia così»', P1['BIANCHI ANNA'], P1['BIANCHI ANNA'] === 'Lascia così');
-  chk('B10-15', 'timesheets W3 (non chiuso)', 'Dipendenti · VERDI', 'pastiglia', '«Mese non ancora chiuso in Fogli ore»', P1['VERDI LUCA'], P1['VERDI LUCA'] === 'Mese non ancora chiuso in Fogli ore');
+  chk('B10-13', 'timesheets W1 (si)', 'Dipendenti · ROSSI', 'pastiglia', 'ver227: «✔ Foglio ore compilato e chiuso» + «+ Chiede ferie/permessi a completamento»', P1['ROSSI MARIO'], P1['ROSSI MARIO'] === '✔ Foglio ore compilato e chiuso | + Chiede ferie/permessi a completamento');
+  chk('B10-14', 'timesheets W2 (no)', 'Dipendenti · BIANCHI', 'pastiglia', '«Lascia così»', P1['BIANCHI ANNA'], P1['BIANCHI ANNA'] === '✔ Foglio ore compilato e chiuso | Lascia così');
+  chk('B10-15', 'timesheets W3 (non chiuso)', 'Dipendenti · VERDI', 'pastiglia', '«Mese non ancora chiuso in Fogli ore»', P1['VERDI LUCA'], P1['VERDI LUCA'] === '✎ Foglio ore compilato · mese NON chiuso');
   chk('B10-16', 'timesheets W9 (esterno)', 'Dipendenti', 'l\'esterno non compare nel Tabellone', 'nessuna scheda ESTERNI PIA', JSON.stringify(Object.keys(P1)), !('ESTERNI PIA' in P1));
   await chiudiDip(dip);
 
@@ -173,7 +173,7 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   dip = await apriDip(ctx);
   const P2 = await pastiglie(dip);
   await chiudiDip(dip);
-  const coerente = vP ? P2['ROSSI MARIO'] === 'Mese non ancora chiuso in Fogli ore' : P2['ROSSI MARIO'] !== 'Mese non ancora chiuso in Fogli ore';
+  const coerente = vP ? P2['ROSSI MARIO'] === '✎ Foglio ore compilato · mese NON chiuso' : P2['ROSSI MARIO'] !== '✎ Foglio ore compilato · mese NON chiuso';
   riga('B10-18', 'Fogli ore admin (riaperto SOLO il servizio 0 di 2)', 'Fogli ore (ROSSI) e Dipendenti (ROSSI)', 'le due app dicono la stessa cosa sul mese a metà riaperto? (allineato dalla correzione di Dipendenti ver187)',
     'se Fogli ore ripresenta il riquadro, Dipendenti dovrebbe dire «non ancora chiuso»',
     'Fogli ore: riquadro=' + vP + ' domanda=' + domP + ' · Dipendenti: «' + P2['ROSSI MARIO'] + '»', coerente ? 'SUPERATO' : 'PARZIALE');
@@ -188,7 +188,7 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   dip = await apriDip(ctx);
   const P3 = await pastiglie(dip);
   chk('B10-20', 'timesheets W1 riaperti', 'Dipendenti · ROSSI', 'la pastiglia torna «non ancora chiuso»; le altre due invariate', 'ROSSI «Mese non ancora chiuso in Fogli ore» · BIANCHI «Lascia così» · VERDI «non ancora chiuso»', JSON.stringify(P3),
-    P3['ROSSI MARIO'] === 'Mese non ancora chiuso in Fogli ore' && P3['BIANCHI ANNA'] === 'Lascia così' && P3['VERDI LUCA'] === 'Mese non ancora chiuso in Fogli ore');
+    P3['ROSSI MARIO'] === '✎ Foglio ore compilato · mese NON chiuso' && P3['BIANCHI ANNA'] === '✔ Foglio ore compilato e chiuso | Lascia così' && P3['VERDI LUCA'] === '✎ Foglio ore compilato · mese NON chiuso');
   await chiudiDip(dip);
   await entraFO(fo, 'rossi@prova.it');
   tv = await testoVelo(fo);
