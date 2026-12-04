@@ -27,3 +27,10 @@ cartella privata del Drive «Dati collaudo Spazio Ireos»; si scarica nello scra
 - `reale-integrita.cjs <backup> <index>`: elenco e lavoro discordanti, annualità, ore non contate (fuori periodo, dopo la cessazione, prima del subentro), rendicontate > lavorate, trasferimenti e subentri a sé stessi.
 - `reale-e2e-reale.cjs <backup> <index>` (banco comune 8340): ogni lavoro aperto nell'app, riepilogo per anno e consuntivo contro il ricalcolo (comprese le rettifiche finAnno/rettFin).
 - `reale-prev.cjs <backup> <index>`: Previsto del Committente, somma degli anni contro il totale del progetto.
+
+## V Formule App del 04/12/2026 (ver162)
+
+- `reale-cons.cjs <backup> [index]`: per ogni lavoro, budget del personale contro euro assegnati dal motore di oggi (Σ iAlloc), euro
+  ricevuti/ceduti, speso e passaggi vecchi da convertire. **Sostituisce `reale-prev.cjs`**, che ricostruisce il Previsto con la formula di
+  prima della ver156 (ore × €/ora delle annualità) e senza le annualità automatiche della ver160: sui dati veri dà differenze che non sono
+  dell'app (le stesse righe tornano col motore di oggi e con `reale-e2e-reale.cjs`, 252/252).
