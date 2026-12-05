@@ -55,7 +55,7 @@ USOINT sta per **"uso interno"**.
   `usoint-tariffe`, `usoint-simul`, **`usoint-codici`** (dalla ver136: codice operatore → riga).
   Accesso mail+password.
 - **Numero di revisione**: costante `const VER` (riga ~67), mostrata in **tre punti** (Home,
-  scheda progetto, Riepilogo operatori). **Attuale: ver162 · 28nov26 — approvata da Christian e portata su `main` il 28/11/2026 («Nu\*»)** (prima su `main` la ver161, approvata il 28/11/2026: «Nu\* per mettere la ver161 online e su main») (prima su `main` la ver160, approvata il 28/11/2026 insieme alla ver159: «Nu\* per pubblicare ver159 e ver160 sul sito e su main») (prima su `main` la ver158, approvata il 28/11/2026: «Nu\* dalla ver154 alla ver158») (prima su `main` la ver153, approvata il 27/11/2026: «Nu\*», insieme alla ver152) (prima su `main` la ver151, approvata il 27/11/2026: «Lascia ver151 online») (prima su `main` la ver150, approvata il 27/11/2026: «Sì, main») (prima su `main` la ver149, approvata il 27/11/2026: «Nu\* e main», insieme alla ver148) (prima su `main` la ver147, approvata da Christian il 23/11/2026: «main») (prima su `main` la ver146, approvata da Christian il 23/11/2026: «main per ver146»; prima su `main` la ver145, approvata da Christian il 23/11/2026: «main»; prima su `main` la ver144, approvata da Christian il 22/11/2026: «Main»; prima su `main` la ver143, approvata da Christian il 21/11/2026: «Main»; prima la ver142). `VER` finisce anche nei
+  scheda progetto, Riepilogo operatori). **Attuale: ver163 · 04dic26 — approvata da Christian e portata su `main` il 05/12/2026 («Nu\*»)** (prima su `main` la ver162). Prima: **ver162 · 28nov26 — approvata da Christian e portata su `main` il 28/11/2026 («Nu\*»)** (prima su `main` la ver161, approvata il 28/11/2026: «Nu\* per mettere la ver161 online e su main») (prima su `main` la ver160, approvata il 28/11/2026 insieme alla ver159: «Nu\* per pubblicare ver159 e ver160 sul sito e su main») (prima su `main` la ver158, approvata il 28/11/2026: «Nu\* dalla ver154 alla ver158») (prima su `main` la ver153, approvata il 27/11/2026: «Nu\*», insieme alla ver152) (prima su `main` la ver151, approvata il 27/11/2026: «Lascia ver151 online») (prima su `main` la ver150, approvata il 27/11/2026: «Sì, main») (prima su `main` la ver149, approvata il 27/11/2026: «Nu\* e main», insieme alla ver148) (prima su `main` la ver147, approvata da Christian il 23/11/2026: «main») (prima su `main` la ver146, approvata da Christian il 23/11/2026: «main per ver146»; prima su `main` la ver145, approvata da Christian il 23/11/2026: «main»; prima su `main` la ver144, approvata da Christian il 22/11/2026: «Main»; prima su `main` la ver143, approvata da Christian il 21/11/2026: «Main»; prima la ver142). `VER` finisce anche nei
   nomi dei file esportati: incrementarla, non affiancarle un secondo numero.
 - **Strutture utili**: `usoint-orelav` = `{ [norm(nome)]: { [anno]: [12 numeri] } }` (ore
   lavorate, indice 0 = gennaio; `norm` = minuscolo, trim, spazi singoli).
@@ -102,6 +102,19 @@ USOINT sta per **"uso interno"**.
 - **Funzioni presenti**: import automatico (SOLA LETTURA) delle ore lavorate dal database dei
   Dipendenti tramite una **seconda app Firebase** chiamata "dip"; tabella compatta della scheda
   operatore (Lavorate | una colonna per progetto | Tot. rendicontate | Avanzo).
+- ⚠️ **ver163 (04/12/2026, proposta I1 del collaudo integrato del 04/12, Christian: «I1 e I3 ok, I2 no»; su `main` dal 05/12/2026: «Nu\*»)**: nella **Home**, sotto i due pulsanti, un
+  avviso giallo (classe `uso-avviso-lav`, componente `AvvisoLavorate`) quando Dipendenti è stato salvato (`cedOreAgg` del suo documento) **dopo**
+  l'ultimo aggiornamento delle ore lavorate fatto qui: «⚠️ Le ore lavorate di USOINT potrebbero essere vecchie. Dipendenti è stato salvato il … , dopo
+  l'ultimo aggiornamento delle ore lavorate fatto qui (il …). Apri il Riepilogo operatori: le ore si rileggono da sole; se sono cambiate premi 💾 Salva
+  ore lavorate.» col pulsante **«👥 Apri il Riepilogo operatori»**. L'ultimo aggiornamento è il marcatore **`uso-lav-dip`** (chiave di servizio di questo
+  browser, **fuori dal backup e dal cloud** come `uso-import-orig`; `lavDipLeggi`/`lavDipScrivi`): si scrive al **💾 Salva ore lavorate** e quando
+  l'import non trova niente da cambiare (ref `_cedAggRef`). Solo lettura del documento di Dipendenti con l'accesso «dip» già fatto (configurazione
+  `AVV_DIP_CFG`, copia di `_dipCfg`, che resta dentro `RiepilogoPersone`); senza accesso, senza `cedOreAgg` o con la lettura caduta: nessun avviso.
+  **Le ore non si salvano da sole** (decisione della ver132). ⚠️ Su un altro computer il marcatore non c'è: l'avviso compare finché non si apre il
+  Riepilogo una volta. ⚠️ Diciture nuove, scritte da Claude: l'avviso e il pulsante. **Provato**: `collaudo/uso-ver163.cjs` **22/0** (confronto con la ver162 in
+  `/uso162/`; 3 giri con ore cambiate, Dipendenti risalvato senza ore cambiate, senza accesso «dip», 390px). 🐞 Trovato dalla prova e corretto prima
+  del salvataggio: la prima stesura chiamava il marcatore come una variabile già esistente (`_dipAggRef`) e l'abbinamento delle persone si rompeva
+  (controllo H01b). Batteria USOINT e collegamenti rieseguiti a zero falliti.
 - 🗂️ **ver162 (28/11/2026, Christian: «2b» dopo l'esempio VERDI/ROSSI; su `main` dal 28/11/2026: «Nu\*»)**: le annualità vuote = totale sulla prima annualità
   (ver160) valgono anche per le righe **cessate** (personale e beni/servizi), purché non abbiano passato ore col sistema vecchio. Funzione nuova
   **`cessLibero(r, L)`**: vero se la riga non è cessata, oppure se non ha nessun `trasf` senza `eur` (trasferimento in ore registrato) e nessun'altra riga
