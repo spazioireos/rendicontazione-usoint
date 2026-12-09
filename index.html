@@ -235,7 +235,7 @@ function fbSync(uid){return fbDb.collection("users").doc(uid).collection("kv").g
 function fbPush(uid){var batch=fbDb.batch();var n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("usoint")===0){batch.set(fbDb.collection("users").doc(uid).collection("kv").doc(k),{v:localStorage.getItem(k)});n++}}if(n>0)return batch.commit().then(function(){return n});return Promise.resolve(0)}
 const MESI=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VER="ver167";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
+const VER="ver168";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
 function nomeFile(base,ext){var mm=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];var d=new Date();var o={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"2-digit",month:"numeric",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value})}catch(e){o={day:("0"+d.getDate()).slice(-2),month:String(d.getMonth()+1),year:String(d.getFullYear()).slice(-2),hour:("0"+d.getHours()).slice(-2),minute:("0"+d.getMinutes()).slice(-2)}}var gg=("0"+o.day).slice(-2),mmm=mm[(+o.month)-1]||"",aa=o.year,HH=("0"+o.hour).slice(-2),MM=("0"+o.minute).slice(-2);if(HH==="24")HH="00";return base+" "+gg+mmm+aa+" - "+VER+" - "+HH+"."+MM+"."+ext}
 function markSaved(ok){try{var t=document.getElementById("usoint-savetoast");if(!t){t=document.createElement("div");t.id="usoint-savetoast";t.style.cssText="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999999;background:#dc2626;color:#fff;padding:12px 20px;border-radius:10px;font-family:'Nunito','Segoe UI',sans-serif;font-weight:800;font-size:14px;line-height:1.35;box-shadow:0 6px 22px rgba(220,38,38,.5);max-width:92vw;text-align:center;cursor:pointer";t.onclick=function(){t.style.display="none"};document.body.appendChild(t)}if(ok){t.style.display="none"}else{t.textContent="⚠ SALVATAGGIO NON RIUSCITO — memoria piena o disattivata (es. navigazione privata). I dati NON sono stati salvati. (clic per chiudere)";t.style.display="block"}}catch(e){if(!ok){try{alert("SALVATAGGIO NON RIUSCITO: i dati NON sono stati salvati (memoria piena o navigazione privata).")}catch(_e){}}}return ok}
 const calcCY=(s,e)=>{if(!s||!e)return[];const sd=dLoc(s),ed=dLoc(e);if(isNaN(sd)||isNaN(ed)||ed<=sd)return[];const r=[];for(let y=sd.getFullYear();y<=ed.getFullYear();y++){const fm=y===sd.getFullYear()?sd.getMonth():0,lm=y===ed.getFullYear()?ed.getMonth():11,ms=[];for(let m=0;m<12;m++){ms.push({month:m,label:MESI[m],disabled:m<fm||m>lm})}r.push({year:y,months:ms,n:lm-fm+1,partial:(lm-fm+1)<12,fm:fm,lm:lm})}return r};
@@ -922,7 +922,7 @@ function PV({pid,onBack}){
       var F0=(f.oreT||0)*(f.eur||0);var Io=F0>0?(F0-(f.cofin||0))/F0*100:null;
       if(Io==null){var rb0=f.ricBlk||[];var w0=rb0.reduce(function(s2,b){return s2+(b.imp||0)},0);Io=w0>0?rb0.reduce(function(s2,b){return s2+(b.imp||0)*b.Iorig},0)/w0:(pctRec(f.recBlk,"ore")||100)}
       Io=Math.round(Io*1e6)/1e6;
-      a[fromIdx]={...f,trasf:(f.trasf||[]).concat([{k:k,a:(t.nome||("Op."+(toIdx+1))),imp:imp,ore:R2(oreInfo||0),il:oggiIso(),eur:true}])};
+      a[fromIdx]={...f,trasf:(f.trasf||[]).concat([{k:k,a:(t.nome||("Op."+(toIdx+1))),av:(t.voce||""),io:Io,imp:imp,ore:R2(oreInfo||0),il:oggiIso(),eur:true}])};
       var re=(t.ricEur||[]).slice();while(re.length<=yiD)re.push(0);re[yiD]=R2(((re[yiD]||0)+imp));
       var rbk=(t.ricBlk||[]).map(function(b){return{imp:b.imp,Iorig:b.Iorig}});var fnd=null;rbk.forEach(function(b){if(!fnd&&Math.abs(b.Iorig-Io)<1e-4)fnd=b});if(fnd)fnd.imp=R2((fnd.imp+imp));else rbk.push({imp:imp,Iorig:Io});
       a[toIdx]={...t,ricEur:re,ricBlk:rbk};
@@ -1433,15 +1433,15 @@ function PV({pid,onBack}){
 
             {datiCess.map(function(o){
               var p=o.p,i=o.i;
-              var attiviIdx=P.map(function(pp,ii){return{nome:(pp.nome||"Op."+(ii+1))+(pp.cessato?" (CESS.)":""),idx:ii,cessato:pp.cessato}}).filter(function(o2){return o2.idx!==i});
+              var _nmK=function(x){return String(x||"").trim().toLowerCase()};var _nDup=function(nm){var c=0;P.forEach(function(pp){if(_nmK(pp.nome)===_nmK(nm))c++});return c>1};/* ver168 (Christian: «Nu*» dopo il caso dei 900 € finiti sulla riga sbagliata): nomi uguali distinti dalla qualifica */var attiviIdx=P.map(function(pp,ii){return{nome:(pp.nome||"Op."+(ii+1))+((pp.nome&&_nDup(pp.nome)&&pp.voce)?" — "+pp.voce:"")+(pp.cessato?" (CESS.)":""),idx:ii,cessato:pp.cessato}}).filter(function(o2){return o2.idx!==i});
               var resImpTot=o.residui.reduce(function(a,r){return a+r.resImp},0);
               var resOreTot=o.residui.reduce(function(a,r){return a+r.resOre},0);
-              var trs=p.trasf||[];var jSub=subentranteDi(P,i);var nSub=jSub>=0?(P[jSub].nome||("Op."+(jSub+1))):"";
+              var trs=p.trasf||[];var jSub=subentranteDi(P,i);var nSub=jSub>=0?((P[jSub].nome||("Op."+(jSub+1)))+((P[jSub].nome&&_nDup(P[jSub].nome)&&P[jSub].voce)?" — "+P[jSub].voce:"")):"";
               var aperti=vincolato?o.residui.filter(function(r){return r.resImp>0.001}).length:(o.saldoImp>0.001?1:0);
               var fatto=aperti===0;
               var vecchio=fatto&&trs.length===0&&jSub>=0&&((P[jSub].ricevute||0)>0.001)&&o.residui.length===0;
-              var trsTxt=function(t){return"✓ Trasferito "+fmtE(t.imp||0)+" a "+t.a+(t.il?" il "+isoToIt(t.il):"")+((t.ore||0)>0?" ("+fO(t.ore||0)+" h)":"")};
-              var trsRiga=function(t,n){return(<div key={"t"+n} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,opacity:0.5,flexWrap:"wrap"}}>{t.k!=="glob"&&cy[t.k]?<span style={{minWidth:42,color:YCT[t.k%8],fontWeight:700}}>{cy[t.k].year}</span>:null}<span style={{color:"#475569"}}>{trsTxt(t)}</span></div>)};
+              var trsTxt=function(t){return"✓ Trasferito "+fmtE(t.imp||0)+" a "+t.a+((t.av&&_nDup(t.a))?" — "+t.av:"")+(t.il?" il "+isoToIt(t.il):"")+((t.ore||0)>0?" ("+fO(t.ore||0)+" h)":"")};var annTrs=function(t){/* ver168: «↩ Annulla» di un trasferimento in euro */var n=trs.indexOf(t);if(n<0||!t.eur||t.conv)return;var yiD=(t.k==="glob")?0:t.k;var imp=R2(t.imp||0);var cand=[];P.forEach(function(pp,ii){if(ii!==i&&_nmK(pp.nome||("Op."+(ii+1)))===_nmK(t.a)&&(!t.av||(pp.voce||"")===t.av)&&(((pp.ricEur||[])[yiD]||0)>=imp-0.005))cand.push(ii)});if(cand.length!==1){alert(cand.length===0?"Non trovo la riga che ha ricevuto questi "+fmtE(imp)+": il trasferimento non si può annullare da qui.":"Ci sono più righe «"+t.a+"» che potrebbero aver ricevuto questi "+fmtE(imp)+": il trasferimento non si può annullare da qui.");return}var ti=cand[0];var Io=t.io;if(Io==null){var F0=(p.oreT||0)*(p.eur||0);Io=F0>0?(F0-(p.cofin||0))/F0*100:null;if(Io==null){var rb0=p.ricBlk||[];var w0=rb0.reduce(function(s2,b){return s2+(b.imp||0)},0);Io=w0>0?rb0.reduce(function(s2,b){return s2+(b.imp||0)*b.Iorig},0)/w0:(pctRec(p.recBlk,"ore")||100)}Io=Math.round(Io*1e6)/1e6}var rbk0=(P[ti].ricBlk||[]);var bi=-1;rbk0.forEach(function(b,k2){if(bi<0&&Math.abs(b.Iorig-Io)<1e-4&&(b.imp||0)>=imp-0.005)bi=k2});if(bi<0){alert("Non trovo nella riga di «"+t.a+"» la parte ricevuta da «"+(p.nome||"")+"»: il trasferimento non si può annullare da qui.");return}var dn=(P[ti].nome||"")+(P[ti].voce?" — "+P[ti].voce:"");if(!window.confirm("Annullare il trasferimento di "+fmtE(imp)+" da «"+(p.nome||("Op."+(i+1)))+"» a «"+dn+"»?\nI "+fmtE(imp)+" tornano a «"+(p.nome||("Op."+(i+1)))+"» come residuo e si tolgono a «"+dn+"». Poi potrai rifare il «Trasferisci» sulla riga giusta.\n\nProcedere? (serve 💾 per salvare)"))return;upd(function(d){var a=[...d.personnel];a[i]={...a[i],trasf:(a[i].trasf||[]).filter(function(x,k2){return k2!==n})};var tt=a[ti];var re=(tt.ricEur||[]).slice();re[yiD]=R2((re[yiD]||0)-imp);if(Math.abs(re[yiD])<0.005)re[yiD]=0;var rb=(tt.ricBlk||[]).map(function(b){return{imp:b.imp,Iorig:b.Iorig}});rb[bi].imp=R2(rb[bi].imp-imp);rb=rb.filter(function(b){return b.imp>0.005});a[ti]={...tt,ricEur:re,ricBlk:rb};return{...d,personnel:a}})};var annBtn=function(t){return(t.eur&&!t.conv)?<button key="ann" onClick={function(){annTrs(t)}} title="Annulla questo trasferimento: i soldi tornano a chi li ha ceduti" style={{background:"#fff",color:"#b45309",border:"1.5px solid #f59e0b",padding:"1px 7px",borderRadius:4,cursor:"pointer",fontSize:10,fontWeight:700}}>↩ Annulla</button>:null};
+              var trsRiga=function(t,n){return(<div key={"t"+n} className="uso-trs" style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,flexWrap:"wrap"}}>{t.k!=="glob"&&cy[t.k]?<span style={{minWidth:42,color:YCT[t.k%8],fontWeight:700,opacity:0.5}}>{cy[t.k].year}</span>:null}<span style={{color:"#475569",opacity:0.5}}>{trsTxt(t)}</span>{annBtn(t)}</div>)};
               var _jDa=-1;if(jSub<0){for(var _q=0;_q<P.length;_q++){if(_q!==i&&P[_q].daSub&&!P[_q].subentro&&String(P[_q].daSub).trim().toLowerCase()===String(p.nome||("Op."+(i+1))).trim().toLowerCase()){_jDa=_q;break}}}var subSel=riassTo["sub-"+i]!=null?riassTo["sub-"+i]:(jSub>=0?String(jSub):(_jDa>=0?String(_jDa):""));var subFatto=jSub>=0&&subSel===String(jSub);var sbSub=subFatto?{opacity:0.45}:{};/* ver159 (Christian: «quando imposto il subentro sbiadisci la cella, altrimenti sembra che io non abbia impostato»): subentro già impostato = scelta sbiadita */
               var subDt=isoToIt(giornoDopo(p.cessato));/* ver156 (A8, Christian: «se Gino cessa al 30/06 e subentra Mario, Mario è assodato che sia dal 1/7»): la data è sempre il giorno dopo la cessazione */
               var setRT=function(k,v){var nk={};nk[k]=v;setRiassTo(Object.assign({},riassTo,nk))};
@@ -1449,7 +1449,7 @@ function PV({pid,onBack}){
                 if(subSel===""){alert("Scegli chi subentra.");return}
                 var j=parseInt(subSel,10);var iso=itToIso(subDt);
                 if(!iso){alert("Manca la data di cessazione.");return}
-                var nj=P[j].nome||("Op."+(j+1));var nc=p.nome||("Op."+(i+1));
+                var nj=(P[j].nome||("Op."+(j+1)))+((P[j].nome&&_nDup(P[j].nome)&&P[j].voce)?" — "+P[j].voce:"");var nc=p.nome||("Op."+(i+1));
                 var altro=(P[j].subentro&&P[j].subentroDi&&String(P[j].subentroDi).trim().toLowerCase()!==String(p.nome||"").trim().toLowerCase())?"\nAttenzione: «"+nj+"» risultava già subentrante di «"+P[j].subentroDi+"» dal "+isoToIt(P[j].subentro)+": viene sostituito.":"";
                 if(jSub>=0&&jSub===j&&P[j].subentro===iso)return;
                 if(!window.confirm("«"+nj+"» subentra a «"+nc+"» dal "+isoToIt(iso)+" (il giorno dopo la cessazione).\nPer «"+nj+"» i mesi prima di quella data restano bloccati; nei mesi in cui non lavora avrà 0 ore."+(jSub>=0&&jSub!==j?"\n«"+(P[jSub].nome||"")+"» non sarà più il subentrante: la sua data di subentro viene tolta.":"")+altro+"\n\nProcedere? (serve 💾 per salvare)"))return;
@@ -1466,7 +1466,7 @@ function PV({pid,onBack}){
                   {p.cessTipo==="esaur"?<span style={{color:"#475569",marginLeft:6}}>Nessun subentrante: l'incarico finisce per esaurimento degli importi.{jSub>=0?<span style={{color:"#b45309",fontWeight:700,marginLeft:6}}>⚠ Risulta ancora un subentrante: {nSub} dal {isoToIt(P[jSub].subentro)} <button onClick={togliSub} style={{background:"none",border:"1px solid #94a3b8",color:"#475569",padding:"1px 6px",borderRadius:4,cursor:"pointer",fontSize:9,marginLeft:4}}>Togli</button></span>:null}</span>:<><span style={{color:"#0e7490",fontWeight:700,marginLeft:6}}>↳ Subentra:</span>
                   <select value={subSel} onChange={function(e){setRT("sub-"+i,e.target.value)}} title={subFatto?"Subentro già impostato: per cambiarlo scegli un altro nome e premi «✔ Imposta subentro».":undefined} style={Object.assign({fontSize:10,padding:"2px 4px",border:"1.5px solid #f59e0b",borderRadius:4,background:"#fffde7",fontFamily:"'Nunito',sans-serif"},sbSub)}>
                     <option value="">— nessuno —</option>
-                    {P.map(function(pp,ii){return ii===i?null:<option key={ii} value={String(ii)}>{(pp.nome||"Op."+(ii+1))+(pp.cessato?" (CESS.)":"")}</option>})}
+                    {P.map(function(pp,ii){return ii===i?null:<option key={ii} value={String(ii)}>{(pp.nome||"Op."+(ii+1))+((pp.nome&&_nDup(pp.nome)&&pp.voce)?" — "+pp.voce:"")+(pp.cessato?" (CESS.)":"")}</option>})}
                   </select>
                   <span style={Object.assign({color:"#0e7490"},sbSub)}>dal</span>
                   <span title="Il giorno dopo la cessazione: lo mette l'app." style={Object.assign(grAuto(78,{fontSize:10,padding:"2px 4px"}),sbSub)}>{subDt}</span>
@@ -1481,8 +1481,8 @@ function PV({pid,onBack}){
                   /* === VINCOLATO: una riga per anno === */
                   o.residui.map(function(a){
                     var key=i+"-"+a.yi;
-                    if(a.resImp<=0.001){var tY=trs.filter(function(t){return t.k===a.yi});return(<div key={a.yi} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,flexWrap:"wrap",opacity:0.5}}><span style={{minWidth:42,color:YCT[a.yi%8],fontWeight:700}}>{a.year}</span><span style={{color:"#475569"}}>{tY.length?tY.map(trsTxt).join(" · "):("✓ Trasferito"+(jSub>=0?" a "+nSub+" (subentrante)":" (destinatario non registrato)"))}</span></div>)}
-                    var to=riassTo[key]!=null?riassTo[key]:String(attiviIdx[0].idx);
+                    if(a.resImp<=0.001){var tY=trs.filter(function(t){return t.k===a.yi});return(<div key={a.yi} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,flexWrap:"wrap",opacity:0.5}}><span style={{minWidth:42,color:YCT[a.yi%8],fontWeight:700}}>{a.year}</span><span style={{color:"#475569"}}>{tY.length?tY.map(function(t,q){return <span key={q}>{q?" · ":""}{trsTxt(t)} {annBtn(t)}</span>}):("✓ Trasferito"+(jSub>=0?" a "+nSub+" (subentrante)":" (destinatario non registrato)"))}</span></div>)}
+                    var to=riassTo[key]!=null?riassTo[key]:String(jSub>=0?jSub:attiviIdx[0].idx);
                     return(<div key={a.yi} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,flexWrap:"wrap"}}>
                       <span style={{minWidth:42,color:YCT[a.yi%8],fontWeight:700}}>{a.year}</span>
                       <span style={{minWidth:150,color:"#475569"}}>Residuo: <strong style={{color:"#1d4ed8"}}>{fmtE(a.resImp)}</strong> <span style={{fontSize:8,color:"#94a3b8"}}>(soldi che restano del budget · ore non lavorate: {fO(a.resOre)})</span></span>
@@ -1492,7 +1492,7 @@ function PV({pid,onBack}){
                       </select>
                       <button onClick={function(){
                         var toIdx=parseInt(to,10);
-                        var toName=(P[toIdx]&&P[toIdx].nome)||("Op."+(toIdx+1));
+                        var toName=((P[toIdx]&&P[toIdx].nome)||("Op."+(toIdx+1)))+((P[toIdx]&&P[toIdx].nome&&_nDup(P[toIdx].nome)&&P[toIdx].voce)?" — "+P[toIdx].voce:"");
                         var rRate=eR(P[toIdx],a.yi);var cedo=rRate>0?R2(a.resImp/rRate):0;
                         if(window.confirm("Trasferire "+fmtE(a.resImp)+" di residuo da "+(p.nome||"Op."+(i+1))+" a "+toName+" (anno "+a.year+").\n"+(rRate>0?toName+" potrà lavorare "+fO(cedo)+" ore alla sua tariffa ("+fmtE(rRate)+"/h).":toName+" riceve "+fmtE(a.resImp)+": le ore si vedranno quando scrivi il suo costo orario nella vista mesi.")+" Procedere?")){
                           trasferisciEuro(i,toIdx,a.yi,a.resImp,cedo);
@@ -1505,7 +1505,7 @@ function PV({pid,onBack}){
                   (function(){
                     var key=i+"-glob";
                     if(o.saldoImp<=0.001){if(trs.some(function(t){return t.k==="glob"})||vecchio||o.residui.length===0)return null;return(<div style={{fontSize:10,opacity:0.5,color:"#475569",marginBottom:3}}>{"✓ Trasferito"+(jSub>=0?" a "+nSub+" (subentrante)":" (destinatario non registrato)")}</div>)}
-                    var to=riassTo[key]!=null?riassTo[key]:String(attiviIdx[0].idx);
+                    var to=riassTo[key]!=null?riassTo[key]:String(jSub>=0?jSub:attiviIdx[0].idx);
                     return(<div style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,fontSize:10,flexWrap:"wrap"}}>
                       <span style={{minWidth:200,color:"#475569"}}>Residuo totale progetto: <strong style={{color:"#1d4ed8",fontSize:12}}>{fmtE(o.saldoImp)}</strong> <span style={{fontSize:8,color:"#94a3b8"}}>(soldi che restano del budget · ore non lavorate: {fO(o.saldoOre)})</span></span>
                       <span style={{color:"#64748b"}}>→</span>
@@ -1514,7 +1514,7 @@ function PV({pid,onBack}){
                       </select>
                       <button onClick={function(){
                         var toIdx=parseInt(to,10);
-                        var toName=(P[toIdx]&&P[toIdx].nome)||("Op."+(toIdx+1));
+                        var toName=((P[toIdx]&&P[toIdx].nome)||("Op."+(toIdx+1)))+((P[toIdx]&&P[toIdx].nome&&_nDup(P[toIdx].nome)&&P[toIdx].voce)?" — "+P[toIdx].voce:"");
                         var rRate=eR(P[toIdx],0);var cedo=rRate>0?R2(o.saldoImp/rRate):0;
                         if(window.confirm("Trasferire l'intero residuo "+fmtE(o.saldoImp)+" da "+(p.nome||"Op."+(i+1))+" a "+toName+" sulla prima annualità ("+(cy[0]?cy[0].year:"")+").\n"+(rRate>0?toName+" potrà lavorare "+fO(cedo)+" ore alla sua tariffa ("+fmtE(rRate)+"/h).":toName+" riceve "+fmtE(o.saldoImp)+": le ore si vedranno quando scrivi il suo costo orario nella vista mesi.")+" Procedere?")){
                           trasferisciEuro(i,toIdx,"glob",o.saldoImp,cedo);
