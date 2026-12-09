@@ -14,7 +14,7 @@ async function etichetta(T, nome) {
     const td = [...document.querySelectorAll('tr')].map(r => r.cells[0]).find(td => td && td.querySelector('span') && td.querySelector('span').innerText === nome);
     if (!td) return null;
     const sp = td.querySelector('span');
-    return { barrato: getComputedStyle(sp).textDecorationLine === 'line-through', testo: td.innerText.replace(/\s+/g, ' ').trim(), fondo: getComputedStyle(td).backgroundColor };
+    return { barrato: getComputedStyle(sp).textDecorationLine === 'line-through', testo: (function () { const k = td.cloneNode(true); k.querySelectorAll('.uso-date-op').forEach(e => e.remove()); return k.textContent.replace(/\s+/g, ' ').trim(); })() /* ver165: la riga «AVVIATO/SUBENTRATO il · CESSATO il / MAI CESSATO» non conta: si guarda l'etichetta «CESS.» */, fondo: getComputedStyle(td).backgroundColor };
   }, nome);
 }
 async function celle(T, nome) {
