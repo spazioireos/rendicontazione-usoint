@@ -2,7 +2,7 @@
 // nei fogli anni, scrivi sempre data di avvio, subentro e cessazione»). Vista MESI: negli anni in cui la persona non c'è (cessata in un
 // anno prima, o subentra in un anno dopo) tutti i mesi e il €/ora eff. sono grigi «—» non compilabili; sotto il nome «Avvio · Subentro ·
 // Cessazione»; poi (stesso giorno): «ogni anno metti tutti indicandone qualifica, data di avvio o di subentro, data di cessazione; e nei
-// mesi di non presenza va tutto reso grigiolino e ineditabile». Confronto con la ver164 in /uso164/. SOLO DATI INVENTATI.
+// mesi di non presenza va tutto reso grigiolino e ineditabile»; diciture di Christian: «AVVIO il», «SUBENTRATO il», «CESSATO il». Confronto con la ver164 in /uso164/. SOLO DATI INVENTATI.
 //   NODE_PATH=/opt/node-tools/node_modules node collaudo/uso-ver165.cjs
 const L = require('./uso-a01-lib.cjs');
 const { c } = L;
@@ -30,16 +30,16 @@ const righe = T => T.page.evaluate(() => { const o = {}; [...document.querySelec
   c('A01', '2026: DELTA (subentra nel 2027) assente', '13 celle grigie (12 mesi + €/ora eff.), 0 caselle', JSON.stringify(r.DELTA), r.DELTA.assenti === 13 && r.DELTA.inp === 0);
   c('A02', '2026: BETA (cessata il 31/05/2026) c\'è', '0 celle «non è in servizio» e caselle scrivibili', JSON.stringify(r.BETA), r.BETA.assenti === 0 && r.BETA.inp > 0);
   c('A03', '2026: ALFA e GAMMA presenti', '0 celle assenti', JSON.stringify([r.ALFA.assenti, r.GAMMA.assenti]), r.ALFA.assenti === 0 && r.GAMMA.assenti === 0);
-  c('A04', 'Righe sotto i nomi (2026): qualifica, avvio o subentro, cessazione', 'ALFA Avvio 01/01/2026; BETA Cessazione 31/05/2026; GAMMA e DELTA Subentro',
+  c('A04', 'Righe sotto i nomi (2026): qualifica, avvio o subentro, cessazione', 'ALFA «AVVIO il 01/01/2026»; BETA «CESSATO il 31/05/2026»; GAMMA e DELTA «SUBENTRATO il»',
     JSON.stringify([r.ALFA.date, r.BETA.date, r.GAMMA.date, r.DELTA.date, r.BETA.qual]),
-    r.ALFA.date === 'Avvio 01/01/2026 · Cessazione —' && r.BETA.date === 'Avvio 01/01/2026 · Cessazione 31/05/2026' && r.GAMMA.date === 'Subentro 01/06/2026 · Cessazione —' && r.DELTA.date === 'Subentro 01/03/2027 · Cessazione —' && r.BETA.qual === 'Qualifica: EDUCATORE' && r.ALFA.qual === 'Qualifica: REFERENTE');
+    r.ALFA.date === 'AVVIO il 01/01/2026 · CESSATO il —' && r.BETA.date === 'AVVIO il 01/01/2026 · CESSATO il 31/05/2026' && r.GAMMA.date === 'SUBENTRATO il 01/06/2026 · CESSATO il —' && r.DELTA.date === 'SUBENTRATO il 01/03/2027 · CESSATO il —' && r.BETA.qual === 'Qualifica: EDUCATORE' && r.ALFA.qual === 'Qualifica: REFERENTE');
   c('A04b', '2026: mesi di BETA dopo la cessazione (giu-dic)', '7 celle grigioline, nessuna rosa, 0 caselle in quei mesi', JSON.stringify({ n: r.BETA.cess.length, bg: r.BETA.cess[0], rosa: r.BETA.rosa }), r.BETA.cess.length === 7 && r.BETA.cess.every(b => b === 'rgb(226, 232, 240)') && r.BETA.rosa === 0);
   c('A05', 'Colore delle celle assenti', 'grigiolino rgb(226, 232, 240)', r.DELTA.bg, r.DELTA.bg === 'rgb(226, 232, 240)');
   c('A06', 'Errori di pagina 2026', '0', T.errori.length, T.errori.length === 0); await ctx.close();
   ({ ctx, T } = await apri(APP, 2027)); r = await righe(T);
   c('A07', '2027: BETA (cessata nel 2026) assente', '13 celle grigie, 0 caselle', JSON.stringify(r.BETA), r.BETA.assenti === 13 && r.BETA.inp === 0);
   c('A08', '2027: DELTA (subentro 01/03/2027) c\'è', '0 celle assenti, caselle scrivibili', JSON.stringify(r.DELTA), r.DELTA.assenti === 0 && r.DELTA.inp > 0);
-  c('A09', '2027: qualifica e date sempre scritte', 'su tutte e quattro', JSON.stringify(Object.keys(r).map(k => r[k].qual + ' | ' + r[k].date)), ['ALFA', 'BETA', 'GAMMA', 'DELTA'].every(k => r[k] && /^Qualifica: /.test(r[k].qual) && /^(Avvio|Subentro) .* · Cessazione .*/.test(r[k].date)));
+  c('A09', '2027: qualifica e date sempre scritte', 'su tutte e quattro', JSON.stringify(Object.keys(r).map(k => r[k].qual + ' | ' + r[k].date)), ['ALFA', 'BETA', 'GAMMA', 'DELTA'].every(k => r[k] && /^Qualifica: /.test(r[k].qual) && /^(AVVIO il|SUBENTRATO il) .* · CESSATO il .*/.test(r[k].date)));
   c('A10', 'Errori di pagina 2027', '0', T.errori.length, T.errori.length === 0); await ctx.close();
   ({ ctx, T } = await apri(APP, 2028, 390)); r = await righe(T);
   const sw = await T.page.evaluate(() => document.documentElement.scrollWidth);
