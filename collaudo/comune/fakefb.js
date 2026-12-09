@@ -14,6 +14,7 @@
      failWrites, failReads, failAuth : true -> rifiutano con code 'unavailable' / 'auth/network-request-failed'
      delayMs (tutte), readDelayMs, writeDelayMs, authDelayMs : ritardo in ms
      deny : [{project?, coll|path|re, op:'read'|'write'|'*'}] -> 'permission-denied'
+     updateMissing : 'denied' -> update su un documento che non c'è = 'permission-denied' (come le regole vere di Fogli ore dal 03/12/2026)
      requireAuth : true -> lettura/scrittura senza utente collegato = 'permission-denied'
      strict (default true) : rifiuta undefined, array annidati, documenti > 1 MiB, batch > 500, 'in' > 30
      authErrors : 'nuovi' (default: auth/invalid-credential) | 'vecchi' (user-not-found / wrong-password)
@@ -398,7 +399,9 @@
         if (o.tipo === 'delete') { delete db[p]; return; }
         if (o.tipo === 'set') { db[p] = o.merge ? fondi(db[p], o.data) : risolvi(o.data, undefined); }
         if (o.tipo === 'update') {
-          if (db[p] === undefined) throw FirebaseError('not-found', 'No document to update: projects/' + fs._project + '/databases/(default)/documents/' + p);
+          /* 09/12/2026: updateMissing:'denied' imita le regole Firestore vere di Fogli ore dal 03/12/2026 (update su un documento che non c'è =
+             PERMISSION_DENIED per «Null value error», non NOT_FOUND: verificato con l'emulatore ufficiale) */
+          if (db[p] === undefined) throw (flag('updateMissing', '') === 'denied' ? FirebaseError('permission-denied', 'Missing or insufficient permissions.') : FirebaseError('not-found', 'No document to update: projects/' + fs._project + '/databases/(default)/documents/' + p));
           var nuovo = JSON.parse(JSON.stringify(db[p]));
           Object.keys(o.data).forEach(function(k){ ponCampo(nuovo, k.split('.'), o.data[k]); });
           db[p] = nuovo;
