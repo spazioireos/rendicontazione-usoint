@@ -128,7 +128,7 @@ async function riep(T) { await T.page.click('button:has-text("👥 Riepilogo ope
     c('R13', 'SimIn (simulatore di spalmatura): «-5» battuto', '5 senza meno', nSim ? await sim.nth(0).inputValue() : 'nessuna casella', nSim && /^5,00$/.test(await sim.nth(0).inputValue()));
     await T.page.locator('select').first().selectOption('*'); await L.aspetta(T, 400);
     const tAll = await L.testo(T);
-    c('R14', 'vista «TUTTE LE PERSONE»', 'tabella con ALFA/BETA/GAMMA, Tot. rendic. e Tot. lavorate', /Tutti gli operatori — ore per anno civile/.test(tAll) && /GAMMA PROVA/.test(tAll), /Tutti gli operatori — ore per anno civile/.test(tAll) && /Tot\. lavorate/.test(tAll));
+    c('R14', 'vista «TUTTE LE PERSONE»', 'tabella con ALFA/BETA/GAMMA e Tot. rendic. (dalla ver175 senza «Tot. lavorate» e «Differenza»)', /Tutti gli operatori — ore per anno civile/.test(tAll) && /GAMMA PROVA/.test(tAll), /Tutti gli operatori — ore per anno civile/.test(tAll) && /Tot\. rendic\./.test(tAll) && /GAMMA PROVA/.test(tAll) && !/Tot\. lavorate|Differenza\n/.test(tAll));
     c('I24', 'errori di pagina', '0', T.errori.length + ' ' + T.errori.slice(0, 2).join('|'), T.errori.length === 0);
     await ctx.close();
   }
