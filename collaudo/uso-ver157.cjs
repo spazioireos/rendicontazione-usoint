@@ -5,7 +5,7 @@ const L = require('./uso-a01-lib.cjs');
 const { c } = L;
 const APP = process.env.USO_APP || 'uso', PNG = process.env.USO_PNG || '';
 const venti = () => Array(12).fill(20);
-function kv() { const pers = [L.pers(2, { nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 480, eur: 10, cofin: 960, aOre: [240, 240], md: [venti(), venti()] })];
+function kv() { const pers = [L.pers(2, { eurOk: { 0: true, 1: true }, nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 480, eur: 10, cofin: 960, aOre: [240, 240], md: [venti(), venti()] })];
   return { 'usoint-idx': [{ id: 'pd', title: 'DAL PROVA', start: '2026-01-01', end: '2027-12-31', vincolo: true }], 'usoint-p-pd': L.prog('pd', 'DAL PROVA', '2026-01-01', '2027-12-31', 2, { vincolo: true, personnel: pers }) }; }
 async function apri(app, k, tar) { k = Object.assign({}, k); if (tar) k['usoint-tariffe'] = tar;
   const { ctx } = await L.contesto({ kv: k, dsf: PNG ? 2 : 1 }); const T = await L.pagina(ctx); await T.page.setViewportSize({ width: 1500, height: 900 });

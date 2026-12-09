@@ -8,9 +8,9 @@ const { c } = L;
 const APP = process.env.USO_APP || 'uso';
 const Z = () => Array(12).fill(0);
 const kvB = (pct) => ({ 'usoint-idx': [{ id: 'pg', title: 'GIAL PROVA', start: '2026-01-01', end: '2027-12-31', vincolo: true }], 'usoint-p-pg': L.prog('pg', 'GIAL PROVA', '2026-01-01', '2027-12-31', 2, Object.assign({ vincolo: true,
-  personnel: [L.pers(2, { nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 500, eur: 20, cofin: 2000, aOre: [250, 250], cessato: '2026-06-15', cessTipo: 'sub', md: [[10, 10, 10, 10, 10, 10, 0, 0, 0, 0, 0, 0], Z()] }),
-    L.pers(2, { nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 0, eur: 0, aOre: [0, 0], subentro: '2026-06-16', subentroDi: 'ALFA PROVA' }),
-    L.pers(2, { nome: 'GAMMA PROVA', voce: 'ANIMATORE', oreT: 100, eur: 18, cofin: 360, aOre: [50, 50], md: [[10, 10, 10, 10, 10, 10, 0, 0, 0, 0, 0, 0], Z()] })],
+  personnel: [L.pers(2, { eurOk: { 0: true, 1: true }, nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 500, eur: 20, cofin: 2000, aOre: [250, 250], cessato: '2026-06-15', cessTipo: 'sub', md: [[10, 10, 10, 10, 10, 10, 0, 0, 0, 0, 0, 0], Z()] }),
+    L.pers(2, { eurOk: { 0: true, 1: true }, nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 0, eur: 0, aOre: [0, 0], subentro: '2026-06-16', subentroDi: 'ALFA PROVA' }),
+    L.pers(2, { eurOk: { 0: true, 1: true }, nome: 'GAMMA PROVA', voce: 'ANIMATORE', oreT: 100, eur: 18, cofin: 360, aOre: [50, 50], md: [[10, 10, 10, 10, 10, 10, 0, 0, 0, 0, 0, 0], Z()] })],
   beni: [{ voce: 'MATERIALI', forf: 1000, cofin: 200, aImp: [500, 500], aElim: [0, 0], cessato: '', ricevute: 0, budgetRic: 0, recBlk: [], md: [Z(), Z()] }] }, pct ? { cofinMode: 'pct', cofinPct: 20 } : {})) });
 async function apri(app, kv) {
   const { ctx } = await L.contesto({ kv }); const T = await L.pagina(ctx); await T.page.setViewportSize({ width: 1400, height: 900 });

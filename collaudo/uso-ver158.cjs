@@ -5,7 +5,7 @@ const L = require('./uso-a01-lib.cjs');
 const { c } = L;
 const APP = process.env.USO_APP || 'uso';
 function kv() {
-  const pers = [L.pers(1, { nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 200, eur: 10, cofin: 400, aOre: [200], cessato: '2026-05-31', cessTipo: 'sub', md: [[20, 20, 20, 20, 20, 0, 0, 0, 0, 0, 0, 0]], mv: [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] })];
+  const pers = [L.pers(1, { eurOk: { 0: true }, nome: 'ALFA PROVA', voce: 'EDUCATORE', oreT: 200, eur: 10, cofin: 400, aOre: [200], cessato: '2026-05-31', cessTipo: 'sub', md: [[20, 20, 20, 20, 20, 0, 0, 0, 0, 0, 0, 0]], mv: [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] })];
   const beni = [L.bene(1, { voce: 'MATERIALI', forf: 500, aImp: [500], md: [[100, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], mv: [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] })];
   return { 'usoint-idx': [{ id: 'pc', title: 'CERT PROVA', start: '2026-01-01', end: '2026-12-31', vincolo: true }], 'usoint-p-pc': L.prog('pc', 'CERT PROVA', '2026-01-01', '2026-12-31', 1, { vincolo: true, personnel: pers, beni }) };
 }
@@ -51,7 +51,7 @@ const P = async T => JSON.parse(await L.ls(T, 'usoint-p-pc'));
   await ctx.close();
   // simulatore di spalmatura: le ore simulate si valutano col costo del mese (ver157: cambio «dal mese»)
   for (const app of ['uso157', APP]) {
-    const pers = [L.pers(1, { nome: 'SIM PROVA', voce: 'EDUCATORE', oreT: 400, eur: 10, cofin: 0, aOre: [400], eurDal: [{ yi: 0, m: 6, eur: 15 }], md: [[10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] })];
+    const pers = [L.pers(1, { eurOk: { 0: true }, nome: 'SIM PROVA', voce: 'EDUCATORE', oreT: 400, eur: 10, cofin: 0, aOre: [400], eurDal: [{ yi: 0, m: 6, eur: 15 }], md: [[10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] })];
     const h = Array(12).fill(0); h[0] = 5; h[6] = 5;
     const k = { 'usoint-idx': [{ id: 'ps', title: 'SIM PRJ', start: '2026-01-01', end: '2026-12-31', vincolo: false }], 'usoint-p-ps': L.prog('ps', 'SIM PRJ', '2026-01-01', '2026-12-31', 1, { personnel: pers }), 'usoint-simul': { 'sim prova': { 2026: { 'SIM PRJ': { h, c: Array(12).fill(0) } } } } };
     const { ctx } = await L.contesto({ kv: k }); const T2 = await L.pagina(ctx); await T2.page.setViewportSize({ width: 1500, height: 900 });
