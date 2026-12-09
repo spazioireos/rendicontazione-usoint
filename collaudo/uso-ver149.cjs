@@ -22,7 +22,7 @@ async function apri(app, kv, vp) {
 }
 const box = T => T.page.locator('div:has(> div:has-text("Riassegnazione residui di operatori cessati"))').last();
 const testoBox = async T => (await box(T).count()) ? (await box(T).innerText()).replace(/\s+/g, ' ') : '';
-const sbiaditi = T => T.page.evaluate(() => { const b = [...document.querySelectorAll('div')].filter(d => /^📋 Riassegnazione residui/.test(d.innerText || '') && /Subentra/.test(d.innerText || '')).pop(); if (!b) return []; return [...b.querySelectorAll('div')].filter(d => getComputedStyle(d).opacity === '0.5').map(d => d.innerText.replace(/\s+/g, ' ').trim()); });
+const sbiaditi = T => T.page.evaluate(() => { const b = [...document.querySelectorAll('div')].filter(d => /^📋 Riassegnazione residui/.test(d.innerText || '') && /Subentra/.test(d.innerText || '')).pop(); if (!b) return []; return [...b.querySelectorAll('div')].filter(d => getComputedStyle(d).opacity === '0.5').map(d => d.innerText.replace(/\s+/g, ' ').trim()).concat([...b.querySelectorAll('.uso-trs')].map(d => [...d.children].filter(x => getComputedStyle(x).opacity === '0.5').map(x => x.innerText).join(' ').replace(/\s+/g, ' ').trim())); }); /* ver168: nella riga del trasferimento sono sbiadite le scritte, non il pulsante «↩ Annulla» (attesa aggiornata, non aggirata) */
 const pers = async T => JSON.parse(await L.ls(T, 'usoint-p-pr')).personnel;
 const salva = async T => { await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 400); };
 (async () => {
