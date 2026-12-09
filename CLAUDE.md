@@ -112,7 +112,7 @@ USOINT sta per **"uso interno"**.
   classe `uso-trs-err`; nella riga dell'anno già trasferito del vincolato la riga non è sbiadita se c'è l'avviso). Esclusi i passaggi convertiti dalla
   ver159. Nessun calcolo né dato toccato. ⚠️ Diciture nuove, scritte da Claude: l'avviso della domanda e la riga rossa. **Provato**:
   `collaudo/uso-ver170.cjs` **11/0** (confronto con la ver169 in `/uso169/`: il caso del 09/12 segnato, annullo, avviso verso la riga sbagliata e verso
-  un'altra persona, nessun avviso verso il subentrante).
+  un'altra persona, nessun avviso verso il subentrante). Batteria USOINT sulla ver170 a zero falliti (39 script: `uso-a01-*`, `int-a01`, `uso-cess`, `uso-ver139…170`).
 - ✔ **ver169 (09/12/2026, Christian: «io vorrei scriverlo la prima volta di avvio del servizio da parte di x o di y: tu mi proponi il costo da budget,
   io te lo confermo o lo cambio; puo' essere che di anno in anno cambi o anche durante l'anno» → «Ogni anno devo confermare il costo dell'anno prima che tu
   proponi … ricorda che è possibile anche modificare NELL'ANNO» e, per chi subentra, «Quello di chi è cessato da confermare. se non confermo chiedimelo
