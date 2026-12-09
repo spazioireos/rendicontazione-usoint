@@ -83,4 +83,6 @@ async function apriProgetto(T, titolo) {
 }
 function err(T) { return T.errori; }
 
-module.exports = { VER, DATA, TARGA, c, fine, pers, bene, prog, kvDocs, contesto, pagina, apriUso, testo, ls, cloud, aspetta, cliccaTesto, apriProgetto, err, chiudi, browser, BASE, USO, FO, MAIL, PWD, UID, ADMIN, DUID, RIGHE, mesi, zeri };
+/* ver176: i cessati già a posto sono chiusi in una riga verde: questo li riapre tutti, per leggere i dettagli come prima */
+async function apriDettagli(T) { for (let i = 0; i < 30; i++) { const b = T.page.locator('.uso-pieg-b', { hasText: 'Dettagli e modifica' }); if (!(await b.count())) break; await b.first().click(); await T.page.waitForTimeout(250); } }
+module.exports = { apriDettagli, VER, DATA, TARGA, c, fine, pers, bene, prog, kvDocs, contesto, pagina, apriUso, testo, ls, cloud, aspetta, cliccaTesto, apriProgetto, err, chiudi, browser, BASE, USO, FO, MAIL, PWD, UID, ADMIN, DUID, RIGHE, mesi, zeri };

@@ -34,7 +34,7 @@ const testo = T => T.page.evaluate(() => document.body.innerText);
   r = await testo(T); let td = await tendine(T);
   c('S03', 'Il residuo di BETA torna (€ 900,00) e la tendina parte dal subentrante (riga 4)', 'Residuo € 900,00, valore 3', JSON.stringify([(r.match(/Residuo totale progetto: € [\d.,]+/) || [''])[0], td]), /Residuo totale progetto: € 900,00/.test(r) && td.length === 1 && td[0].val === '3');
   c('S04', 'Nomi uguali distinti dalla qualifica', '«GAMMA PROVA — EDUCATORE (A)» e «… (B)»', JSON.stringify(td[0] && td[0].opts), td[0] && td[0].opts.includes('1:GAMMA PROVA — EDUCATORE (A)') && td[0].opts.includes('3:GAMMA PROVA — EDUCATORE (B)') && td[0].opts.includes('0:ALFA PROVA (CESS.)'));
-  const so = await T.page.evaluate(() => [...document.querySelectorAll('select')].filter(x => [...x.options].some(o => o.text === '— nessuno —')).map(x => x.options[x.selectedIndex].text));
+  await L.apriDettagli(T); const so = await T.page.evaluate(() => [...document.querySelectorAll('select')].filter(x => [...x.options].some(o => o.text === '— nessuno —')).map(x => x.options[x.selectedIndex].text));
   c('S04c', 'Anche la tendina «↳ Subentra» distingue le righe con lo stesso nome', '«GAMMA PROVA — EDUCATORE (A)» per ALFA e «… (B)» per BETA', JSON.stringify(so), so.includes('GAMMA PROVA — EDUCATORE (A)') && so.includes('GAMMA PROVA — EDUCATORE (B)'));
   T.risposte.push({ re: /Trasferire l'intero residuo/ });
   await T.page.locator('button', { hasText: /^Trasferisci/ }).first().click(); await L.aspetta(T, 600);
@@ -44,7 +44,7 @@ const testo = T => T.page.evaluate(() => document.body.innerText);
     d[1].ricEur[0] === 2000 && d[1].ricBlk.length === 1 && d[1].ricBlk[0].imp === 2000 && d[3].ricEur[0] === 900 && d[3].ricBlk[0].imp === 900 && d[3].ricBlk[0].Iorig === 100);
   const tb = d[2].trasf; c('S06', 'Il trasferimento nuovo ricorda la qualifica e la % d\'origine; quello annullato è sparito', '1 voce con av «EDUCATORE (B)», io 100', JSON.stringify(tb),
     tb.length === 1 && tb[0].av === 'EDUCATORE (B)' && tb[0].io === 100 && tb[0].imp === 900);
-  r = await testo(T); c('S07', 'La riga del trasferimento nomina la qualifica', '«a GAMMA PROVA — EDUCATORE (B)»', (r.match(/✓ Trasferito € 900,00[^\n]*/) || [''])[0], /✓ Trasferito € 900,00 a GAMMA PROVA — EDUCATORE \(B\)/.test(r));
+  await L.apriDettagli(T); r = await testo(T); c('S07', 'La riga del trasferimento nomina la qualifica', '«a GAMMA PROVA — EDUCATORE (B)»', (r.match(/✓ Trasferito € 900,00[^\n]*/) || [''])[0], /✓ Trasferito € 900,00 a GAMMA PROVA — EDUCATORE \(B\)/.test(r));
   c('S08', 'ALFA non cambia (2000 € a GAMMA (A))', 'trasf intatto', JSON.stringify(d[0].trasf), d[0].trasf.length === 1 && d[0].trasf[0].imp === 2000);
   c('S09', 'Errori di pagina', '0', T.errori.length, T.errori.length === 0); await ctx.close();
   await L.chiudi(); L.fine('uso-ver168');

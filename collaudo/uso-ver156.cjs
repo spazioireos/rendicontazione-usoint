@@ -36,7 +36,7 @@ const trasf = async T => { T.risposte.push({ re: /Trasferire/ }, { re: /subentra
     c('V03', 'A2: il Previsto 2026 non cambia col subentro', pv0 + ' → ' + pv0, pv0 + ' → ' + pv1, pv0 === '€ 1.600,00' && pv1 === pv0);
     c('V04', 'Chi cede tiene le sue ore di budget; il trasferimento è registrato in euro', 'A.aOre 200 · trasf € 500 eur', JSON.stringify(P[0].aOre) + ' · ' + JSON.stringify(P[0].trasf), P[0].aOre[0] === 200 && P[0].trasf.length === 1 && P[0].trasf[0].imp === 500 && P[0].trasf[0].eur === true);
     c('V05', 'Chi riceve ha 500 € (non 100 ore)', 'ricEur [500] · ricBlk 80% · aOre 0', JSON.stringify(P[1].ricEur) + ' · ' + JSON.stringify(P[1].ricBlk) + ' · ' + JSON.stringify(P[1].aOre), P[1].ricEur[0] === 500 && P[1].ricBlk[0].Iorig === 80 && P[1].aOre[0] === 0);
-    const t1 = (await box(T).innerText()).replace(/\s+/g, ' ');
+    await L.apriDettagli(T); const t1 = (await box(T).innerText()).replace(/\s+/g, ' ');
     c('V06', 'Dopo il Trasferisci il residuo è sbiadito con l\'importo', '✓ Trasferito € 500,00 a BETA PROVA', (t1.match(/✓ Trasferito[^)]*?(?=Residuo|$)/) || [''])[0].slice(0, 70), /✓ Trasferito € 500,00 a BETA PROVA/.test(t1));
     await ctx.close(); }
   // A3 — ore dalla tariffa della vista mesi; A4 — residuo in euro
@@ -82,7 +82,7 @@ const trasf = async T => { T.risposte.push({ re: /Trasferire/ }, { re: /subentra
   // non regressione: progetto senza trasferimenti né costo dell'anno diverso
   { const k = kv({ A: { cessato: '', cessTipo: '', eurA: [0] }, B: { oreT: 50, eur: 20, cofin: 0, aOre: [50], md: [[5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]] } });
     const a = await apri('uso155', k), b = await apri(APP, k); const ta = await tx(a.T), tb = await tx(b.T);
-    const pick = t => [(t.match(/RIEPILOGO PER ANNO.{0,400}/) || [''])[0], (t.match(/SALDO FINALE DA FATTURARE € [\d.,]+/) || [''])[0], (t.match(/QUADRO ANNO.{0,500}/) || [''])[0]].join(' | ');
+    const pick = t => [((t.match(/Sezione .*?(?=Riepilogo finale)/) || [''])[0].match(/-?[\d.]+,\d\d/g) || []).join(' '), (t.match(/SALDO FINALE DA FATTURARE € [\d.,]+/) || [''])[0], ((t.match(/QUADRO ANNO.*?(?=Vai a:|RIEPILOGO PER ANNO|Riepilogo per anno|$)/) || [''])[0].match(/-?[\d.]+,\d\d/g) || []).join(' ')].join(' | ');
     c('V19', 'Senza trasferimenti né tariffa dell\'anno diversa: riepilogo, saldo e quadro anno identici alla ver155', 'identici', pick(tb).slice(0, 120), pick(ta) === pick(tb));
     c('V20', 'Errori di pagina', '0', a.T.errori.length + b.T.errori.length, a.T.errori.length + b.T.errori.length === 0); await a.ctx.close(); await b.ctx.close(); }
   await L.chiudi(); L.fine('uso-ver156');
