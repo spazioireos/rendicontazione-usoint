@@ -119,6 +119,24 @@ input[type=number]{-moz-appearance:textfield}
   .uso-pulsp-b button:hover{ background:#eef2ff; }
   .uso-pulsp-b button.uso-pulsp-tutte{ border-left-color:#166534; color:#166534; }
 
+
+/* ver176 (09/12/2026, Christian: «REVISIONE GRAFICA E SEMPLIFICAZIONE DELLA PARTE INFERIORE»): sezioni sotto le voci, tutte uguali */
+.uso-vai{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 10px 0;padding:8px 10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;font-size:12.5px;font-weight:800;color:#334155}
+.uso-vai button{min-height:32px;padding:4px 12px;border-radius:16px;border:1.5px solid #1f4e82;background:#fff;color:#1f4e82;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
+.uso-vai button:hover{background:#eef5fc}
+.uso-sez{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:10px!important;padding:10px 12px!important;margin-top:10px!important;box-shadow:0 1px 3px rgba(15,23,42,.07);scroll-margin-top:12px}
+.uso-sez-tit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:800;color:#0f172a;margin:0 0 2px;line-height:1.25}
+.uso-sez-sub{font-size:12.5px;color:#475569;font-weight:600;margin:0 0 8px;line-height:1.4}
+.uso-sez-tit .uso-sez-badge{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:10px}
+.uso-riass [style*="font-size: 8px"],.uso-riass [style*="font-size: 9px"],.uso-riass [style*="font-size: 10px"],.uso-riass [style*="font-size: 11px"],.uso-riass [style*="font-size: 12px"]{font-size:12.5px!important}
+.uso-riass select,.uso-riass button{min-height:30px}
+.uso-soldi [style*="font-size: 8px"]:not(table):not(table *),.uso-soldi [style*="font-size: 9px"]:not(table):not(table *),.uso-soldi [style*="font-size: 10px"]:not(table):not(table *),.uso-soldi [style*="font-size: 11px"]:not(table):not(table *),.uso-soldi [style*="font-size: 12px"]:not(table):not(table *){font-size:12.5px!important}
+.uso-pieg-riga{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;margin-bottom:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:12.5px;color:#14532d;font-weight:700}
+.uso-pieg-b{min-height:30px;padding:3px 10px;border-radius:14px;border:1.5px solid #15803d;background:#fff;color:#15803d;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit;margin-left:auto}
+.uso-pieg-chiudi{margin:0 0 4px auto;display:block}
+.uso-come summary{cursor:pointer;color:#1d4ed8;font-weight:700;font-size:12.5px;margin:8px 0 4px}
+.uso-fatt-add{background:#1f4e82!important;color:#fff!important;border:none!important;min-height:34px;padding:5px 14px!important;border-radius:8px!important;font-size:13px!important;font-weight:800!important;cursor:pointer}
+@media (max-width:900px){.uso-vai{margin:10px 4px 0}.uso-sez-tit{font-size:15px}}
 </style>
 </head>
 <body>
@@ -235,7 +253,7 @@ function fbSync(uid){return fbDb.collection("users").doc(uid).collection("kv").g
 function fbPush(uid){var batch=fbDb.batch();var n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("usoint")===0){batch.set(fbDb.collection("users").doc(uid).collection("kv").doc(k),{v:localStorage.getItem(k)});n++}}if(n>0)return batch.commit().then(function(){return n});return Promise.resolve(0)}
 const MESI=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VER="ver175";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
+const VER="ver176";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
 function nomeFile(base,ext){var mm=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];var d=new Date();var o={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"2-digit",month:"numeric",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value})}catch(e){o={day:("0"+d.getDate()).slice(-2),month:String(d.getMonth()+1),year:String(d.getFullYear()).slice(-2),hour:("0"+d.getHours()).slice(-2),minute:("0"+d.getMinutes()).slice(-2)}}var gg=("0"+o.day).slice(-2),mmm=mm[(+o.month)-1]||"",aa=o.year,HH=("0"+o.hour).slice(-2),MM=("0"+o.minute).slice(-2);if(HH==="24")HH="00";return base+" "+gg+mmm+aa+" - "+VER+" - "+HH+"."+MM+"."+ext}
 function markSaved(ok){try{var t=document.getElementById("usoint-savetoast");if(!t){t=document.createElement("div");t.id="usoint-savetoast";t.style.cssText="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999999;background:#dc2626;color:#fff;padding:12px 20px;border-radius:10px;font-family:'Nunito','Segoe UI',sans-serif;font-weight:800;font-size:14px;line-height:1.35;box-shadow:0 6px 22px rgba(220,38,38,.5);max-width:92vw;text-align:center;cursor:pointer";t.onclick=function(){t.style.display="none"};document.body.appendChild(t)}if(ok){t.style.display="none"}else{t.textContent="⚠ SALVATAGGIO NON RIUSCITO — memoria piena o disattivata (es. navigazione privata). I dati NON sono stati salvati. (clic per chiudere)";t.style.display="block"}}catch(e){if(!ok){try{alert("SALVATAGGIO NON RIUSCITO: i dati NON sono stati salvati (memoria piena o navigazione privata).")}catch(_e){}}}return ok}
 const calcCY=(s,e)=>{if(!s||!e)return[];const sd=dLoc(s),ed=dLoc(e);if(isNaN(sd)||isNaN(ed)||ed<=sd)return[];const r=[];for(let y=sd.getFullYear();y<=ed.getFullYear();y++){const fm=y===sd.getFullYear()?sd.getMonth():0,lm=y===ed.getFullYear()?ed.getMonth():11,ms=[];for(let m=0;m<12;m++){ms.push({month:m,label:MESI[m],disabled:m<fm||m>lm})}r.push({year:y,months:ms,n:lm-fm+1,partial:(lm-fm+1)<12,fm:fm,lm:lm})}return r};
@@ -336,6 +354,7 @@ function selTutto(el){if(!el||!el.select)return;var vivo=true;var su=function(){
    valore messo dall'app sono grigie; dove si puo' correggere, si corregge col doppio clic. */
 function grAuto(w,extra){return Object.assign({display:"inline-block",width:w,boxSizing:"border-box",border:"2px solid #cbd5e1",background:"#f1f5f9",color:"#64748b",padding:"3px 2px",fontSize:9,fontWeight:700,textAlign:"center",borderRadius:4,cursor:"help",fontFamily:"'Nunito','Segoe UI',sans-serif",whiteSpace:"nowrap"},extra||{})}
 function ricDaTrasf(P,i){var nm=normA((P[i]&&P[i].nome)||"");if(!nm)return null;var t=0,n=0;(P||[]).forEach(function(q,j){if(j===i)return;(q.trasf||[]).forEach(function(x){if(x&&normA(x.a||"")===nm){n++;t+=(x.imp||0)}})});return n?R2(t):null}
+function Pieg(props){/* ver176: riga già a posto mostrata chiusa, «Dettagli e modifica» la riapre */var st=useState(false),ap=st[0],setAp=st[1];if(!props.chiudibile)return props.children;if(!ap)return <div className="uso-pieg-riga"><span>{props.sintesi}</span><button className="uso-pieg-b" onClick={function(){setAp(true)}} title="Riapre questa riga per vedere i trasferimenti o cambiare il subentro">▾ Dettagli e modifica</button></div>;return <div><button className="uso-pieg-b uso-pieg-chiudi" onClick={function(){setAp(false)}}>▴ Chiudi i dettagli</button>{props.children}</div>}
 function NumIn({value,onChange,style,w,eur,ore,prec,onZero}){
   const[txt,setTxt]=useState("");
   const[focused,setFocused]=useState(false);
@@ -1403,7 +1422,8 @@ function PV({pid,onBack}){
         </div>
       </div>
     </div>}
-    {!mo&&<div style={{marginTop:8}}>
+    {function(){var vai=function(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})};var hasR=!mo&&(P.some(function(p){return p.cessato})||B.some(function(b){return b.cessato}));return <div className="uso-vai"><span>Vai a:</span>{hasR?<button onClick={function(){vai("uso-s-riass")}}>📋 Riassegnazione</button>:null}<button onClick={function(){vai("uso-s-anno")}}>📊 Riepilogo per anno</button><button onClick={function(){vai("uso-s-soldi")}}>💶 Chi mette i soldi</button><button onClick={function(){vai("uso-s-cons")}}>📄 Saldo da fatturare</button><button onClick={function(){vai("uso-s-fatt")}}>🧾 Fatture</button><button onClick={function(){window.scrollTo({top:0,behavior:"smooth"})}}>▲ Torna su</button></div>}()}
+    {!mo&&<div id="uso-s-riass" style={{marginTop:8}}>
         {function(){
           var cessatiList=P.map(function(p,i){return{p:p,i:i,calc:pC[i]}}).filter(function(o){return o.p.cessato});
           if(cessatiList.length===0)return null;
@@ -1430,8 +1450,9 @@ function PV({pid,onBack}){
           }).filter(function(o){return true});/* ver149: ogni cessato resta nel riquadro, anche a residui trasferiti (si vede a chi) e per scegliere chi subentra */
           if(datiCess.length===0)return null;
           var vincolato=!!data.vincolo;
-          return(<div style={{margin:"8px 10px",padding:"8px 10px",background:"#fff7ed",border:"1.5px solid #fed7aa",borderRadius:8}}>
-            <div style={{fontSize:11,fontWeight:800,color:"#9a3412",marginBottom:6,display:"flex",alignItems:"center",gap:6}}>📋 Riassegnazione residui di operatori cessati <span style={{fontSize:8,fontWeight:700,padding:"1px 6px",borderRadius:4,background:vincolato?"#fffbeb":"#f0fdf4",color:vincolato?"#d97706":"#16a34a",border:"1px solid "+(vincolato?"#fde68a":"#bbf7d0")}}>{vincolato?"🔒 VINCOLATO — per anno":"🔓 LIBERO — importo globale"}</span></div>
+          return(<div className="uso-sez uso-riass" style={{margin:"8px 10px"}}>
+            <div className="uso-sez-tit">📋 Riassegnazione residui di operatori cessati <span className="uso-sez-badge" style={{background:vincolato?"#fffbeb":"#f0fdf4",color:vincolato?"#d97706":"#16a34a",border:"1px solid "+(vincolato?"#fde68a":"#bbf7d0")}}>{vincolato?"🔒 VINCOLATO — per anno":"🔓 LIBERO — importo globale"}</span></div>
+            <div className="uso-sez-sub">Per ogni persona che ha finito: come è finita, chi subentra e a chi vanno i soldi che restano. Le persone già a posto sono chiuse in una riga verde: «Dettagli e modifica» le riapre.</div>
             {(function(){var vp=vecchiPassaggi(P);if(!vp.conv.length&&!vp.man.length)return null;var nmI=function(k){return P[k].nome||("Op."+(k+1))};var riga=function(r){return nmI(r.c)+" → "+nmI(r.j)+": "+fO(r.h)+" h = "+fmtE(r.imp)};
                 var converti=function(){if(!window.confirm("Convertire "+vp.conv.length+(vp.conv.length===1?" passaggio":" passaggi")+" nel sistema di oggi?\n\n"+vp.conv.map(function(r){return"• "+riga(r)}).join("\n")+"\n\nChi cede ritrova queste ore nelle sue annualità e risulta «Trasferito € … a …». Chi subentra riceve gli stessi euro, con la stessa % di finanziamento di chi cede, e li spende al suo costo orario. I costi non cambiano.\n\nFinché non premi 💾 Salva, ricaricando la pagina torna tutto com'era. Per poter tornare indietro anche dopo, fai prima un 💾 Backup dati dalla Home."))return;upd(convertiPassaggi)};
                 return <div style={{margin:"0 0 8px",padding:"6px 8px",background:"#eff6ff",border:"1.5px solid #93c5fd",borderRadius:6,fontSize:12.5,color:"#1e3a8a",lineHeight:1.35}}>
@@ -1465,7 +1486,9 @@ function PV({pid,onBack}){
                 upd(function(d){var arr=[...d.personnel];if(jSub>=0&&jSub!==j){arr[jSub]={...arr[jSub],subentro:"",subentroDi:""}}arr[j]={...arr[j],subentro:iso,subentroDi:(p.nome||"")};return{...d,personnel:arr}});
               };
               var togliSub=function(){if(jSub<0)return;if(!window.confirm("Togliere il subentro di «"+nSub+"» (dal "+isoToIt(P[jSub].subentro)+")? I suoi mesi prima di quella data tornano compilabili. (serve 💾 per salvare)"))return;upd(function(d){var arr=[...d.personnel];arr[jSub]={...arr[jSub],subentro:"",subentroDi:""};return{...d,personnel:arr}});var nk={};nk["sub-"+i]=null;nk["subd-"+i]=null;setRiassTo(Object.assign({},riassTo,nk))};
-              return(<div key={i} style={{marginBottom:8,paddingBottom:8,borderBottom:"1px dashed #fed7aa"}}>
+              var _trEur=trs.reduce(function(a,t){return a+((t&&t.eur)?(t.imp||0):0)},0);var chiud=fatto&&!trs.some(trsErr)&&((p.cessTipo==="esaur"&&jSub<0)||(p.cessTipo==="sub"&&jSub>=0&&P[jSub].subentro===giornoDopo(p.cessato)));/* ver176: riga già a posto = chiusa */
+              var sint=<>✓ <b>{p.nome||"Op."+(i+1)}</b> — {cessEtich(p)}{p.cessato?" ("+isoToIt(p.cessato)+")":""}{jSub>=0?<> · subentra <b>{nSub}</b> dal {isoToIt(P[jSub].subentro)}</>:null}{_trEur>0.005?<> · trasferiti {fmtE(_trEur)}</>:(o.residui.length===0&&!trs.length?" · nessun residuo":"")}</>;
+              return(<Pieg key={i} chiudibile={chiud} sintesi={sint}><div style={{marginBottom:8,paddingBottom:8,borderBottom:"1px dashed #fed7aa"}}>
                 <div style={{fontSize:10,fontWeight:700,color:"#1e293b",marginBottom:4,opacity:fatto?0.5:1}}>{p.nome||"Op."+(i+1)} <span style={{fontSize:8,color:"#dc2626",fontWeight:700}}>{cessEtich(p)}{p.cessato?" ("+isoToIt(p.cessato)+")":""}</span>{fatto?<span style={{fontSize:8,color:"#16a34a",fontWeight:700,marginLeft:6}}>{(trs.length||vecchio||o.residui.length>0)?"✓ residui trasferiti":"nessun residuo da trasferire"}</span>:null}</div>
                 <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:5,fontSize:10,flexWrap:"wrap",padding:"3px 6px",background:"#f0fdf4",border:"1px solid #86efac",borderRadius:5}}>
                   <span style={{color:"#9a3412",fontWeight:700}}>Tipo di fine:</span>
@@ -1531,7 +1554,7 @@ function PV({pid,onBack}){
                       }} style={{background:(o.saldoImp<=0.001?"#e2e8f0":"#16a34a"),color:(o.saldoImp<=0.001?"#94a3b8":"#fff"),border:"none",padding:"3px 10px",borderRadius:4,cursor:(o.saldoImp<=0.001?"default":"pointer"),pointerEvents:(o.saldoImp<=0.001?"none":"auto"),fontSize:9,fontWeight:700}}>{o.saldoImp<=0.001?"✓ Trasferito":"Trasferisci su prima annualità ("+(cy[0]?cy[0].year:"")+")"}</button>
                     </div>);
                   })()}
-              </div>);
+              </div></Pieg>);
             })}
             <div style={{fontSize:8,color:"#9a3412",fontStyle:"italic",marginTop:4}}>Residuo = importo allocato − consumato. {vincolato?"Vincolato: riassegnazione per anno.":"Libero: tutto sull'anno corrente."} Il trasferimento passa euro: il budget del ruolo non cambia, lo storico (ore lavorate) resta invariato.</div>
           </div>);
@@ -1555,8 +1578,8 @@ function PV({pid,onBack}){
           }).filter(function(o){return o.b.cessato && (o.avanzi.length>0 || o.saldoImp>0.001)});
           if(datiAv.length===0)return null;
           var vincolato=!!data.vincolo;
-          return(<div style={{margin:"8px 10px",padding:"8px 10px",background:"#eff6ff",border:"1.5px solid #bfdbfe",borderRadius:8}}>
-            <div style={{fontSize:11,fontWeight:800,color:"#1d4ed8",marginBottom:6,display:"flex",alignItems:"center",gap:6}}>💶 Riassegnazione avanzi Beni/Servizi <span style={{fontSize:8,fontWeight:700,padding:"1px 6px",borderRadius:4,background:vincolato?"#fffbeb":"#f0fdf4",color:vincolato?"#d97706":"#16a34a",border:"1px solid "+(vincolato?"#fde68a":"#bbf7d0")}}>{vincolato?"🔒 VINCOLATO — per anno":"🔓 LIBERO — importo globale"}</span></div>
+          return(<div className="uso-sez uso-riass" style={{margin:"8px 10px"}}>
+            <div className="uso-sez-tit">💶 Riassegnazione avanzi Beni/Servizi <span className="uso-sez-badge" style={{background:vincolato?"#fffbeb":"#f0fdf4",color:vincolato?"#d97706":"#16a34a",border:"1px solid "+(vincolato?"#fde68a":"#bbf7d0")}}>{vincolato?"🔒 VINCOLATO — per anno":"🔓 LIBERO — importo globale"}</span></div>
             {datiAv.map(function(o){
               var b=o.b,i=o.i;
               var altreVoci=B.map(function(bb,ii){return{nome:(bb.voce||"Voce "+(ii+1))+(bb.cessato?" (CESS.)":""),idx:ii}}).filter(function(o2){return o2.idx!==i});
@@ -1610,12 +1633,9 @@ function PV({pid,onBack}){
         }()}
     </div>}
 
-    {/* === SEPARATORE === */}
-    <div style={{borderTop:"3px solid #1e293b",marginTop:8}}></div>
-
-    {/* === RIEPILOGO ANNUALE === */}
-    <div style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
-      <div style={{fontSize:11,fontWeight:700,color:"#1e293b",marginBottom:4}}>RIEPILOGO PER ANNO</div>
+    {/* === RIEPILOGO ANNUALE (ver176: sezione con titolo e spiegazione, via la riga nera) === */}
+    <div id="uso-s-anno" className="uso-sez" style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
+      <div className="uso-sez-tit">📊 Riepilogo per anno</div><div className="uso-sez-sub">Ore e soldi spesi, anno per anno. <b>€ tot.</b> = spesa totale · <b style={{color:"#000080"}}>€ fin.</b> = parte del Committente · <b style={{color:"#c71585"}}>€ cof.</b> = parte tua (Spazio Ireos).</div>
       <table style={{borderCollapse:"collapse",fontSize:10,width:"100%",fontFamily:"'Nunito','Segoe UI',sans-serif",border:"1px solid #94a3b8"}}>
         <thead><tr style={{background:"#fff"}}>
           <th style={{...thF,minWidth:100}}>Sezione</th>
@@ -1657,8 +1677,8 @@ function PV({pid,onBack}){
     </div>
 
     {/* === VERIFICA GLOBALE ANNUA === */}
-    <div style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
-      <div style={{fontSize:12,fontWeight:800,color:"#1e293b",marginBottom:6}}>Riepilogo finale — chi mette i soldi</div>{function(){var budTot=pC.reduce(function(a,c){return a+c.F},0)+bC.reduce(function(a,c){return a+c.F},0);var quTua=pC.reduce(function(a,c){return a+c.F*c.J/100},0)+bC.reduce(function(a,c){return a+c.F*c.J/100},0);var quCom=budTot-quTua;var pCom=budTot>0?quCom/budTot*100:0,pTua=budTot>0?quTua/budTot*100:0;return<div style={{display:"flex",gap:8,marginBottom:8,flexWrap:"wrap"}}><div style={{flex:1,minWidth:210,background:"#eff6ff",border:"2px solid #1d4ed8",borderRadius:8,padding:"8px 12px"}}><div style={{fontSize:10,fontWeight:700,color:"#1d4ed8"}}>Quota Committente (la mette il finanziatore)</div><div style={{fontSize:21,fontWeight:800,color:"#1d4ed8",lineHeight:1.1}}>{fmtE(quCom)}</div><div style={{fontSize:11,fontWeight:700,color:"#2563eb"}}>{fmtN(pCom)}% del progetto</div></div><div style={{flex:1,minWidth:210,background:"#f5f3ff",border:"2px solid #1d4ed8",borderRadius:8,padding:"8px 12px"}}><div style={{fontSize:10,fontWeight:700,color:"#1d4ed8"}}>Quota tua — Spazio Ireos (la metti tu)</div><div style={{fontSize:21,fontWeight:800,color:"#1d4ed8",lineHeight:1.1}}>{fmtE(quTua)}</div><div style={{fontSize:11,fontWeight:700,color:"#8b5cf6"}}>{fmtN(pTua)}% del progetto</div></div></div>}()}
+    <div id="uso-s-soldi" className="uso-sez uso-soldi" style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
+      <div className="uso-sez-tit">💶 Riepilogo finale — chi mette i soldi</div><div className="uso-sez-sub">Quanto mette il Committente e quanto metti tu: previsto nel budget e usato finora, anno per anno. Sotto, se i conti tornano e il saldo da fatturare.</div>{function(){var budTot=pC.reduce(function(a,c){return a+c.F},0)+bC.reduce(function(a,c){return a+c.F},0);var quTua=pC.reduce(function(a,c){return a+c.F*c.J/100},0)+bC.reduce(function(a,c){return a+c.F*c.J/100},0);var quCom=budTot-quTua;var pCom=budTot>0?quCom/budTot*100:0,pTua=budTot>0?quTua/budTot*100:0;return<div style={{display:"flex",gap:8,marginBottom:8,flexWrap:"wrap"}}><div style={{flex:1,minWidth:210,background:"#eff6ff",border:"2px solid #1d4ed8",borderRadius:8,padding:"8px 12px"}}><div style={{fontSize:10,fontWeight:700,color:"#1d4ed8"}}>Quota Committente (la mette il finanziatore)</div><div style={{fontSize:21,fontWeight:800,color:"#1d4ed8",lineHeight:1.1}}>{fmtE(quCom)}</div><div style={{fontSize:11,fontWeight:700,color:"#2563eb"}}>{fmtN(pCom)}% del progetto</div></div><div style={{flex:1,minWidth:210,background:"#f5f3ff",border:"2px solid #1d4ed8",borderRadius:8,padding:"8px 12px"}}><div style={{fontSize:10,fontWeight:700,color:"#1d4ed8"}}>Quota tua — Spazio Ireos (la metti tu)</div><div style={{fontSize:21,fontWeight:800,color:"#1d4ed8",lineHeight:1.1}}>{fmtE(quTua)}</div><div style={{fontSize:11,fontWeight:700,color:"#8b5cf6"}}>{fmtN(pTua)}% del progetto</div></div></div>}()}
       <table style={{borderCollapse:"collapse",fontSize:10,width:"100%",border:"1px solid #94a3b8",fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
         <thead><tr style={{background:"#fff"}}>
           <th style={{...thF,minWidth:90}}></th>
@@ -1718,9 +1738,9 @@ function PV({pid,onBack}){
           dettaglio=<span>Massimo che ti dà il Committente: <strong style={{color:"#1d4ed8"}}>{fmtE(budFinTot)}</strong> · Già usato: <strong style={{color:finOk?"#15803d":"#b91c1c"}}>{fmtE(finTot)}</strong><br/><span style={{fontSize:15,fontWeight:800}}>{finOk?"Ti resta ancora da spendere (finanziato): ":"Hai sforato di: "}<span style={{color:finOk?"#15803d":"#b91c1c"}}>{fmtE(Math.abs(margine))}</span></span></span>;
         }
         return(<div>
-          <div style={{marginTop:6,padding:"12px 16px",background:finOk?"#f0fdf4":"#fef2f2",borderRadius:8,border:"4px solid "+(finOk?"#39FF14":"#FF3131"),boxShadow:"0 0 12px "+(finOk?"rgba(57,255,20,.5)":"rgba(255,49,49,.5)"),fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
-            <div style={{fontSize:14,fontWeight:800,color:finOk?"#15803d":"#b91c1c",marginBottom:4,letterSpacing:.5}}>{titolo}</div>
-            <div style={{fontSize:11,color:"#334155",lineHeight:1.6,fontWeight:600}}>{dettaglio}</div>
+          <div style={{marginTop:8,padding:"10px 14px",background:finOk?"#f0fdf4":"#fef2f2",borderRadius:8,border:"2px solid "+(finOk?"#16a34a":"#dc2626"),fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
+            <div style={{fontSize:15,fontWeight:800,color:finOk?"#15803d":"#b91c1c",marginBottom:4,letterSpacing:.5}}>{titolo}</div>
+            <div style={{fontSize:12.5,color:"#334155",lineHeight:1.5,fontWeight:600}}>{dettaglio}</div>
           </div>
           <div style={{marginTop:4,padding:"6px 8px",background:ok?"#f0fdf4":"#fef2f2",borderRadius:4,border:"1px solid "+(ok?"#bbf7d0":"#fca5a5"),fontSize:10,fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
           <div style={{fontWeight:700,color:ok?"#166534":"#991b1b",marginBottom:2}}>{ok?"✓ La tua quota copre quanto serve":"⚠ La tua quota non basta ancora"}</div>
@@ -1731,18 +1751,18 @@ function PV({pid,onBack}){
             <span style={{marginLeft:6}}>· Quota tua messa: </span><strong style={{color:ok?"#16a34a":"#dc2626"}}>{fmtE(cofEff)}</strong>
           </div>
         </div>
-        <div style={{marginTop:8,padding:"12px 16px",background:"#eff6ff",borderRadius:8,border:"3px solid #2563eb",fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
-          <div style={{fontSize:13,fontWeight:900,color:"#1d4ed8",marginBottom:8,letterSpacing:.3}}>📄 CONSUNTIVO FINALE — saldo da fatturare al Committente</div>
+        <div id="uso-s-cons" style={{marginTop:10,padding:"10px 14px",background:"#eff6ff",borderRadius:10,border:"2px solid #2563eb",fontFamily:"'Nunito','Segoe UI',sans-serif",scrollMarginTop:12}}>
+          <div style={{fontSize:16,fontWeight:900,color:"#1d4ed8",marginBottom:8}}>📄 CONSUNTIVO FINALE — saldo da fatturare al Committente</div>
           <div style={{padding:"14px 18px",borderRadius:10,textAlign:"center",background:daFatt<-0.01?"#fef2f2":(daFatt>0.01?"#f0fdf4":"#f8fafc"),border:"4px solid "+(daFatt<-0.01?"#FF3131":(daFatt>0.01?"#39FF14":"#cbd5e1")),boxShadow:daFatt<-0.01?"0 0 12px rgba(255,49,49,.35)":(daFatt>0.01?"0 0 12px rgba(57,255,20,.4)":"none")}}>
             <div style={{fontSize:12,fontWeight:900,letterSpacing:1.2,color:daFatt<-0.01?"#b91c1c":(daFatt>0.01?"#15803d":"#475569")}}>{daFatt>0.01?"► SALDO FINALE DA FATTURARE":(daFatt<-0.01?"⚠ HAI GIÀ FATTURATO IN PIÙ":"✓ FATTURAZIONE ALLINEATA")}</div>
             <div style={{fontSize:28,fontWeight:900,marginTop:3,lineHeight:1.1,color:daFatt<-0.01?"#b91c1c":(daFatt>0.01?"#15803d":"#475569")}}>{Math.abs(daFatt)>0.01?fmtE(Math.abs(daFatt)):fmtE(0)}</div>
           </div>
-          <div style={{fontSize:10,color:"#64748b",fontWeight:600,margin:"8px 0 6px",lineHeight:1.5}}>Metodo «% sul totale» (come il Committente): il finanziato che ti spetta è lo speso complessivo meno la tua quota di cofinanziamento ({fmtN(pctCof)}%) calcolata sul totale del progetto. Il saldo qui sopra è quel finanziato meno gli acconti/fatture già emessi — a prescindere da come hai distribuito la spesa tra le voci.</div>{oltreCom&&<div style={{fontSize:12.5,color:"#b91c1c",fontWeight:700,margin:"0 0 8px",lineHeight:1.45,background:"#fef2f2",border:"1px solid #fca5a5",borderRadius:6,padding:"6px 10px"}}>⚠ Lo speso supera il budget: il Committente non mette mai più dell'impegnato ({fmtE(finMaxCom)}). La parte oltre ({fmtE(extraTua)}) resta a tuo carico, insieme alla tua quota.</div>}
+          <details className="uso-come"><summary>ⓘ Come si calcola il saldo</summary><div style={{fontSize:12.5,color:"#475569",fontWeight:600,margin:"0 0 6px",lineHeight:1.45}}>Metodo «% sul totale» (come il Committente): il finanziato che ti spetta è lo speso complessivo meno la tua quota di cofinanziamento ({fmtN(pctCof)}%) calcolata sul totale del progetto. Il saldo qui sopra è quel finanziato meno gli acconti/fatture già emessi — a prescindere da come hai distribuito la spesa tra le voci.</div></details>{oltreCom&&<div style={{fontSize:12.5,color:"#b91c1c",fontWeight:700,margin:"0 0 8px",lineHeight:1.45,background:"#fef2f2",border:"1px solid #fca5a5",borderRadius:6,padding:"6px 10px"}}>⚠ Lo speso supera il budget: il Committente non mette mai più dell'impegnato ({fmtE(finMaxCom)}). La parte oltre ({fmtE(extraTua)}) resta a tuo carico, insieme alla tua quota.</div>}
           <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
-            <div style={{flex:"1 1 130px",background:"#fff",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:9,color:"#64748b",fontWeight:700}}>Speso complessivo</div><div style={{fontSize:15,fontWeight:800,color:"#1e293b"}}>{fmtE(spesoTot)}</div></div>
-            <div style={{flex:"1 1 130px",background:"#fff",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:9,color:"#64748b",fontWeight:700}}>Tua quota ({fmtN(pctCof)}%)</div><div style={{fontSize:15,fontWeight:800,color:"#c71585"}}>{fmtE(cofRich)}</div></div>
-            <div style={{flex:"1 1 130px",background:"#fff",border:"1px solid #bbf7d0",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:9,color:"#64748b",fontWeight:700}}>Finanziato che ti spetta</div><div style={{fontSize:15,fontWeight:900,color:"#15803d"}}>{fmtE(finSpetta)}</div></div>
-            <div style={{flex:"1 1 130px",background:"#fff",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:9,color:"#64748b",fontWeight:700}}>Già fatturato (acconti)</div><div style={{fontSize:15,fontWeight:800,color:"#1e293b"}}>{fmtE(fattTot)}</div></div>
+            <div style={{flex:"1 1 150px",background:"#fff",borderRadius:8,padding:"6px 10px",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:12.5,color:"#475569",fontWeight:700}}>Speso complessivo</div><div style={{fontSize:15,fontWeight:800,color:"#1e293b"}}>{fmtE(spesoTot)}</div></div>
+            <div style={{flex:"1 1 150px",background:"#fff",borderRadius:8,padding:"6px 10px",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:12.5,color:"#475569",fontWeight:700}}>Tua quota ({fmtN(pctCof)}%)</div><div style={{fontSize:15,fontWeight:800,color:"#c71585"}}>{fmtE(cofRich)}</div></div>
+            <div style={{flex:"1 1 150px",background:"#fff",borderRadius:8,padding:"6px 10px",border:"1px solid #bbf7d0",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:12.5,color:"#475569",fontWeight:700}}>Finanziato che ti spetta</div><div style={{fontSize:15,fontWeight:900,color:"#15803d"}}>{fmtE(finSpetta)}</div></div>
+            <div style={{flex:"1 1 150px",background:"#fff",borderRadius:8,padding:"6px 10px",border:"1px solid #dbeafe",borderRadius:6,padding:"6px 10px"}}><div style={{fontSize:12.5,color:"#475569",fontWeight:700}}>Già fatturato (acconti)</div><div style={{fontSize:15,fontWeight:800,color:"#1e293b"}}>{fmtE(fattTot)}</div></div>
           </div>
         </div>
         {function(){
@@ -1771,14 +1791,12 @@ function PV({pid,onBack}){
       }()}
     </div>
 
-    {/* === SEPARATORE */}
-    <div style={{borderTop:"3px solid #1e293b",marginTop:8}}></div>
-    {/* === FATTURAZIONE === */}
-    <div style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
-        <div style={{fontSize:11,fontWeight:700,color:"#1e293b"}}>FATTURAZIONE AL COMMITTENTE</div>
-        <button onClick={addFatt} style={{...bSec,fontSize:9,padding:"3px 8px"}}>+ Aggiungi fattura</button>
-      </div>
+    {/* === FATTURAZIONE (ver176: sezione con titolo e spiegazione, via la riga nera) === */}
+    <div id="uso-s-fatt" className="uso-sez uso-soldi" style={{background:"#fff",borderRadius:6,border:"1px solid #e2e8f0",marginTop:4,padding:"6px 10px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+        <div className="uso-sez-tit">🧾 FATTURAZIONE AL COMMITTENTE</div>
+        <button className="uso-fatt-add" onClick={addFatt} style={{...bSec,fontSize:9,padding:"3px 8px"}}>+ Aggiungi fattura</button>
+      </div><div className="uso-sez-sub">Le fatture già emesse al Committente (acconti e saldo). I riquadri in fondo dicono quanto hai fatturato e quanto resta.</div>
       {FT.length>0&&<table style={{borderCollapse:"collapse",fontSize:10,width:"100%",border:"1px solid #94a3b8",fontFamily:"'Nunito','Segoe UI',sans-serif"}}>
         <thead><tr style={{background:"#fff"}}>
           <th style={{...thF,textAlign:"center",minWidth:30}}>N°</th>
@@ -1796,11 +1814,11 @@ function PV({pid,onBack}){
               <td style={tdF}><In value={ft.numero} onChange={function(v){updFatt(i,"numero",v)}} type="text" w={100}/></td>
               <td style={tdF}><Sel value={ft.tipo} onChange={function(v){updFatt(i,"tipo",v)}} options={[{v:"acconto",l:"Acconto"},{v:"saldo",l:"Saldo"}]} w={90}/></td>
               <td style={tdF}><NumIn value={ft.importo} onChange={function(v){updFatt(i,"importo",v)}} w={110} eur={true}/></td>
-              <td style={tdF}><button onClick={function(){delFatt(i,ft)}} style={{background:"none",border:"none",color:"#dc2626",cursor:"pointer",fontSize:12}}>✕</button></td>
+              <td style={tdF}><button onClick={function(){delFatt(i,ft)}} title="Elimina questa fattura" style={{background:"none",border:"none",color:"#dc2626",cursor:"pointer",fontSize:16,minWidth:30,minHeight:30}}>✕</button></td>
             </tr>)})}
         </tbody>
       </table>}
-      {FT.length===0&&<div style={{padding:"8px 0",color:"#94a3b8",fontSize:10,textAlign:"center"}}>Nessuna fattura registrata</div>}
+      {FT.length===0&&<div style={{padding:"8px 0",color:"#64748b",fontSize:12.5,textAlign:"center"}}>Nessuna fattura registrata</div>}
       {function(){var totFatt=FT.reduce(function(a,f){return a+f.importo},0);var totAcconti=FT.filter(function(f){return f.tipo==="acconto"}).reduce(function(a,f){return a+f.importo},0);var totSaldi=FT.filter(function(f){return f.tipo==="saldo"}).reduce(function(a,f){return a+f.importo},0);var totSpesoFin=pC.reduce(function(a,c){return a+c.EX},0)+bC.reduce(function(a,c){return a+c.EX},0);var budgetFin=pC.reduce(function(a,c){return a+c.F*c.I/100},0)+bC.reduce(function(a,c){return a+c.F*c.I/100},0);var diffSpeso=totFatt-totSpesoFin;var diffBudget=budgetFin-totFatt;return(
         <div style={{display:"flex",gap:8,marginTop:6,flexWrap:"wrap"}}>
           <div style={{flex:1,minWidth:130,padding:"6px 8px",background:"#f8fafc",borderRadius:6,border:"1px solid #e2e8f0"}}>
