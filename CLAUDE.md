@@ -55,7 +55,7 @@ USOINT sta per **"uso interno"**.
   `usoint-tariffe`, `usoint-simul`, **`usoint-codici`** (dalla ver136: codice operatore → riga).
   Accesso mail+password.
 - **Numero di revisione**: costante `const VER` (riga ~67), mostrata in **tre punti** (Home,
-  scheda progetto, Riepilogo operatori). **Attuale: ver165 · 09dic26 — approvata da Christian e portata su `main` il 09/12/2026 («Nu\* per portarla su main»)** (prima su `main` la ver164). Prima: **ver164 · 05dic26 — approvata da Christian e portata su `main` il 05/12/2026 («Nu\*»)** (prima su `main` la ver163). Prima: **ver163 · 04dic26 — approvata da Christian e portata su `main` il 05/12/2026 («Nu\*»)** (prima su `main` la ver162). Prima: **ver162 · 28nov26 — approvata da Christian e portata su `main` il 28/11/2026 («Nu\*»)** (prima su `main` la ver161, approvata il 28/11/2026: «Nu\* per mettere la ver161 online e su main») (prima su `main` la ver160, approvata il 28/11/2026 insieme alla ver159: «Nu\* per pubblicare ver159 e ver160 sul sito e su main») (prima su `main` la ver158, approvata il 28/11/2026: «Nu\* dalla ver154 alla ver158») (prima su `main` la ver153, approvata il 27/11/2026: «Nu\*», insieme alla ver152) (prima su `main` la ver151, approvata il 27/11/2026: «Lascia ver151 online») (prima su `main` la ver150, approvata il 27/11/2026: «Sì, main») (prima su `main` la ver149, approvata il 27/11/2026: «Nu\* e main», insieme alla ver148) (prima su `main` la ver147, approvata da Christian il 23/11/2026: «main») (prima su `main` la ver146, approvata da Christian il 23/11/2026: «main per ver146»; prima su `main` la ver145, approvata da Christian il 23/11/2026: «main»; prima su `main` la ver144, approvata da Christian il 22/11/2026: «Main»; prima su `main` la ver143, approvata da Christian il 21/11/2026: «Main»; prima la ver142). `VER` finisce anche nei
+  scheda progetto, Riepilogo operatori). **Attuale: ver166 · 09dic26 — sul ramo di lavoro, da approvare** (su `main` la ver165). Prima: **ver165 · 09dic26 — approvata da Christian e portata su `main` il 09/12/2026 («Nu\* per portarla su main»)** (prima su `main` la ver164). Prima: **ver164 · 05dic26 — approvata da Christian e portata su `main` il 05/12/2026 («Nu\*»)** (prima su `main` la ver163). Prima: **ver163 · 04dic26 — approvata da Christian e portata su `main` il 05/12/2026 («Nu\*»)** (prima su `main` la ver162). Prima: **ver162 · 28nov26 — approvata da Christian e portata su `main` il 28/11/2026 («Nu\*»)** (prima su `main` la ver161, approvata il 28/11/2026: «Nu\* per mettere la ver161 online e su main») (prima su `main` la ver160, approvata il 28/11/2026 insieme alla ver159: «Nu\* per pubblicare ver159 e ver160 sul sito e su main») (prima su `main` la ver158, approvata il 28/11/2026: «Nu\* dalla ver154 alla ver158») (prima su `main` la ver153, approvata il 27/11/2026: «Nu\*», insieme alla ver152) (prima su `main` la ver151, approvata il 27/11/2026: «Lascia ver151 online») (prima su `main` la ver150, approvata il 27/11/2026: «Sì, main») (prima su `main` la ver149, approvata il 27/11/2026: «Nu\* e main», insieme alla ver148) (prima su `main` la ver147, approvata da Christian il 23/11/2026: «main») (prima su `main` la ver146, approvata da Christian il 23/11/2026: «main per ver146»; prima su `main` la ver145, approvata da Christian il 23/11/2026: «main»; prima su `main` la ver144, approvata da Christian il 22/11/2026: «Main»; prima su `main` la ver143, approvata da Christian il 21/11/2026: «Main»; prima la ver142). `VER` finisce anche nei
   nomi dei file esportati: incrementarla, non affiancarle un secondo numero.
 - **Strutture utili**: `usoint-orelav` = `{ [norm(nome)]: { [anno]: [12 numeri] } }` (ore
   lavorate, indice 0 = gennaio; `norm` = minuscolo, trim, spazi singoli).
@@ -102,6 +102,21 @@ USOINT sta per **"uso interno"**.
 - **Funzioni presenti**: import automatico (SOLA LETTURA) delle ore lavorate dal database dei
   Dipendenti tramite una **seconda app Firebase** chiamata "dip"; tabella compatta della scheda
   operatore (Lavorate | una colonna per progetto | Tot. rendicontate | Avanzo).
+- 🟥 **ver166 (09/12/2026, Christian: «subentrato mettilo in verdino»; «se qualcuno ha esaurito disponibilità euro con la propria qualifica segna
+  pure quello (in rosso crimson: RUOLO CON FONDI ESAURITI DA APR26)» → «intendo che devi tu indicare il mese giusto»; «le celle mensili orarie della
+  persona con ruolo dai fondi esauriti dal mese x metti le celle in grigiolino e al posto del trattino scrivi FONDI DEL RUOLO ESAURITI»; «compaia solo
+  su chi è l'incaricato ultimo del ruolo, quindi non a un avviato poi cessato se l'indisponibilità è arrivata quando costui era ormai cessato»)**:
+  vista MESI. (1) Pastiglia «SUBENTRATO il» **verdina** `#dcfce7` (era azzurrina). (2) Funzione nuova **`fondiEsauriti(p, pc, cy, yi, P, i)`**
+  (accanto a `assenteAnno`): mese in cui la spesa dell'anno (mesi compilabili, `mI` del motore) raggiunge il **disponibile in euro** dell'anno (`avE`
+  del motore `cP`: budget + ricevuti − ceduti + riporto); se in un anno il disponibile è 0 (libero già speso, vincolato con lo sforo che si porta
+  dietro) vale l'esaurimento di un anno prima; un anno con disponibile nuovo e non esaurito lo azzera. Sotto la qualifica la scritta crimson `#DC143C`
+  **«RUOLO CON FONDI ESAURITI DA MMMAA»** (il ruolo è quello scritto nel budget, il mese lo calcola l'app; classe `uso-fondi-esauriti`). (3) I mesi
+  **dopo** quello dell'esaurimento, se **vuoti**, sono grigi `#e2e8f0` non compilabili con **«FONDI DEL RUOLO ESAURITI»** (classe
+  `uso-cella-fondi`); un mese che ha già ore resta com'è (si vede lo sforo); si riapre da solo se il disponibile aumenta. (4) **Solo l'ultimo
+  incaricato**: chi è cessato con un subentrante (`subentranteDi`) non ha né scritta né celle; chi è cessato senza subentrante le ha solo se i fondi
+  sono finiti entro il mese della cessazione. **Nessun calcolo né dato toccato** (legge il motore). ⚠️ Diciture di Christian; scritti da Claude i
+  suggerimenti. ⚠️ Scelta di Claude: il mese dell'esaurimento resta compilabile, si bloccano i mesi dopo. **Provato**: `collaudo/uso-ver166.cjs`
+  **14/0** (confronto con la ver165 in `/uso165/`; libero, vincolato, anno dopo, ore già scritte oltre i fondi, cessato con e senza subentrante).
 - 🩶 **ver165 (09/12/2026, Christian: «se un lavoratore non è presente in una annata …» → «puoi lasciare ma metti tutti i mesi/anno in grigiolino
   ineditabile. inoltre, per ogni persona, nei fogli anni, scrivi sempre data di avvio, subentro e cessazione» → «ogni anno metti tutti indicandone
   qualifica, data di avvio o di subentro, data di cessazione; e nei mesi di non presenza va tutto reso grigiolino e ineditabile»)**: vista MESI.
@@ -110,7 +125,7 @@ USOINT sta per **"uso interno"**.
   in servizio …»). I **mesi dopo la cessazione** dell'anno della cessazione passano dal rosa `#fbe4e4` al **grigio** (stessi colori dei mesi prima
   del subentro, che erano già grigi). Sotto il nome, al posto del solo ruolo: **«Qualifica: RUOLO (inquadramento)»** (classe `uso-qual-op`) e
   **«AVVIATO il gg/mm/aaaa»** (inizio del lavoro, per il titolare iniziale) oppure **«SUBENTRATO il gg/mm/aaaa»**, poi **«CESSATO il gg/mm/aaaa»** oppure **«MAI CESSATO»**,
-  in pastiglie: AVVIATO azzurro `#bfdbfe` (`uso-pill-avv`), SUBENTRATO azzurrino `#e0f2fe` (`uso-pill-sub`), CESSATO rosso tenue `#fde8e8`
+  in pastiglie: AVVIATO azzurro `#bfdbfe` (`uso-pill-avv`), SUBENTRATO azzurrino `#e0f2fe` (`uso-pill-sub`; verdino dalla ver166), CESSATO rosso tenue `#fde8e8`
   (`uso-pill-cess`), MAI CESSATO senza sfondo (`uso-pill-mai`; scelta di Claude) (classe della riga `uso-date-op`; diciture e colori di Christian:
   «no. le diciture sono: AVVIO il …, SUBENTRATO il …, CESSATO il …», «AVVIATO il», «se non è mai cessato scrivi MAI CESSATO. AVVIATO IL abbia
   sfondo azzurro, CESSATO IL abbia sfondo rosso tenue; SUBENTRATO il abbia sfondo azzurrino»).
