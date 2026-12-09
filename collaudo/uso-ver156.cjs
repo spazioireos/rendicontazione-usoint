@@ -42,7 +42,7 @@ const trasf = async T => { T.risposte.push({ re: /Trasferire/ }, { re: /subentra
   // A3 — ore dalla tariffa della vista mesi; A4 — residuo in euro
   { const { ctx, T } = await apri(APP, kv({ B: { eurA: [15], md: [[0, 0, 0, 0, 0, 10, 10, 0, 0, 0, 0, 0]], subentro: '2026-06-01', subentroDi: 'ALFA PROVA' } })); await trasf(T);
     await T.page.locator('button', { hasText: /^2026$/ }).first().click(); await L.aspetta(T, 500);
-    const r = await T.page.evaluate(() => { const tr = [...document.querySelectorAll('tr')].filter(x => /BETA PROVA/.test(x.innerText) && x.querySelector('td')); const t = tr[0]; const tds = [...t.querySelectorAll('td')].map(d => d.innerText.replace(/\s+/g, ' ')); return tds.slice(0, 6); });
+    const r = await T.page.evaluate(() => { const tr = [...document.querySelectorAll('tr')].filter(x => x.querySelector('td') && /^BETA PROVA/.test(x.querySelector('td').innerText.trim())); /* ver167: la riga di ALFA ora dice «🔗 SUBENTRA: BETA PROVA», si prende la riga che COMINCIA col nome */ const t = tr[0]; const tds = [...t.querySelectorAll('td')].map(d => d.innerText.replace(/\s+/g, ' ')); return tds.slice(0, 6); });
     c('V07', 'A3: vista mesi del subentrante: Ore max = 500 € ÷ 15 € = 33,33; lavorate 20 h → nel budget', '33,33 · ✓ nel budget', JSON.stringify(r), r.some(x => /33,33/.test(x)) && r.some(x => /nel budget/.test(x)));
     await T.page.locator('button', { hasText: /Torna a budget|BUDGET/ }).first().click().catch(() => {}); await L.aspetta(T, 300);
     const t = await tx(T); const resE = (t.match(/BETA PROVA[\s\S]{0,40}/) || [''])[0];
