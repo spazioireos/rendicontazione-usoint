@@ -13,7 +13,7 @@ async function apri(app) { const { ctx } = await L.contesto({ kv: kv() }); const
   await T.page.evaluate(() => { const el = [...document.querySelectorAll('div')].filter(d => getComputedStyle(d).cursor === 'pointer' && d.innerText.includes('SUB PROVA')); el[el.length - 1].click(); }); await L.aspetta(T, 800); return { ctx, T }; }
 async function cessa(T, tipo) { const n0 = T.dialoghi.length; T.risposte.push({ re: /Data cessazione/, text: '30/06/2026' }, { re: /tipo di fine/, text: tipo });
   await T.page.locator('button', { hasText: /^Cess\.$/ }).first().click(); await L.aspetta(T, 800); return T.dialoghi.slice(n0).map(x => x.msg); }
-const righe = T => T.page.evaluate(() => [...document.querySelectorAll('input[placeholder="Ruolo (es. EDUCATORE)"]')].map(v => { const box = v.parentElement; const n = box.querySelector('input[list="uso-nomi-op"]'); return { voce: v.value, nome: n ? n.value : '', ph: n ? n.placeholder : '' }; }));
+const righe = T => T.page.evaluate(() => [...document.querySelectorAll('input[placeholder="Ruolo (es. EDUCATORE)"]')].map(v => { const box = v.closest('span[style*="flex-direction: column"]') || v.parentElement; /* ver173: il ruolo sta in una riga sua, col nome sotto */ const n = box.querySelector('input[list="uso-nomi-op"]'); return { voce: v.value, nome: n ? n.value : '', ph: n ? n.placeholder : '' }; }));
 const prom = T => T.page.evaluate(() => { const e = document.querySelector('.uso-promemoria-sub'); return e ? e.innerText : ''; });
 (async () => {
   let { ctx, T } = await apri('uso166'); let m = await cessa(T, '2'); let r = await righe(T);

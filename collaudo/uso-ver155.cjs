@@ -26,7 +26,7 @@ const grigi = (T, re) => T.page.evaluate(r => [...document.querySelectorAll('spa
     await T.page.locator('button', { hasText: 'Trasferisci 2026' }).click(); await L.aspetta(T, 500);
     const g = await grigi(T, 'Importo ricevuto col «Trasferisci»'); const inp = await T.page.evaluate(() => [...document.querySelectorAll('input')].filter(e => e.value === '€ 0,00' && e.closest('span') && /Budget ric/.test(e.closest('span').innerText)).length);
     if (app === 'uso154') c('B00', 'ver154 (confronto): Budget ric.€ giallo e scrivibile, a 0', 'casella gialla', inp + ' caselle', inp === 1);
-    else { const lab = await T.page.locator('span[title^="Euro ricevuti col «Trasferisci»"]').allInnerTexts(); c('B01', 'Dopo il Trasferisci nessuna casella gialla; dalla ver156 si legge «+€ 3.800,00 @ …%» (euro ricevuti)', '+€ 3.800,00 @ · 0 caselle', JSON.stringify(lab) + ' · ' + inp, lab.length === 1 && /^\+€ 3\.800,00 @/.test(lab[0]) && inp === 0); }
+    else { const lab = await T.page.locator('.uso-ricevuti').allInnerTexts(); const tit = await T.page.locator('.uso-ricevuti').first().getAttribute('title').catch(() => ''); c('B01', 'Dopo il Trasferisci nessuna casella gialla; dalla ver173 si legge «ricevuti € 3.800,00» (il dettaglio «… @ …%» è nel suggerimento)', 'ricevuti € 3.800,00 · % nel suggerimento · 0 caselle', JSON.stringify(lab) + ' · ' + inp, lab.length === 1 && lab[0] === 'ricevuti € 3.800,00' && /finanziati al [\d,]+%/.test(tit || '') && inp === 0); }
     await ctx.close();
   }
   // 2. € Finanz. col % unico
