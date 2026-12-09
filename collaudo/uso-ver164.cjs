@@ -31,7 +31,8 @@ async function indietro(p) { await p.locator('button', { hasText: '← Indietro'
   chk('P00', 'ver163 (confronto)', 'apertura del Riepilogo', 'si apre già sulla prima persona', 'BIANCHI ANNA', s.persona + ' · tendina ' + s.opt, s.persona === 'BIANCHI ANNA' && !s.scegli);
   await K.loginUso(uso);
   const VERF = (require('fs').readFileSync(__dirname + '/../index.html', 'utf8').match(/const VER="(ver\d+)"/) || [])[1];
-  chk('P01', 'USOINT', 'targhetta', VERF + ' · 05dic26', VERF, (await K.testo(uso)).match(/ver\d+ · \d+[a-z]+\d+/)?.[0], new RegExp(VERF + ' · 05dic26').test(await K.testo(uso)));
+  const DATF = (require('fs').readFileSync(__dirname + '/../index.html', 'utf8').match(/\{VER\} · (\d+[a-z]+\d+)/) || [])[1];
+  chk('P01', 'USOINT', 'targhetta', VERF + ' · ' + DATF, VERF, (await K.testo(uso)).match(/ver\d+ · \d+[a-z]+\d+/)?.[0], new RegExp(VERF + ' · ' + DATF).test(await K.testo(uso)));
   await K.usoRiepilogo(uso);
   s = await stato(uso);
   chk('P02', 'Riepilogo operatori', 'apertura', 'nessuno scelto: riquadro «Scegli un operatore» e tendina «— scegli un operatore —»', '', JSON.stringify({ persona: s.persona, opt: s.opt, scegli: s.scegli }), !s.persona && s.scegli && s.opt === '— scegli un operatore —');

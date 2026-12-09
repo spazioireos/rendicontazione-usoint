@@ -109,10 +109,13 @@ USOINT sta per **"uso interno"**.
   prima o subentra in un anno dopo; allora i 12 mesi e il «€/ora eff.» sono grigi `#e2e8f0` «—» non compilabili (suggerimento «… nel ‹anno› non è
   in servizio …»). I **mesi dopo la cessazione** dell'anno della cessazione passano dal rosa `#fbe4e4` al **grigio** (stessi colori dei mesi prima
   del subentro, che erano già grigi). Sotto il nome, al posto del solo ruolo: **«Qualifica: RUOLO (inquadramento)»** (classe `uso-qual-op`) e
-  **«AVVIATO il gg/mm/aaaa»** (inizio del lavoro, per il titolare iniziale) oppure **«SUBENTRATO il gg/mm/aaaa»**, poi **«· CESSATO il gg/mm/aaaa»** o «—»
-  (classe `uso-date-op`; diciture di Christian: «no. le diciture sono: AVVIO il …, SUBENTRATO il …, CESSATO il …» poi «AVVIATO il»).
+  **«AVVIATO il gg/mm/aaaa»** (inizio del lavoro, per il titolare iniziale) oppure **«SUBENTRATO il gg/mm/aaaa»**, poi **«CESSATO il gg/mm/aaaa»** oppure **«MAI CESSATO»**,
+  in pastiglie: AVVIATO azzurro `#bfdbfe` (`uso-pill-avv`), SUBENTRATO azzurrino `#e0f2fe` (`uso-pill-sub`), CESSATO rosso tenue `#fde8e8`
+  (`uso-pill-cess`), MAI CESSATO senza sfondo (`uso-pill-mai`; scelta di Claude) (classe della riga `uso-date-op`; diciture e colori di Christian:
+  «no. le diciture sono: AVVIO il …, SUBENTRATO il …, CESSATO il …», «AVVIATO il», «se non è mai cessato scrivi MAI CESSATO. AVVIATO IL abbia
+  sfondo azzurro, CESSATO IL abbia sfondo rosso tenue; SUBENTRATO il abbia sfondo azzurrino»).
   **Solo vista**: nessun dato, calcolo o export toccato; le voci dei beni/servizi cessate restano rosa. ⚠️ Diciture nuove, scritte da Claude:
-  «Qualifica:» e i suggerimenti. ⚠️ Scelta di Claude: senza cessazione si scrive «CESSATO il —». **Provato**: `collaudo/uso-ver165.cjs` **15/0** (confronto con la ver164 in `/uso164/`, 1500 e 390px).
+  «Qualifica:» e i suggerimenti. **Provato**: `collaudo/uso-ver165.cjs` **16/0** (confronto con la ver164 in `/uso164/`, 1500 e 390px); batteria USOINT a zero falliti (`uso-ver164` P01: la data della targhetta ora si legge dal file, attesa aggiornata non aggirata).
 - 👆 **ver164 (05/12/2026, Christian: «Quando apro Riepilogo operatori in usoint compare di default [il primo in ordine alfabetico] … Servirebbe che
   ciò non accada, ma ci sia un'eventuale pulsantiera subito, da cui agire»; su `main` dal 05/12/2026: «Nu\*»)**: il **Riepilogo operatori** si apre **senza nessuno scelto**: la tendina dice
   «— scegli un operatore —» e al posto della scheda c'è «Scegli un operatore: tocca il suo nome.» con la **pulsantiera** (classi `uso-pulsp`,
