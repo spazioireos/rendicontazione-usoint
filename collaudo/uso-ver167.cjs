@@ -1,6 +1,7 @@
 // uso-ver167 (09/12/2026, Christian: «devi crearmi tu subito i box sotto ricordandomi di compilare e poi di andare sotto a confermare che è il
 // subentrante»): segnando «CESSAZ. CON SUBENTRO» l'app aggiunge sotto la riga nuova del subentrante col promemoria; nel riquadro Riassegnazione la
-// tendina «↳ Subentra» è già su di lei. Confronto con la ver166 in /uso166/. SOLO DATI INVENTATI.
+// tendina «↳ Subentra» è già su di lei. Poi («rendi chiari anche nelle annualità i lavoratori legati»): nei fogli degli anni cessato e subentrante hanno
+// la stessa cornice colorata a sinistra e le scritte «🔗 SUBENTRA: …» / «🔗 AL POSTO DI: …». Confronto con la ver166 in /uso166/. SOLO DATI INVENTATI.
 //   NODE_PATH=/opt/node-tools/node_modules node collaudo/uso-ver167.cjs
 const L = require('./uso-a01-lib.cjs');
 const { c } = L;
@@ -29,6 +30,10 @@ const prom = T => T.page.evaluate(() => { const e = document.querySelector('.uso
     await T.page.locator('button', { hasText: 'Imposta subentro' }).first().click(); await L.aspetta(T, 600); r = await righe(T);
   const st = await T.page.evaluate(() => document.body.innerText.includes('SUB. 01/07'));
   const pm2 = await prom(T); c('S05', '«✔ Imposta subentro»: GAMMA subentra dal 01/07/2026 e il promemoria sparisce', 'SUB. 01/07, nessun promemoria', JSON.stringify([st, pm2]), st && !pm2);
+  await T.page.locator('button', { hasText: /^2026$/ }).first().click(); await L.aspetta(T, 600);
+  const lg = await T.page.evaluate(() => { const o = {}; [...document.querySelectorAll('tr')].forEach(tr => { const td = tr.querySelector('td'); if (!td) return; const m = td.innerText.match(/(ALFA|BETA|GAMMA) PROVA/); if (!m) return; const tx = td.querySelector('.uso-legame-txt'); o[m[1]] = { bl: getComputedStyle(td).borderLeftColor + ' ' + getComputedStyle(td).borderLeftWidth, tx: tx ? tx.innerText.replace(/\n/g, ' | ') : '' }; }); return o; });
+  c('S05b', 'Foglio 2026: ALFA e GAMMA legati (stesso colore a sinistra), BETA no', 'stessa cornice; «🔗 SUBENTRA: GAMMA PROVA (dal 01/07/2026)» e «🔗 AL POSTO DI: ALFA PROVA (cessato il 30/06/2026)»', JSON.stringify(lg),
+    lg.ALFA && lg.GAMMA && lg.ALFA.bl === lg.GAMMA.bl && /6px/.test(lg.ALFA.bl) && lg.ALFA.tx === '🔗 SUBENTRA: GAMMA PROVA (dal 01/07/2026)' && lg.GAMMA.tx === '🔗 AL POSTO DI: ALFA PROVA (cessato il 30/06/2026)' && !lg.BETA.tx && !/6px/.test(lg.BETA.bl));
   c('S06', 'Errori di pagina', '0', T.errori.length, T.errori.length === 0); await ctx.close();
   ({ ctx, T } = await apri(APP)); m = await cessa(T, '1'); r = await righe(T);
   c('S07', 'Fine incarico per esaurimento (tipo 1): nessuna riga nuova', '2 righe', JSON.stringify(r.map(x => x.nome)), r.length === 2); await ctx.close();

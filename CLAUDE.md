@@ -112,7 +112,12 @@ USOINT sta per **"uso interno"**.
   per i subentranti (`subOn` conta anche `daSub`), e nel riquadro Riassegnazione la tendina «↳ Subentra» già su quella riga. Premuto «✔ Imposta
   subentro» il promemoria sparisce. Con «FINE INCARICO PER ESAURIM. €», o se c'è già un subentrante, nessuna riga nuova. **Nessun calcolo toccato.**
   ⚠️ Diciture nuove, scritte da Claude: l'avviso, il promemoria, «⚠ NOME del subentrante». ⚠️ Vale solo per le cessazioni nuove (non per chi è già
-  cessato). **Provato**: `collaudo/uso-ver167.cjs` **8/0** (confronto con la ver166 in `/uso166/`).
+  cessato). **Stessa ver167** (Christian: «rendi chiari anche nelle annualità i lavoratori legati (cioè cessato e subentrato/i) dimodochè mi sia
+  chiaro»): nei fogli degli anni (vista MESI) le persone legate da un subentro, anche a catena, hanno la **stessa cornice colorata a sinistra** della
+  cella del nome (6px, un colore per gruppo da `LEG_COL`; funzione nuova **`legamiSub(P)`**, accanto a `subentranteDi`) e sotto le date le scritte
+  **«🔗 SUBENTRA: NOME (dal gg/mm/aaaa)»** sul cessato e **«🔗 AL POSTO DI: NOME (cessato il gg/mm/aaaa)»** sul subentrante («— da confermare» per
+  la riga nata da sola e non ancora confermata). Solo vista. ⚠️ Diciture nuove, scritte da Claude: le due scritte. **Provato**:
+  `collaudo/uso-ver167.cjs` **9/0** (confronto con la ver166 in `/uso166/`).
 - 🟥 **ver166 (09/12/2026, Christian: «subentrato mettilo in verdino»; «se qualcuno ha esaurito disponibilità euro con la propria qualifica segna
   pure quello (in rosso crimson: RUOLO CON FONDI ESAURITI DA APR26)» → «intendo che devi tu indicare il mese giusto»; «le celle mensili orarie della
   persona con ruolo dai fondi esauriti dal mese x metti le celle in grigiolino e al posto del trattino scrivi FONDI DEL RUOLO ESAURITI»; «compaia solo
