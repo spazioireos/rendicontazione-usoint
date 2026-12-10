@@ -96,6 +96,10 @@ dell'amministratore (fuori dalla Vista d'insieme per scelta); USOINT (09/12) mot
 («↩ Riapri» riapre tutti i servizi, rev 34). Nessuna anomalia nuova nelle app. Da guardare a mano (dati): in CSRC MUN1 un passaggio della stessa
 persona a sé stessa fatto due volte (69 h col sistema vecchio il 27/11 e € 1.462,32 col sistema nuovo il 28/11); account di prova ancora attivi in
 Fogli ore; ore di ottobre/novembre dei collaboratori ancora da riportare in Collaboratori (backup del 04/12).
+Risposte di Christian (10/12/2026): «cavalli è voluto» → il passaggio a sé stessa in CSRC MUN1 è voluto, **non segnalarlo più**; «disattiva account prova» →
+dai dati del 09/12 quattro account di prova (ROSSI MARIO vecchio, ROSSI GIULIO, Rosso Marino, il secondo account di Christian) non hanno più il profilo `users`
+(restano solo 14 fogli ore di prova, lasciati dove sono); resta attivo solo l'editor «ROSSI MARIO» legato alla mail personale di Christian: lo disattiva lui
+(Claude non ha accesso al database vero) da Operatori → ROSSI MARIO → «Disattiva operatore».
 
 ### 5.0-quatertricies BUDGET PIÙ LEGGIBILE, SUBENTRI IN VERDINO, RIEPILOGO OPERATORI CHIARO (09/12/2026) — USOINT ver173 · ver174 (su `main` dal 09/12/2026, «Nu\* per tutto»)
 ver173: nella vista budget inquadramento sempre nella stessa colonna, nome intero, una sola pastiglia «ricevuti € …» per i subentranti, «Cess.» più leggibile;
