@@ -39,7 +39,7 @@ const SPIA = () => {
   chiavi['integrata (pagina esterna)'] = await ig.evaluate(() => (window.__spiaLS || []));
   /* prefissi propri dichiarati */
   const propri = {
-    'Fogli ore': k => false,
+    'Fogli ore': k => /^fo_(pend_|errlog$|soloComp$)/.test(k), /* rev 30 fo_soloComp, rev 35 giornale fo_pend_<uid> e registro fo_errlog (attesa aggiornata, non aggirata) */
     'Collaboratori': k => /^spazioireos_opoc/.test(k) || /^firebase:/.test(k),
     'Dipendenti': k => /^spazioireos_(reportore|contratto_template_v1|proroga_template_v1|trasformazione_template_v1)/.test(k),
     'USOINT': k => /^usoint/.test(k) || /^uso-/.test(k),

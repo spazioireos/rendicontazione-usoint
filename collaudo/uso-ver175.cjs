@@ -24,7 +24,8 @@ const vecchia = T => T.page.evaluate(() => { const t = [...document.querySelecto
   let { ctx, T } = await apri('uso174'); const v4 = await vecchia(T); const r4 = await T.page.evaluate(() => document.body.innerText); await ctx.close();
   c('X00', 'ver174 (confronto): la tabella di prima ha «Tot. lavorate» e «Differenza»', 'presenti', JSON.stringify(v4 && v4.th), !!v4 && v4.th.includes('Tot. lavorate') && v4.th.includes('Differenza'));
   ({ ctx, T } = await apri('uso')); const v5 = await vecchia(T); const r5 = await T.page.evaluate(() => document.body.innerText);
-  c('X01', 'Targhetta ver175', 'ver175', (r5.match(/ver17\d/) || [''])[0], /ver175/.test(r5));
+  const VERF = (require('fs').readFileSync(__dirname + '/../index.html', 'utf8').match(/const VER="(ver\d+)"/) || [])[1]; /* la versione si legge dal file (attesa aggiornata, non aggirata) */
+  c('X01', 'Targhetta della versione di oggi', VERF, (r5.match(/ver\d+/) || [''])[0], !!VERF && r5.indexOf(VERF) >= 0);
   c('X02', 'Intestazione: Operatore, gli anni, «Tot. rendic.» (niente «Tot. lavorate» e «Differenza»)', 'Operatore|' + Y + '|' + (Y + 1) + '|Tot. rendic.', v5 && v5.th.join('|'), !!v5 && v5.th.join('|') === ['Operatore', String(Y), String(Y + 1), 'Tot. rendic.'].join('|'));
   c('X03', 'Ogni riga ha 4 celle; ALFA ' + Y + ' 70,00 · ' + (Y + 1) + ' 10,00 · totale 80,00', 'ALFA PROVA|70,00|10,00|80,00', v5 && v5.righe.find(x => /ALFA/.test(x)), !!v5 && v5.righe.every(x => x.split('|').length === 4) && v5.righe.includes('ALFA PROVA|70,00|10,00|80,00'));
   const pref = s => s.split('|').slice(0, 4).join('|');

@@ -84,6 +84,19 @@ stessa app.** In USOINT e Dipendenti il numero finisce anche nei nomi dei file e
 
 ## 5. Lavori fatti e attivi
 
+### 5.0-quinquetricies COLLAUDO INTEGRATO DEL 10/12/2026 — Fogli ore rev 35 · Collaboratori rev 31 · Dipendenti ver235 · USOINT ver176 · integrata rev 10 · Anagrafiche rev 6 (tutte su `main` e online)
+Livello A: Fogli ore 28 script 706/0 (09/12 sera, stesso codice) · Collaboratori 16 script 392/0 + 1 non verificato (Drive) + 1 informativo ·
+Dipendenti 36 script 798/0 · USOINT 44 script 734/0 · integrata 22/0 · Anagrafiche 4 script 78/0 + codice fiscale 4.000 casi 0 differenze.
+Livello B: collegamenti 14 script 208 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15); regole pubblicate sull'emulatore
+60/60 · 12/0 · 19/19; **la correzione Ferrari (rev 35) provata sull'emulatore ufficiale con le regole pubblicate**: update sul foglio che non c'è
+rifiutato, lettura permessa (esiste = no), creazione riuscita, giorno nel database (4/4). Dati veri: Dipendenti (backup 04/12) 226 schede-mese 0
+differenze; Collaboratori (04/12) 344 liquidazioni 0 differenze nelle formule; Fogli ore (09/12) 128 celle, 3 differenze tutte sull'account
+dell'amministratore (fuori dalla Vista d'insieme per scelta); USOINT (09/12) motore 60 righe 0 differenze. Prove aggiornate, non aggirate: Dipendenti
+`ver206` (pulsantiera della ver232), USOINT `uso-ver175` (targhetta dal file), `ic-01-b7` (chiavi `fo_pend_`/`fo_errlog` della rev 35), `ic-01-b10`
+(«↩ Riapri» riapre tutti i servizi, rev 34). Nessuna anomalia nuova nelle app. Da guardare a mano (dati): in CSRC MUN1 un passaggio della stessa
+persona a sé stessa fatto due volte (69 h col sistema vecchio il 27/11 e € 1.462,32 col sistema nuovo il 28/11); account di prova ancora attivi in
+Fogli ore; ore di ottobre/novembre dei collaboratori ancora da riportare in Collaboratori (backup del 04/12).
+
 ### 5.0-quatertricies BUDGET PIÙ LEGGIBILE, SUBENTRI IN VERDINO, RIEPILOGO OPERATORI CHIARO (09/12/2026) — USOINT ver173 · ver174 (su `main` dal 09/12/2026, «Nu\* per tutto»)
 ver173: nella vista budget inquadramento sempre nella stessa colonna, nome intero, una sola pastiglia «ricevuti € …» per i subentranti, «Cess.» più leggibile;
 subentri in verdino ovunque (budget e Riassegnazione); colori armonizzati (162 → 145 tinte, bordo delle caselle ambra), senza toccare i colori scelti da

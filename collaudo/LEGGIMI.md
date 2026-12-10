@@ -279,3 +279,17 @@ Collaboratori (rev 29, col «☁ Collega Fogli ore»), grigia e col riquadro «a
 ⚠️ `ic-01-b2b` provava ancora le regole del 03/11: ora prova `regole-03dic26.rules` (quelle pubblicate), `RULES=<file>` per un altro testo:
 **aggiornata, non aggirata** (16/0). Pages identico byte per byte a `main` per le sei pagine. Non verificati: Firebase vero, telefono vero,
 Safari/iOS.
+
+## Collaudo integrato del 10/12/2026 (Fogli ore rev 35 · Collaboratori rev 31 · Dipendenti ver235 · USOINT ver176 · integrata rev 10 · Anagrafiche rev 6)
+
+| gruppo | esito |
+|---|---|
+| USOINT, 44 script `uso-*` | 734/0 (`uso-ver175` X01 **aggiornato, non aggirato**: la targhetta si legge dal file) |
+| integrata `int-a01` | 22/0 |
+| collegamenti, 14 script `interconnessioni/` | 208 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15) |
+| regole `regole-03dic26.rules` sull'emulatore | 60/60 · 12/0 · 19/19; percorso della rev 35 di Fogli ore (update rifiutato su foglio mancante, lettura permessa, creazione riuscita, giorno nel database) 4/4 |
+
+⚠️ **Due attese aggiornate, non aggirate**, invecchiate dalla rev 34/35 di Fogli ore: `ic-01-b7` (B7-FOG) ammette le chiavi proprie di Fogli ore
+`fo_soloComp` (rev 30), `fo_pend_<uid>` e `fo_errlog` (rev 35); `ic-01-b10` (B10-17) pretende che «↩ Riapri» dell'admin riapra **tutti** i
+servizi chiusi del mese (rev 34, punto 7). Dati veri (solo nello scratchpad): USOINT backup del 09/12 `reale-motore-reale` 60 righe 0 differenze,
+`reale-cons` budget = assegnato in 7 lavori su 8 (DOPOSCUOLA MUN3 già noto), `reale-integrita` senza voci nuove salvo un passaggio da controllare a mano.

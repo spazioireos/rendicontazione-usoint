@@ -163,8 +163,8 @@ const campi = x => x ? { wc: x.workerConfirmed, mc: x.meseChiuso, at: typeof x.m
   await fo.evaluate(() => adminReopenMonth('W1', 0)); await K.attesa(1200);
   db = await K.dump(fo, FO);
   const ra0 = db[TK('W1', 0)], ra1 = db[TK('W1', 1)];
-  chk('B10-17', 'Fogli ore admin (adminReopenMonth W1 servizio 0)', 'timesheets W1 nov 0', 'chiusura tolta sul servizio 0, il servizio 1 resta chiuso', 'svc0: wc false · mc false · comp assente; svc1 invariato', 'adminVelo=' + vA + ' ' + JSON.stringify([campi(ra0), campi(ra1)]),
-    !vA && ra0 && ra0.workerConfirmed === false && ra0.meseChiuso === false && ra0.meseChiusoAt === null && !('completamento' in ra0) && ra1 && ra1.meseChiuso === true && ra1.completamento === 'si');
+  chk('B10-17', 'Fogli ore admin (adminReopenMonth W1 servizio 0)', 'timesheets W1 nov 0', 'chiusura tolta su TUTTI i servizi chiusi del mese (Fogli ore rev 34: «↩ Riapri» riapre il mese intero; attesa aggiornata, non aggirata)', 'svc0 e svc1: wc false · mc false · comp assente', 'adminVelo=' + vA + ' ' + JSON.stringify([campi(ra0), campi(ra1)]),
+    !vA && [ra0, ra1].every(r => r && r.workerConfirmed === false && r.meseChiuso === false && r.meseChiusoAt === null && !('completamento' in r)));
   /* stato intermedio: un servizio riaperto e uno no. Fogli ore lo considera NON chiuso; che cosa dice Dipendenti? */
   await esciFO(fo);
   await entraFO(fo, 'rossi@prova.it');
