@@ -9,8 +9,8 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 11 · 11dic26`, sul ramo di lavoro, da approvare; su `main` e online la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main»; prima la `rev 9 · 03dic26`) nella barra.
-  📦 **rev 11 (11/12/2026, F2 dell'audit del 10/12, Christian: «sì per gli altri F e P»; sul ramo, da approvare)**: sotto la targhetta della revisione il pulsante
+  copie: ha un suo numero di revisione (attuale `rev 11 · 11dic26`, su `main` e online dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  📦 **rev 11 (11/12/2026, F2 dell'audit del 10/12, Christian: «sì per gli altri F e P»; su `main` dall'11/12/2026: «Nu\*»)**: sotto la targhetta della revisione il pulsante
   **«📦 Backup»** (classe `bk-mini`, 23px su computer per non allargare la barra: resta 62px su una riga; 40px sul telefono) apre un riquadro che scarica,
   dal localStorage di QUESTO browser (stesso sito delle app), un file per app **nello stesso formato del backup dell'app**: Collaboratori `opoc-3`
   (come `pacchetto()`: operatori, modello, listino, belfiore), Rendicontazione progetti `{__schema:1, __app:"USOINT", chiavi usoint*}`, Dipendenti

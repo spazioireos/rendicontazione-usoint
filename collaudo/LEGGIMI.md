@@ -294,7 +294,7 @@ Safari/iOS.
 servizi chiusi del mese (rev 34, punto 7). Dati veri (solo nello scratchpad): USOINT backup del 09/12 `reale-motore-reale` 60 righe 0 differenze,
 `reale-cons` budget = assegnato in 7 lavori su 8 (DOPOSCUOLA MUN3 già noto), `reale-integrita` senza voci nuove salvo un passaggio da controllare a mano.
 
-## Pagina integrata rev 11 (11/12/2026, sul ramo di lavoro)
+## Pagina integrata rev 11 (11/12/2026, su `main` dall'11/12/2026)
 
 `int-rev11.cjs` (banco comune 8340; confronto con la rev 10 in `/int10/`, che si costruisce con `localizza.py --integrata` su
 `git show origin/main:integrata/index.html`): pulsante «📦 Backup» sotto la targhetta (barra ancora 62px, cinque pulsanti visibili a 1280px), riquadro con le
