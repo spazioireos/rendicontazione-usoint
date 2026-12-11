@@ -25,7 +25,7 @@ const soldi = T => T.page.evaluate(() => { const t = document.body.innerText; co
   let { ctx, T } = await apri('uso175'); let r = await testo(T); const s5 = await soldi(T);
   c('F00', 'ver175 (confronto): niente «Vai a:» e niente righe chiuse', 'assenti', '', !/Vai a:/.test(r) && !/Dettagli e modifica/.test(r)); await ctx.close();
   ({ ctx, T } = await apri(APP)); r = await testo(T);
-  c('F01', 'Targhetta ver176', 'ver176', (r.match(/ver17\d/) || [''])[0], /ver176/.test(r));
+  c('F01', 'Targhetta (letta dal file)', L.VER, (r.match(/ver1\d\d/) || [''])[0], r.includes(L.VER));
   const nav = await T.page.evaluate(() => [...document.querySelectorAll('.uso-vai button')].map(b => b.innerText.trim()));
   c('F02', 'Barra «Vai a:» con le sei destinazioni', '📋 Riassegnazione … ▲ Torna su', JSON.stringify(nav), nav.length === 6 && /Riassegnazione/.test(nav[0]) && /Torna su/.test(nav[5]));
   const s6 = await soldi(T);

@@ -302,3 +302,9 @@ tre app e i loro numeri, nomi dei file, «Scarica tutti», file di Collaboratori
 USOINT che riconosce il file, Dipendenti che lo importa davvero, browser senza dati, 390px, nessuna scrittura. **17/0**. Rieseguiti: `int-a01-integrata`
 22/0, `ic-01-b5-integrata` 12/0, `ic-01-b7-isolamento` 10/0.
 
+## USOINT ver177 (11/12/2026)
+
+`uso-ver177.cjs` (banco comune 8340; confronto con la ver176 in `/uso176/`, che si costruisce con `localizza.py` dal commit `ba738fa`): celle del
+personale certificate ✓ con 0 ore sbiadite (0,45), con ore > 0 e beni invariati, doppio clic che toglie la ✓, 390 px. Esito **10 / 0**. Sulla ver177:
+`uso-a01-base` 36/0 · `budget` 41/0 · `riep` 48/0 · `dati` 33/0 · `graf` 50/0 · `int-a01` 22/0 · `uso-ver151` 22/0 · `uso-ver158` 14/0 · `uso-ver176`
+18/0 (F01 ora legge la targhetta dal file).
