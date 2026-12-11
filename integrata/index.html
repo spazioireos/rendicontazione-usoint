@@ -142,12 +142,44 @@
   @media (max-width:640px){ .barra{ flex-wrap:wrap; } .pulsanti{ flex:1 1 100%; } .btn{ padding:10px 12px; } }
   /* ---- fine aggiunta rev 10 ---- */
 
+  /* ---- rev 11 (11/12/2026, F2 dell'audit del 10/12, Christian: «sì»): «📦 Backup» ----
+     Un pulsante in fondo alla barra apre un riquadro che scarica, per le app che tengono i dati in QUESTO browser
+     (Collaboratori; e le copie locali di Rendicontazione progetti e Dipendenti), un file di backup nello STESSO
+     formato del pulsante di backup di ogni app: si rimette con il «Ripristina» di quell'app. Non scrive niente. */
+  /* il pulsante sta SOTTO la targhetta della revisione: così non toglie larghezza ai cinque pulsanti (rev 10: una riga sola) */
+  .rev-col{ display:flex; flex-direction:column; align-items:stretch; gap:2px; flex:0 0 auto; }
+  .bk-mini{ appearance:none; font-family:inherit; font-weight:800; font-size:13px; line-height:1; min-height:23px; padding:1px 8px;
+    color:var(--melanzana); background:#fff; border:2px solid var(--melanzana); border-radius:8px; cursor:pointer; white-space:nowrap; }
+  .bk-mini:hover{ background:#fdf4ff; }
+  .bk-mini:focus-visible{ outline:3px solid var(--melanzana); outline-offset:1px; }
+  @media (max-width:640px){ .rev-col{ flex-direction:row; align-items:center; gap:6px; } .bk-mini{ min-height:40px; font-size:14px; padding:4px 12px; } }
+  .bk-velo{ position:fixed; inset:0; background:rgba(15,23,42,.45); display:none; align-items:flex-start; justify-content:center;
+    z-index:50; padding:70px 12px 12px; overflow:auto; }
+  .bk-velo.aperto{ display:flex; }
+  .bk-box{ background:#fff; color:#1f2937; border-radius:12px; border:3px solid var(--melanzana); max-width:640px; width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,.3); padding:14px 16px; font-size:15px; line-height:1.4; }
+  .bk-box h2{ margin:0 0 6px; font-size:19px; color:var(--melanzana); }
+  .bk-box p{ margin:6px 0; }
+  .bk-riga{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid #e5e7eb; padding:8px 0; }
+  .bk-riga .bk-nome{ font-weight:800; flex:1 1 220px; }
+  .bk-riga .bk-info{ font-size:13px; color:#475569; font-weight:400; display:block; }
+  .bk-scar{ appearance:none; border:2px solid var(--melanzana); background:#fff; color:var(--melanzana); font:inherit; font-weight:800;
+    font-size:15px; min-height:44px; padding:6px 14px; border-radius:10px; cursor:pointer; }
+  .bk-scar:hover{ background:rgba(74,25,66,.08); }
+  .bk-tutti{ background:var(--ambra); }
+  .bk-nota{ font-size:13px; color:#475569; }
+  .bk-azioni{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:8px; }
+  /* ---- fine aggiunta rev 11 ---- */
+
 </style>
 </head>
 <body>
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
-    <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 10 · 04dic26</span>
+    <div class="rev-col">
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 11 · 11dic26</span>
+      <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
+    </div>
     <nav class="pulsanti">
       <button class="btn" id="btn-collaboratori" type="button" onclick="apri('collaboratori')">
         <span class="ico">&#128101;</span> Collaboratori
@@ -166,6 +198,18 @@
       </button>
     </nav>
   </header>
+
+  <div class="bk-velo" id="bk-velo" onclick="if(event.target===this)bkChiudi()">
+    <div class="bk-box" role="dialog" aria-label="Backup">
+      <h2>&#128230; Backup dei dati salvati in questo browser</h2>
+      <p class="bk-nota">Ogni file è nello stesso formato del pulsante di backup dell'app: se serve, si rimette con il pulsante «Ripristina» o «Importa» di quell'app. Qui non si cambia niente.</p>
+      <div id="bk-righe"></div>
+      <div class="bk-azioni">
+        <button class="bk-scar bk-tutti" id="bk-tutti" type="button" onclick="bkTutti()">&#11015; Scarica tutti</button>
+        <button class="bk-scar" type="button" onclick="bkChiudi()">Chiudi</button>
+      </div>
+    </div>
+  </div>
 
   <main class="area">
     <iframe id="app" title="Applicazione" src="about:blank"></iframe>
@@ -244,6 +288,80 @@
     } catch(e){}
     apri(iniziale);
   })();
+  /* ===== rev 11 (11/12/2026): «📦 Backup» =====
+     Legge SOLO il localStorage di questo browser (stesso sito delle app) e scarica un file per app, nello stesso
+     formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
+     doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
+     Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
+  var BK_REV = 'rev11';
+  var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  function bkDue(n){ return (n < 10 ? '0' : '') + n; }
+  function bkNomeFile(app){
+    var d = new Date();
+    return 'Backup di tutto - ' + app + ' - ' + bkDue(d.getDate()) + BK_MESI[d.getMonth()] + String(d.getFullYear()).slice(2) + ' - ' + BK_REV + ' - ' + bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()) + '.json';
+  }
+  function bkLeggi(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function bkJSON(k){ var s = bkLeggi(k); if (!s) return null; try { return JSON.parse(s); } catch(e){ return null; } }
+  function bkData(iso){ var d = new Date(iso); if (isNaN(d.getTime())) return ''; return bkDue(d.getDate()) + '/' + bkDue(d.getMonth()+1) + '/' + d.getFullYear() + ' alle ' + bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()); }
+  var BK_APP = [
+    { id:'col', nome:'Collaboratori', file:'Collaboratori', costruisci:function(){
+        var op = bkJSON('spazioireos_opoc'); if (!op || !op.length) return null;
+        var mod = bkJSON('spazioireos_opoc_modello'); if (!mod || !mod.b64) mod = null;
+        var li = bkJSON('spazioireos_opoc_listino'); if (!li || !li.length) li = [];
+        var be = bkJSON('spazioireos_opoc_belfiore'); if (!be || typeof be !== 'object') be = {};
+        return { dati:{ formato:'opoc-3', versione:3, creato:new Date().toISOString(), operatori:op, modello:mod, listino:li, belfiore:be },
+                 info: (op.length === 1 ? '1 scheda' : op.length + ' schede') + ' — i dati dell’app (stanno solo in questo browser)' };
+      } },
+    { id:'uso', nome:'Rendicontazione progetti', file:'Rendicontazione progetti', costruisci:function(){
+        var bk = { __schema:1, __app:'USOINT', __ver:'pagina integrata ' + BK_REV, __creato:new Date().toISOString() }, n = 0, lavori = 0;
+        try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('usoint') === 0){ bk[k] = localStorage.getItem(k); n++; if (k.indexOf('usoint-p-') === 0) lavori++; } } } catch(e){ return null; }
+        if (!n) return null;
+        return { dati:bk, info: (lavori === 1 ? '1 lavoro' : lavori + ' lavori') + ' — copia di questo browser (aggiornata all’ultima apertura dell’app qui); la copia del cloud si scarica con «💾 Backup dati» dentro l’app' };
+      } },
+    { id:'dip', nome:'Dipendenti', file:'Dipendenti', costruisci:function(){
+        var st = bkJSON('spazioireos_reportore_v1'); if (!st || !st.dipendenti || !st.dipendenti.length) return null;
+        var m = {}, c = bkLeggi('spazioireos_contratto_template_v1'), p = bkLeggi('spazioireos_proroga_template_v1'), t = bkLeggi('spazioireos_trasformazione_template_v1');
+        if (c) m.c = c; if (p) m.p = p; if (t) m.t = t;
+        var o = {}; for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) o[k] = st[k];
+        o.modelli = m;
+        return { dati:o, info: (st.dipendenti.length === 1 ? '1 dipendente' : st.dipendenti.length + ' dipendenti') + ' — copia salvata in questo browser all’ultimo 💾 fatto qui; la copia del cloud si scarica con «⬇ Backup» dentro l’app' };
+      } }
+  ];
+  function bkScarica(id){
+    for (var i = 0; i < BK_APP.length; i++){
+      var a = BK_APP[i]; if (a.id !== id) continue;
+      var r = a.costruisci(); if (!r) return false;
+      try {
+        var bl = new Blob([JSON.stringify(r.dati, null, 1)], { type:'application/json' });
+        var u = URL.createObjectURL(bl), l = document.createElement('a');
+        l.href = u; l.download = bkNomeFile(a.file); document.body.appendChild(l); l.click(); document.body.removeChild(l);
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+        return true;
+      } catch(e){ window.alert('Backup di ' + a.nome + ' NON scaricato: ' + (e && e.message || e)); return false; }
+    }
+    return false;
+  }
+  function bkTutti(){
+    var fatti = 0, i = 0;
+    (function prossimo(){
+      while (i < BK_APP.length){ var a = BK_APP[i++]; if (a.costruisci()){ if (bkScarica(a.id)) fatti++; setTimeout(prossimo, 400); return; } }
+    })();
+  }
+  function bkApri(){
+    var h = '', disp = 0;
+    for (var i = 0; i < BK_APP.length; i++){
+      var a = BK_APP[i], r = null; try { r = a.costruisci(); } catch(e){ r = null; }
+      if (r){ disp++; h += '<div class="bk-riga"><span class="bk-nome">' + a.nome + '<span class="bk-info">' + r.info + '</span></span><button class="bk-scar" type="button" onclick="bkScarica(\'' + a.id + '\')">&#11015; Scarica</button></div>'; }
+      else h += '<div class="bk-riga"><span class="bk-nome">' + a.nome + '<span class="bk-info">nessun dato salvato in questo browser</span></span></div>';
+    }
+    h += '<div class="bk-riga"><span class="bk-nome">Fogli ore e Anagrafiche<span class="bk-info">i dati stanno solo nel cloud: il backup si fa dentro l’app (Fogli ore: «📥 Backup JSON» dell’amministratore; Anagrafiche: «📥 Backup»)</span></span></div>';
+    if (disp > 1) h += '<p class="bk-nota">Con «Scarica tutti» il browser può chiedere il permesso di scaricare più file: rispondi «Consenti».</p>';
+    document.getElementById('bk-righe').innerHTML = h;
+    document.getElementById('bk-tutti').style.display = disp > 1 ? '' : 'none';
+    document.getElementById('bk-velo').classList.add('aperto');
+  }
+  function bkChiudi(){ document.getElementById('bk-velo').classList.remove('aperto'); }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') bkChiudi(); });
 </script>
 </body>
 </html>
