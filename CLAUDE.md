@@ -1684,6 +1684,32 @@ esplicitamente**: una valutazione teorica del codice non sostituisce una verific
 - La conformità a queste regole si dimostra con **controlli effettivi e risultati documentabili**,
   non con dichiarazioni.
 
+### 10.9 STANDARD GRAFICO E DI STAMPA DEI REPORT EXCEL (Christian, 12/12/2026: «3, tutto salvo diverse disposizioni mie precedenti»)
+
+Vale per **ogni** report Excel prodotto dalle app (anche quando deriva da altri documenti o gestionali), salvo diverse
+disposizioni di Christian, **da verificare ogni volta**. Ogni file deve essere già pronto da stampare in A4, senza ritocchi:
+
+1. **Formato**: A4, verticale o orizzontale secondo la forma dei dati.
+2. **Adattamento**: una pagina in larghezza (`fitToWidth 1`, altezza libera), senza colonne tagliate né fuori margine;
+   **non** comprimere troppo il testo (se servirebbe, si rivedono larghezze e colonne).
+3. **Grafica**: impaginazione professionale e ordinata, colori sobri ma distintivi, intestazioni evidenziate, righe
+   alternate dove aiutano, gerarchia chiara (gruppi, subtotali, totale).
+4. **Leggibilità**: caratteri leggibili e coerenti, larghezze adeguate, testi allineati, a capo nelle celle quando serve.
+5. **Struttura**: titolo, sottotitolo, data di riferimento, sezioni riepilogative quando utili.
+6. **Stampa**: margini adatti, area di stampa, centratura orizzontale, **intestazioni ripetute** su ogni pagina, piè di
+   pagina con «Pagina N di M».
+7. **Numeri e date**: formati coerenti per date, importi (€ con due decimali), percentuali e totali; numeri veri, non testo.
+8. **Controllo finale obbligatorio**: generare il file e verificarne **l'anteprima di stampa / il PDF** (al banco:
+   LibreOffice → PDF, `pdfinfo` e immagine delle pagine): niente pagine vuote, righe spezzate male, colonne troncate o
+   testo illeggibile.
+
+**Come si fa (dal 12/12/2026)**: la libreria Excel usata finora dalle app (SheetJS / xlsx-js-style) **non sa scrivere le
+impostazioni di stampa** (A4, adatta a una pagina, intestazioni ripetute). I report nuovi o rifatti usano **ExcelJS 4.4.0**,
+caricata da jsDelivr **solo quando si preme il pulsante** (`xa4Carica`), con il modulo comune **`xa4Report` / `xa4Foglio`**
+(stesso codice in ogni app, ES5). Al banco comune la libreria è servita in `lib/exceljs.js` (`prepara-comune.sh`, `localizza.py`).
+Autore nei metadati sempre «Christian»; nomi dei file come al §10.5. Primo report fatto così: Fogli ore rev 37
+(«Report ore light», «Filtri ore light»). Gli altri Excel delle app vanno adeguati uno per uno (decisione di Christian: «tutto»).
+
 ## 11. SALVARE SPESSO E TENERE LE PROVE NEL REPOSITORY (Christian, 19/11/2026: «Nu\* 1 e 2», «3: ok repository privato» → poi Google Drive)
 
 Il contenitore in cui lavora Claude è temporaneo e può essere ricreato in qualunque momento (è successo fra il

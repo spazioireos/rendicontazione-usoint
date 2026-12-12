@@ -19,11 +19,11 @@ FO="${FO_REPO:-$BASE/spazioireos-foglio-ore}"; COL="${COL_REPO:-$BASE/ore-e-impo
 DIP="${DIP_REPO:-$BASE/ore-mensili-dipendenti}"; USO="${USO_REPO:-$BASE/rendicontazione-usoint}"
 ANA="${ANA_REPO:-$BASE/anagrafiche}"
 
-if [ ! -f "$N/xlsx0201/dist/xlsx.full.min.js" ] || [ ! -d "$N/babel-7239" ]; then
+if [ ! -f "$N/xlsx0201/dist/xlsx.full.min.js" ] || [ ! -d "$N/babel-7239" ] || [ ! -f "$N/exceljs/dist/exceljs.min.js" ]; then
   mkdir -p "$QUI/.strumenti"
   (cd "$QUI/.strumenti" && echo '{"name":"strumenti-collaudo-comune","private":true}' > package.json && \
    npm i -s --no-audit --no-fund react@18.2.0 react-dom@18.2.0 @babel/standalone@7.24.0 babel-7239@npm:@babel/standalone@7.23.9 \
-     xlsx@0.18.5 xlsx-js-style@1.2.0 jszip@3.10.1 jspdf@2.5.1 jspdf-autotable@3.8.2 \
+     xlsx@0.18.5 xlsx-js-style@1.2.0 exceljs@4.4.0 jszip@3.10.1 jspdf@2.5.1 jspdf-autotable@3.8.2 \
      xlsx0201@https://cdn.sheetjs.com/xlsx-0.20.1/xlsx-0.20.1.tgz)
 fi
 
@@ -36,6 +36,7 @@ cp "$N/xlsx/dist/xlsx.full.min.js"                    "$B/lib/xlsx-0.18.5.js"   
 cp "$N/xlsx0201/dist/xlsx.full.min.js"                "$B/lib/xlsx-0.20.1.js"    # Fogli ore
 cp "$N/xlsx-js-style/dist/xlsx.bundle.js"             "$B/lib/xlsx-js-style.js"  # Dipendenti, USOINT
 cp "$N/jszip/dist/jszip.min.js"                       "$B/lib/jszip.js"
+cp "$N/exceljs/dist/exceljs.min.js"                   "$B/lib/exceljs.js"     # Report excel A4 (caricata solo quando serve)
 cp "$N/jspdf/dist/jspdf.umd.min.js"                   "$B/lib/jspdf.js"
 cp "$N/jspdf-autotable/dist/jspdf.plugin.autotable.min.js" "$B/lib/autotable.js"
 cp "$QUI/fakefb.js"                                   "$B/lib/fakefb.js"

@@ -25,6 +25,7 @@ MAP = [  # (pezzo dell'url, file locale)  — il primo che combacia vince
     ('jszip', 'jszip.js'),
 ]
 TOGLI = ['accounts.google.com/gsi/client']
+STRINGHE = {'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js': '../lib/exceljs.js'}
 INTEGRATA = {
     'https://spazioireos.github.io/spazioireos-foglio-ore/': '../fo/',
     'https://spazioireos.github.io/ore-e-importi-collaboratori/': '../col/',
@@ -64,6 +65,10 @@ def localizza(src, integrata=False):
     def via_imp(m):
         rapporto.append('tolto   @import ' + m.group(1)); return '/* banco: tolto @import ' + nos(m.group(1)) + ' */'
     out = re.sub(r'@import\s+url\(\s*["\']?(https?://fonts\.(?:googleapis|gstatic)\.com[^"\')]*)["\']?\s*\)\s*;?', via_imp, out, flags=re.I)
+    # librerie caricate da JavaScript solo quando servono (stringa costante nell'app): ExcelJS dei Report excel A4 (12/12/2026)
+    for k, v in STRINGHE.items():
+        n = out.count(k)
+        if n: rapporto.append('stringa %s -> %s (%d)' % (k, v, n)); out = out.replace(k, v)
     if integrata:
         for k, v in INTEGRATA.items():
             n = out.count(k)
