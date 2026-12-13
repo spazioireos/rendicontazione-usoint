@@ -22,7 +22,7 @@ const cert = T => T.page.evaluate(() => [...document.querySelectorAll('span[titl
     c('S00', 'ver176 (confronto): la cella certificata a 0,00 ha la stessa opacità delle altre', 'tutte 1', JSON.stringify(k.map(x => x.t + ':' + x.op)), k.length === 4 && k.every(x => x.op === '1')); await ctx.close(); }
   const { ctx, T } = await apri(APP);
   let r = await T.page.evaluate(() => document.body.innerText);
-  c('S01', 'Targhetta ver177', 'ver177 · 11dic26', (r.match(/ver17\d · \d\d[a-z]{3}\d\d/) || [''])[0], /ver177 · 11dic26/.test(r));
+  c('S01', 'Targhetta (letta dal file, ver177 o successiva)', L.TARGA, (r.match(/ver1\d\d · \d\d[a-z]{3}\d\d/) || [''])[0], r.indexOf(L.TARGA) >= 0 && +L.VER.slice(3) >= 177);
   let k = await cert(T);
   c('S02', 'Personale GEN certificata con 20,00: non sbiadita', '20,00 · opacità 1', k[0].t + ' · ' + k[0].op, k[0].t === '20,00' && k[0].op === '1');
   c('S03', 'Personale FEB certificata con 0,00: sbiadita', '0,00 · opacità 0.45', k[1].t + ' · ' + k[1].op, k[1].t === '0,00' && k[1].op === '0.45');

@@ -326,3 +326,11 @@ attese invecchiate, già escluse dai collaudi dal 02/12 (non sono regressioni). 
 Dati veri (solo nello scratchpad): USOINT backup del 09/12 60 righe 0 differenze; Dipendenti backup del 04/12 su ver237 identico alla ver231
 (227 schede-mese, `cedOre`, residui); Fogli ore backup del 09/12 Vista d'insieme mese e anno identica alla rev 38; Collaboratori backup Drive del 05/12:
 nella rev 34 compare l'avviso nuovo «TARIFFA DIVERSA DALL'IMPORTO DELL'ATTO» in 7 schede su 78, nessun altro avviso cambia.
+
+## USOINT ver178 (13/12/2026, sul ramo): Excel nello standard A4 (§10.9)
+
+`uso-ver178.cjs` **18/0** (banco comune 8340, confronto con la ver177 in `/uso177/`, `localizza.py` da origin/main): Excel del progetto, Riepilogo di una
+persona e di tutte le persone; tutti i numeri e tutte le scritte della ver177 ci sono ancora (i titoli divisi per foglio, «PERSONALE — 2026» → «PERSONALE — 2026 —
+ore», e le date diventate date vere si accettano); A4, una pagina in larghezza, intestazione ripetuta, «Pagina N di M», autore Christian; LibreOffice → PDF in A4.
+Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
+`ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
