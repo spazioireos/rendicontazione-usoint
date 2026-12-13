@@ -308,3 +308,21 @@ USOINT che riconosce il file, Dipendenti che lo importa davvero, browser senza d
 personale certificate ✓ con 0 ore sbiadite (0,45), con ore > 0 e beni invariati, doppio clic che toglie la ✓, 390 px. Esito **10 / 0**. Sulla ver177:
 `uso-a01-base` 36/0 · `budget` 41/0 · `riep` 48/0 · `dati` 33/0 · `graf` 50/0 · `int-a01` 22/0 · `uso-ver151` 22/0 · `uso-ver158` 14/0 · `uso-ver176`
 18/0 (F01 ora legge la targhetta dal file).
+
+## Collaudo integrato del 13/12/2026 (versioni su `main` = ramo = online: Fogli ore rev 39 · Collaboratori rev 34 · Dipendenti ver237 · USOINT ver177 · integrata rev 11 · Anagrafiche rev 8)
+
+| gruppo | esito |
+|---|---|
+| Fogli ore, 32 script (`fo-a01`…`a07`, `fo-audit-a/b/tour`, `fo-rev18…39`, `vfa-unit`, `vfa-e2e`) | 780/0 |
+| Collaboratori, 19 script (`col-a01-*`, `col-rev21…34`) | 452/0 + 1 non verificato (X04, Google Drive) + 1 informativo |
+| Dipendenti, 40 script (`a01`…`a08`, `ver187` su 8344, `ver203…237`) | 872/0 |
+| USOINT, 45 script `uso-*` + `int-a01-integrata` (banco e LIVE) + `int-rev11` | 783/0 · LIVE 22/0 |
+| Anagrafiche, 6 script `fa-*` | 126/0 |
+| collegamenti, 14 script `interconnessioni/` | 208 superati, 0 falliti, 2 parziali noti (B1-10, B4-09), 1 non verificato (B2-15) |
+| regole `regole-03dic26.rules` sull'emulatore | 60/60 · 12/0 · 19 casi stampati come il 10/12 |
+
+⚠️ Dipendenti `ver200`, `ver201`, `ver202` (14 controlli) cercano la capsula «Devi riempire ancora per» e la lettera «H)», tolte dalle ver213/ver214:
+attese invecchiate, già escluse dai collaudi dal 02/12 (non sono regressioni). Pages identico byte per byte a `main` per le sei pagine.
+Dati veri (solo nello scratchpad): USOINT backup del 09/12 60 righe 0 differenze; Dipendenti backup del 04/12 su ver237 identico alla ver231
+(227 schede-mese, `cedOre`, residui); Fogli ore backup del 09/12 Vista d'insieme mese e anno identica alla rev 38; Collaboratori backup Drive del 05/12:
+nella rev 34 compare l'avviso nuovo «TARIFFA DIVERSA DALL'IMPORTO DELL'ATTO» in 7 schede su 78, nessun altro avviso cambia.
