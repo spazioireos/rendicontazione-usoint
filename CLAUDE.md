@@ -9,7 +9,7 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 13 · 14dic26`, sul ramo; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
   🔗 **rev 13 (14/12/2026, Christian: «Ho creato il repository titolari-piva https://github.com/spazioireos/titolari-p.iva.git» → «Correggi tu il pulsante della
   pagina integrata»)**: il repository si chiama **`titolari-p.iva`** (col punto), quindi il pulsante «🧾 Titolari P.IVA» apre ora
   `https://spazioireos.github.io/titolari-p.iva/` (era `…/titolari-piva/`, che non esiste). `BK_REV` rev13. Nient'altro cambia. Banco comune: `localizza.py`
