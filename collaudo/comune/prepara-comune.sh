@@ -17,7 +17,7 @@ BASE="$(cd "$QUI/../../.." && pwd)"          # cartella che contiene i quattro r
 B="$QUI/.banco"; N="$QUI/.strumenti/node_modules"
 FO="${FO_REPO:-$BASE/spazioireos-foglio-ore}"; COL="${COL_REPO:-$BASE/ore-e-importi-collaboratori}"
 DIP="${DIP_REPO:-$BASE/ore-mensili-dipendenti}"; USO="${USO_REPO:-$BASE/rendicontazione-usoint}"
-ANA="${ANA_REPO:-$BASE/anagrafiche}"; TPI="${TPI_REPO:-$BASE/titolari-piva}"
+ANA="${ANA_REPO:-$BASE/anagrafiche}"; TPI="${TPI_REPO:-$BASE/titolari-p.iva}"
 
 if [ ! -f "$N/xlsx0201/dist/xlsx.full.min.js" ] || [ ! -d "$N/babel-7239" ] || [ ! -f "$N/exceljs/dist/exceljs.min.js" ]; then
   mkdir -p "$QUI/.strumenti"

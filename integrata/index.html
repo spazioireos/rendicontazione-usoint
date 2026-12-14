@@ -185,7 +185,7 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 12 · 14dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 13 · 14dic26</span>
       <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
     </div>
     <nav class="pulsanti">
@@ -235,7 +235,7 @@
     rendicontazione: { url:'https://spazioireos.github.io/rendicontazione-usoint/',      btn:'btn-rendicontazione', titolo:'Rendicontazione progetti' },
     fogliore:        { url:'https://spazioireos.github.io/spazioireos-foglio-ore/',      btn:'btn-fogliore',        titolo:'Fogli ore' },
     anagrafiche:     { url:'https://spazioireos.github.io/anagrafiche/',                 btn:'btn-anagrafiche',     titolo:'Anagrafiche' },   /* rev 9 (03/12/2026) */
-    titolari:        { url:'https://spazioireos.github.io/titolari-piva/',               btn:'btn-titolari',        titolo:'Titolari di partita IVA' }   /* rev 12 (14/12/2026) */
+    titolari:        { url:'https://spazioireos.github.io/titolari-p.iva/',              btn:'btn-titolari',        titolo:'Titolari di partita IVA' }   /* rev 12 (14/12/2026); rev 13: repository «titolari-p.iva» */
   };
   var CHIAVE = 'spazioireos_integrato_tab';
 
@@ -305,7 +305,7 @@
      formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
      doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
      Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
-  var BK_REV = 'rev12';
+  var BK_REV = 'rev13';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
