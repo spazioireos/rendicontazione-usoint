@@ -32,6 +32,7 @@ INTEGRATA = {
     'https://spazioireos.github.io/ore-mensili-dipendenti/': '../dip/',
     'https://spazioireos.github.io/rendicontazione-usoint/': '../uso/',
     'https://spazioireos.github.io/anagrafiche/': '../anag/',
+    'https://spazioireos.github.io/titolari-piva/': '../tpiva/',
 }
 
 def nos(u):  # nei commenti lasciati nel file l'indirizzo si scrive senza «https://», così una ricerca di url esterni resta pulita

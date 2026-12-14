@@ -47,8 +47,8 @@ const SEME = { spazioireos_opoc: JSON.stringify(OPS), spazioireos_opoc_pin: '123
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#bk-righe .bk-riga').nth(i).locator('button').click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); files[k] = { nome: dl.suggestedFilename(), dati: JSON.parse(fs.readFileSync(p, 'utf8')) };
   }
-  const reNome = /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\d{2} - rev11 - \d{2}\.\d{2}\.json$/;
-  c('I04', 'Nomi dei file secondo la convenzione', 'Backup di tutto - App - ggmmmaa - rev11 - HH.MM.json', Object.values(files).map(f => f.nome).join(' | '), Object.values(files).every(f => reNome.test(f.nome)));
+  const reNome = /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\d{2} - rev1[1-9] - \d{2}\.\d{2}\.json$/;
+  c('I04', 'Nomi dei file secondo la convenzione', 'Backup di tutto - App - ggmmmaa - revN - HH.MM.json', Object.values(files).map(f => f.nome).join(' | '), Object.values(files).every(f => reNome.test(f.nome)));
   // scarica tutti
   const visti = []; page.on('download', d => visti.push(d.suggestedFilename()));
   await page.click('#bk-tutti'); await page.waitForTimeout(2000);

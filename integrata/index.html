@@ -142,6 +142,14 @@
   @media (max-width:640px){ .barra{ flex-wrap:wrap; } .pulsanti{ flex:1 1 100%; } .btn{ padding:10px 12px; } }
   /* ---- fine aggiunta rev 10 ---- */
 
+  /* ---- rev 12 (14/12/2026, Christian: sezione «Titolari di partita IVA», «Nu*»): sesto pulsante «🧾 Titolari P.IVA».
+     Perché i sei pulsanti stiano ancora su una riga fra 1100 e 1440px, lì si stringono un poco carattere (14px) e spazi;
+     sotto i 1100px la fila scorre di lato come prima. Altezze minime e telaio invariati. */
+  @media (max-width:1440px){ .btn{ font-size:14px; padding:9px 8px; gap:4px; } .pulsanti{ gap:4px; } }
+  @media (max-width:1300px){ .titolo{ font-size:15px; } .btn{ font-size:13.5px; padding:9px 5px; gap:3px; } .pulsanti{ gap:3px; } }
+  @media (max-width:640px){ .btn{ font-size:15px; padding:10px 12px; } }
+  /* ---- fine aggiunta rev 12 ---- */
+
   /* ---- rev 11 (11/12/2026, F2 dell'audit del 10/12, Christian: «sì»): «📦 Backup» ----
      Un pulsante in fondo alla barra apre un riquadro che scarica, per le app che tengono i dati in QUESTO browser
      (Collaboratori; e le copie locali di Rendicontazione progetti e Dipendenti), un file di backup nello STESSO
@@ -177,7 +185,7 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 11 · 11dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 12 · 14dic26</span>
       <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
     </div>
     <nav class="pulsanti">
@@ -195,6 +203,9 @@
       </button>
       <button class="btn" id="btn-anagrafiche" type="button" onclick="apri('anagrafiche')">
         <span class="ico">&#129706;</span> Anagrafiche
+      </button>
+      <button class="btn" id="btn-titolari" type="button" onclick="apri('titolari')">
+        <span class="ico">&#129534;</span> Titolari P.IVA
       </button>
     </nav>
   </header>
@@ -223,7 +234,8 @@
     dipendenti:      { url:'https://spazioireos.github.io/ore-mensili-dipendenti/',      btn:'btn-dipendenti',      titolo:'Dipendenti' },
     rendicontazione: { url:'https://spazioireos.github.io/rendicontazione-usoint/',      btn:'btn-rendicontazione', titolo:'Rendicontazione progetti' },
     fogliore:        { url:'https://spazioireos.github.io/spazioireos-foglio-ore/',      btn:'btn-fogliore',        titolo:'Fogli ore' },
-    anagrafiche:     { url:'https://spazioireos.github.io/anagrafiche/',                 btn:'btn-anagrafiche',     titolo:'Anagrafiche' }   /* rev 9 (03/12/2026) */
+    anagrafiche:     { url:'https://spazioireos.github.io/anagrafiche/',                 btn:'btn-anagrafiche',     titolo:'Anagrafiche' },   /* rev 9 (03/12/2026) */
+    titolari:        { url:'https://spazioireos.github.io/titolari-piva/',               btn:'btn-titolari',        titolo:'Titolari di partita IVA' }   /* rev 12 (14/12/2026) */
   };
   var CHIAVE = 'spazioireos_integrato_tab';
 
@@ -293,7 +305,7 @@
      formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
      doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
      Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
-  var BK_REV = 'rev11';
+  var BK_REV = 'rev12';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){

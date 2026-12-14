@@ -9,7 +9,14 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 11 · 11dic26`, su `main` e online dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 12 · 14dic26`, sul ramo, in attesa del «main»; su `main` e online la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  🧾 **rev 12 (14/12/2026, Christian: sezione «Titolari di partita IVA», «Nu\*»)**: sesto pulsante **«🧾 Titolari P.IVA»** (apre
+  `https://spazioireos.github.io/titolari-piva/`, la webapp nuova del repository `titolari-piva`, che Christian deve ancora creare); perché i sei pulsanti
+  stiano su una riga, fra 1100 e 1440px carattere 14px e spazi più stretti, fino a 1300px 13,5px e titolo 15px (misurato: barra 62px e nessuno scorrimento
+  a 1280, 1440 e 1700; sotto 1100 la fila scorre di lato come prima; altezze minime 48px invariate). `BK_REV` rev12 (nomi dei file del «📦 Backup»).
+  ⚠️ Dicitura nuova, scritta da Claude: «Titolari P.IVA» (accorciata: «Titolari di partita IVA» non ci stava). **Provato**: `collaudo/int-a01-integrata.cjs`
+  **22/0** (B04 sei pulsanti, B06 misure a 1280: attese aggiornate, non aggirate), `int-rev11` 17/0 (I04 accetta rev 11 o successive), `ic-01-b5` 12/0.
+  Il banco comune serve anche `tpiva/` (`prepara-comune.sh`, `localizza.py`).
   📦 **rev 11 (11/12/2026, F2 dell'audit del 10/12, Christian: «sì per gli altri F e P»; su `main` dall'11/12/2026: «Nu\*»)**: sotto la targhetta della revisione il pulsante
   **«📦 Backup»** (classe `bk-mini`, 23px su computer per non allargare la barra: resta 62px su una riga; 40px sul telefono) apre un riquadro che scarica,
   dal localStorage di QUESTO browser (stesso sito delle app), un file per app **nello stesso formato del backup dell'app**: Collaboratori `opoc-3`
