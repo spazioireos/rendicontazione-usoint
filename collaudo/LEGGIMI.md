@@ -343,3 +343,8 @@ anche nella vista dei mesi; grigiolino e disabilitato mentre dice «✓ Salvato�
 `uso-cess` 16 · `uso-ver139…179`, zero falliti, nessuna attesa aggiornata. ⚠️ Le copie congelate `/uso138/`…`/uso178/` si ricostruiscono dalla storia completa (`git fetch --unshallow`
 se il clone è parziale; per ogni versione l'ultimo commit con quel `VER`). La ver155 e la ver173 non esistono come commit a sé: per `uso-ver156` e `uso-ver174` si usano la ver154 e la
 ver172 (21/0 e 15/0 il 16/12/2026).
+
+`uso-ver179b.cjs` **12/0** (ver179, seconda parte, «Tutti i Salva»): «💾 Salva ore lavorate» del riquadro dell'import e della tabella (grigiolino e disabilitato mentre dice
+«✓ Salvato»), «💾 Salva simulazione» (idem), «✓ Salva» del cartellino della Home (solo colori): colori calcolati e ognuno salva ancora (localStorage e finta Firebase); 390px;
+0 errori. Confronto con la ver178 in `/uso178/`. Le immagini vanno nella cartella scritta in `USO_PNG` (il primo argomento è l'indirizzo, come negli altri script `ic-`).
+Batteria rieseguita a zero falliti.

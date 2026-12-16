@@ -141,6 +141,16 @@ USOINT sta per **"uso interno"**.
   `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `int-a01` 22 · `uso-cess` 16 · `uso-ver139…178` (40 script). ⚠️ `uso-ver156` e `uso-ver174` si confrontano
   con la ver155 e la ver173, che non esistono come commit a sé (uscite insieme alla ver156 e alla ver174): girate con la ver154 e la ver172 al loro posto, 21/0 e 15/0.
   Nessuna attesa da aggiornare. ⚠️ Non verificato con Firebase vero né su un telefono vero.
+  ➕ **Stessa ver179, seconda parte** (Christian: «adegua anche i vari box o pagine delle app» → «Tutti i Salva»): stesso aspetto (`bSalva`) anche su
+  **«💾 Salva ore lavorate»** del riquadro dell'import dai Dipendenti (Riepilogo operatori, sempre rosso: compare solo quando ci sono ore da salvare) e su quello sotto la
+  tabella delle ore lavorate (grigiolino e disabilitato mentre dice «✓ Salvato»), e su **«💾 Salva simulazione»** del simulatore di spalmatura (grigiolino e disabilitato
+  mentre dice «✓ Salvato»; resta a sinistra, accanto a «🗑 Svuota simulazione»). **«✓ Salva»** della modifica del cartellino nella Home: solo i colori (rosso, scritta
+  gialla, bordo 2px, 900), misure di `bSm` invariate perché sta in una riga compatta. Testi, posizioni e funzioni invariati.
+  **Non toccati** (non sono salvataggi di un riquadro, da decidere con Christian se servisse): «✔ Conferma» dei costi orari e «✔ Conferma tutti i proposti del …» (ver169),
+  «Applica a tutte le voci» (cofinanziamento), «✔ Imposta subentro», «Allinea», «Trasferisci», i «Conferma» delle cancellazioni, «Crea», Registrati/Accedi; «💾 Backup dati»
+  e «📂 Ripristina backup» non sono salvataggi. **Provato**: `collaudo/uso-ver179b.cjs` **12/0** (confronto con la ver178 in `/uso178/`: colori di ogni pulsante, e ognuno
+  salva ancora: ore lavorate importate e scritte, simulazione, cartellino della Home; 390px; 0 errori). Batteria rieseguita a zero falliti, la stessa di sopra più
+  `uso-ver179` 17 · `uso-ver179b` 12.
 - 📊 **ver178 (13/12/2026, Christian: «Nu\* per quanto rimane da fare», cioè l'adeguamento degli Excel allo standard A4 del §10.9 deciso il 12/12)**: i tre
   Excel passano da SheetJS a **ExcelJS 4.4.0** (caricata solo al clic, modulo `xa4` uguale a Fogli ore / Dipendenti, più `xuReport`/`xuFoglio`, che
   traducono le righe e gli stili scritti per SheetJS, e `xuTab`). Ogni foglio: A4 (orizzontale o verticale secondo la larghezza), una pagina in larghezza,
