@@ -334,3 +334,12 @@ persona e di tutte le persone; tutti i numeri e tutte le scritte della ver177 ci
 ore», e le date diventate date vere si accettano); A4, una pagina in larghezza, intestazione ripetuta, «Pagina N di M», autore Christian; LibreOffice → PDF in A4.
 Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
+
+## USOINT ver179 (16/12/2026, sul ramo): pulsante principale del salvataggio rosso vivo con la scritta gialla
+
+`uso-ver179.cjs` **17/0** (banco comune 8340, confronto con la ver178 in `/uso178/`, `localizza.py` da origin/main): scheda del lavoro («💾 Salva» ultimo a destra della barra,
+anche nella vista dei mesi; grigiolino e disabilitato mentre dice «✓ Salvato»; salvataggio in localStorage e nella finta Firebase; «←» con modifiche non salvate) e Tariffario
+(grigiolino senza modifiche, rosso dopo, salvataggio); 390px; 0 errori. Secondo argomento facoltativo: cartella delle immagini. Batteria sulla ver179: `uso-a01-*` 208 · `int-a01` 22 ·
+`uso-cess` 16 · `uso-ver139…179`, zero falliti, nessuna attesa aggiornata. ⚠️ Le copie congelate `/uso138/`…`/uso178/` si ricostruiscono dalla storia completa (`git fetch --unshallow`
+se il clone è parziale; per ogni versione l'ultimo commit con quel `VER`). La ver155 e la ver173 non esistono come commit a sé: per `uso-ver156` e `uso-ver174` si usano la ver154 e la
+ver172 (21/0 e 15/0 il 16/12/2026).
