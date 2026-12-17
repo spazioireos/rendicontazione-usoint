@@ -30,7 +30,7 @@ function riepilogo(nome) {
 /* ---------------- contesto del browser ---------------- */
 async function contesto(browser, opz) {
   opz = opz || {};
-  const ctx = await browser.newContext({ viewport: opz.viewport || { width: 1400, height: 900 }, acceptDownloads: true });
+  const ctx = await browser.newContext({ viewport: opz.viewport || { width: 1400, height: 900 }, acceptDownloads: true, deviceScaleFactor: opz.dsf || 1 });
   const esterni = [];
   await ctx.route('**/*', r => { const u = r.request().url(); if (u.startsWith(URL) || u.startsWith('data:') || u.startsWith('blob:') || u === 'about:blank') return r.continue(); esterni.push(u); return r.abort(); });
   if (opz.seed) await ctx.addInitScript(s => { window.__FAKEFB_SEED__ = s; }, opz.seed);

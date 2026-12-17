@@ -335,6 +335,16 @@ ore», e le date diventate date vere si accettano); A4, una pagina in larghezza,
 Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
 
+## USOINT ver181 (17/12/2026, sul ramo): i Salva in alto a destra del loro riquadro, «Annulla» morello in fondo
+`uso-ver181.cjs` **18/0** (banco comune 8340 con finta Firebase, confronto con la ver180 in `/uso180/`, `localizza.py` su `git show 3c7aad9:index.html`):
+Home («✓ Salva» rosso pieno nell'angolo in alto a destra della scheda, sopra «📋 Duplica»/«🗑 Elimina», nessuna sovrapposizione; «Annulla» morello con la scritta
+gialla in fondo alla riga di modifica; «Annulla» non salva, «✓ Salva» salva la fine nell'elenco e resta nella Home), Tariffario (grigiolino in alto a destra),
+Riepilogo operatori («💾 Salva ore lavorate» in alto a destra del riquadro dell'import e della tabella; ore salvate come prima), simulatore («💾 Salva simulazione» in
+alto a destra, salvataggio, poi grigiolino), 390px senza scorrimento laterale, 0 errori. Immagini (densità 2) nella cartella scritta in `USO_PNG`; per questo
+`contesto()` di `interconnessioni/ic-01-comune.cjs` accetta ora `dsf` (di serie 1, come prima).
+Batteria sulla ver181 a zero falliti: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `int-a01` 22 · `uso-cess` 16 · `uso-ver176` 18 ·
+`ver177` 10 · `ver178` 18 · `ver179` 17 · `ver179b` 12 · `ver180` 18 · `ver181` 18. Nessuna attesa da aggiornare.
+
 ## USOINT ver180 (17/12/2026, su `main`): cambio del costo orario dal primo mese del lavoro
 `uso-ver180.cjs` **18/0** (banco comune 8340, confronto con la ver179 in `/uso179/`, `localizza.py` su `git show aea0b3f:index.html`): lavoro da settembre 2026,
 costo dell'anno 27 confermato e un cambio «dal DIC 27»; la ver179 propone dicembre e il 27 resta; la ver180 propone settembre, dice da quando parte il lavoro,
