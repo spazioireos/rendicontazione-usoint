@@ -43,7 +43,7 @@ const grigi = (T, re) => T.page.evaluate(r => [...document.querySelectorAll('spa
     await T.page.locator('span[title^="Costo orario preso dal budget (€ 18"]').dblclick(); await L.aspetta(T, 400);
     g = await grigi(T, 'Costo orario preso dal budget'); await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300);
     const P = JSON.parse(await L.ls(T, 'usoint-p-pg')).personnel;
-    c('E03', 'Doppio clic e 25,5 dal mese 1 (ver157: cambio «dal mese», la casella resta grigia e mostra 25,50)', 'eurDal [{yi 0, m 0, eur 25,5}] · eurA invariato · grigia 25,50', JSON.stringify(P[2].eurDal) + ' · ' + JSON.stringify(P[2].eurA) + ' · ' + JSON.stringify(await T.page.locator('span[title*="da un cambio «dal mese»"]').allInnerTexts()), JSON.stringify(P[2].eurDal) === '[{"yi":0,"m":0,"eur":25.5}]' && P[2].eurA.every(x => !x) && (await T.page.locator('span[title*="da un cambio «dal mese»"]').allInnerTexts()).includes('25,50'));
+    c('E03', 'Doppio clic e 25,5 dal mese 1 (dalla ver180 il primo mese del lavoro vale per tutto l\'anno: costo dell\'anno 25,5, nessun cambio «dal mese»; la casella resta grigia e mostra 25,50)', 'eurDal [] · eurA [25,5, …] · grigia 25,50', JSON.stringify(P[2].eurDal) + ' · ' + JSON.stringify(P[2].eurA) + ' · ' + JSON.stringify(await T.page.locator('span[title*="da un cambio «dal mese»"]').allInnerTexts()), !(P[2].eurDal || []).some(x => x.yi === 0) && P[2].eurA[0] === 25.5 && (await T.page.locator('span[title*="da un cambio «dal mese»"]').allInnerTexts()).includes('25,50'));
     c('E04', 'Errori di pagina', '0', T.errori.length, T.errori.length === 0); await ctx.close(); }
   // 4. Lavorate importate (finta Firebase dei Dipendenti)
   const { FO, USO, ADMIN, PWD, ADMIN_UID } = K;

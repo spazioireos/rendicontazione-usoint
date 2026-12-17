@@ -335,6 +335,16 @@ ore», e le date diventate date vere si accettano); A4, una pagina in larghezza,
 Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
 
+## USOINT ver180 (17/12/2026, su `main`): cambio del costo orario dal primo mese del lavoro
+`uso-ver180.cjs` **18/0** (banco comune 8340, confronto con la ver179 in `/uso179/`, `localizza.py` su `git show aea0b3f:index.html`): lavoro da settembre 2026,
+costo dell'anno 27 confermato e un cambio «dal DIC 27»; la ver179 propone dicembre e il 27 resta; la ver180 propone settembre, dice da quando parte il lavoro,
+chiede prima di sostituire (annullando niente cambia), «24 da gennaio» diventa il costo dell'intero 2026 (anche nel cloud), cambi a metà anno con OK / Annulla sui
+cambi dopo, ✕ del cambio, subentrante (propone il mese del subentro), 390px, 0 errori. Secondo argomento facoltativo: cartella delle immagini.
+Batteria sulla ver180 a zero falliti: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `int-a01` 22 · `uso-cess` 16 · `uso-ver155` 12 ·
+`ver156` 21 (con la ver154 copiata in `/uso155/`) · `ver157` 19 · `ver158` 14 · `ver166` 14 · `ver168` 12 · `ver169` 9 · `ver170` 11 · `ver171` 10 · `ver176` 18 ·
+`ver177` 10 · `ver178` 18 · `ver179` 17 · `ver179b` 12. ⚠️ Attese aggiornate, non aggirate: `uso-ver155` E03 (doppio clic «dal mese 1»: dalla ver180 è il costo
+dell'intero anno, non un cambio «dal GEN»), `uso-ver178` X-* (la versione nel nome del file si riconosce anche oltre la ver179).
+
 ## USOINT ver179 (16/12/2026, sul ramo): pulsante principale del salvataggio rosso vivo con la scritta gialla
 
 `uso-ver179.cjs` **17/0** (banco comune 8340, confronto con la ver178 in `/uso178/`, `localizza.py` da origin/main): scheda del lavoro («💾 Salva» ultimo a destra della barra,

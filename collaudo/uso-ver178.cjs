@@ -39,7 +39,7 @@ async function tutto(app) { const { ctx } = await L.contesto({ kv: KV }); const 
   const V = await tutto('uso177'), N = await tutto(process.env.USO_APP || 'uso');
   const nomi = { prog: 'Excel del progetto', pers: 'Riepilogo di una persona', tutti: 'Riepilogo di tutte le persone' };
   for (const k of Object.keys(nomi)) { const a = V[k], b = N[k];
-    c('X-' + k, nomi[k] + ': si scarica con le due versioni', 'stesso nome salvo la versione', (a && a.nome) + ' → ' + (b && b.nome), a && b && a.nome.replace(/ver17\d/, 'v').replace(/\d\d\.\d\d\.xlsx/, '') === b.nome.replace(/ver17\d/, 'v').replace(/\d\d\.\d\d\.xlsx/, ''));
+    c('X-' + k, nomi[k] + ': si scarica con le due versioni', 'stesso nome salvo la versione', (a && a.nome) + ' → ' + (b && b.nome), a && b && a.nome.replace(/ver1\d\d/, 'v').replace(/\d\d\.\d\d\.xlsx/, '') === b.nome.replace(/ver1\d\d/, 'v').replace(/\d\d\.\d\d\.xlsx/, ''));
     if (!a || !b) continue; const A = valori(a.f), Bv = valori(b.f);
     const mn = contiene(A.n, Bv.n);
     // scritte: un titolo diviso in più fogli («PERSONALE — 2026» → «PERSONALE — 2026 — ore») vale se una scritta nuova comincia così; una data «AAAA-MM-GG» vale se c'è come data vera
