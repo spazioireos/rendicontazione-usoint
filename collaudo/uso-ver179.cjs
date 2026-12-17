@@ -34,8 +34,9 @@ const shot = async (T, nome) => { if (!PNG) return; const bb = await T.page.loca
   const tx = await L.testo(T);
   c('S01', 'Targhetta (letta dal file, ver179 o successiva)', L.TARGA, (tx.match(/ver1\d\d · \d\d[a-z]{3}\d\d/) || [''])[0], tx.indexOf(L.TARGA) >= 0 && +L.VER.slice(3) >= 179);
   await scheda(T); let s = await stile(T, '.uso-topbar'); await shot(T, 'uso179-scheda-1280.png');
-  c('S02', 'Scheda del lavoro: «💾 Salva» rosso vivo, scritta gialla, bordo rosso scuro, 900, 15px, alto ≥ 40px, ombra, attivo', 'rgb(225,6,0) · rgb(255,230,0) · 2px solid rgb(127,0,0)', desc(s), rosso(s));
-  c('S03', 'È l\'ultimo a destra della barra in alto (dopo BUDGET/PREVENTIVO)', 'ultimo · a destra', desc(s), s.ultimo && s.destra && s.txt === '💾 Salva');
+  /* ver182 (Christian: «Salva si riaccende dopo che ho salvato»): all'apertura, senza modifiche, è «✓ Salvato» grigiolino; il rosso si prova in S09. Attese aggiornate, non aggirate. */
+  c('S02', 'Scheda del lavoro all\'apertura (ver182: niente da salvare): «✓ Salvato» grigiolino e disabilitato, 15px, alto ≥ 40px', '✓ Salvato · rgb(229,231,235) · disabilitato', desc(s), grigio(s) && s.txt === '✓ Salvato' && s.fs === '15px' && s.h >= 40);
+  c('S03', 'È l\'ultimo a destra della barra in alto (dopo BUDGET/PREVENTIVO)', 'ultimo · a destra', desc(s), s.ultimo && s.destra && s.txt === '✓ Salvato');
   // modifica (rinomina) e salvataggio
   T.risposte.push({ re: /Rinomina il lavoro/, text: 'SALVA PROVA DUE' });
   await T.page.locator('span[title="Clicca per rinominare il lavoro"]').click(); await L.aspetta(T, 300);
@@ -46,7 +47,7 @@ const shot = async (T, nome) => { if (!PNG) return; const bb = await T.page.loca
   c('S05', 'Subito dopo «✓ Salvato»: grigiolino, scritta grigia, niente ombra, disabilitato', '✓ Salvato · rgb(229,231,235) · rgb(156,163,175) · disabilitato', desc(sv), sv.txt === '✓ Salvato' && grigio(sv));
   await L.aspetta(T, 1700); const cl = await L.cloud(T, 'usoint-p-ps'); s = await stile(T, '.uso-topbar');
   c('S06', 'Anche nel cloud (finta Firebase)', 'SALVA PROVA DUE', cl ? JSON.parse(cl).title : 'null', cl && JSON.parse(cl).title === 'SALVA PROVA DUE');
-  c('S07', 'Dopo la conferma torna «💾 Salva» rosso e attivo', '💾 Salva · rosso', desc(s), s.txt === '💾 Salva' && rosso(s));
+  c('S07', 'ver182: 1,9 s dopo il salvataggio resta «✓ Salvato» grigiolino (prima tornava rosso)', '✓ Salvato · grigio', desc(s), s.txt === '✓ Salvato' && grigio(s));
   // uscita con modifiche non salvate: la domanda c'è ancora
   T.risposte.push({ re: /Rinomina il lavoro/, text: 'SALVA PROVA TRE' }); await T.page.locator('span[title="Clicca per rinominare il lavoro"]').click(); await L.aspetta(T, 300);
   T.risposte.push({ re: /modifiche non salvate/, dismiss: true }); await T.page.locator('.uso-topbar button', { hasText: '←' }).click(); await L.aspetta(T, 300);
@@ -71,7 +72,7 @@ const shot = async (T, nome) => { if (!PNG) return; const bb = await T.page.loca
   await ctx.close();
   { const { ctx: c2, T: T2 } = await apri(APP, 390); await scheda(T2); const w = await T2.page.evaluate(() => document.documentElement.scrollWidth); const m = await stile(T2, '.uso-topbar');
     if (PNG) await T2.page.screenshot({ path: path.join(PNG, 'uso179-scheda-390.png') });
-    c('S14', '390 px: niente scorrimento laterale, «💾 Salva» rosso dentro lo schermo e a destra della sua riga', '390 · dentro · a destra', w + ' · ' + desc(m) + ' · dentro ' + m.dentro, w <= 390 && rosso(m) && m.dentro && m.destra);
+    c('S14', '390 px: niente scorrimento laterale, il pulsante (ver182: «✓ Salvato» grigiolino all\'apertura) dentro lo schermo e a destra della sua riga', '390 · dentro · a destra', w + ' · ' + desc(m) + ' · dentro ' + m.dentro, w <= 390 && grigio(m) && m.dentro && m.destra);
     await T2.page.locator('.uso-topbar button', { hasText: '←' }).click(); await L.aspetta(T2, 400); await T2.page.click('button:has-text("📋 Tariffario costi orari")'); await L.aspetta(T2, 500);
     const w2 = await T2.page.evaluate(() => document.documentElement.scrollWidth); const m2 = await stile(T2);
     c('S15', '390 px, Tariffario: niente scorrimento laterale, pulsante dentro lo schermo', '390 · dentro', w2 + ' · dentro ' + m2.dentro, w2 <= 390 && m2.dentro);

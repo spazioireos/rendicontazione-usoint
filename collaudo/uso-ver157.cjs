@@ -17,7 +17,7 @@ async function anno(T, y) { await T.page.locator('button', { hasText: new RegExp
 /* celle dei mesi di ALFA nella vista mesi: il costo (€) sotto le ore */
 const costi = T => T.page.evaluate(() => { const tr = [...document.querySelectorAll('tr')].find(x => /ALFA PROVA/.test(x.innerText) && x.querySelector('td')); const tds = [...tr.querySelectorAll('td')]; return tds.slice(6, 18).map(td => ((td.innerText.match(/€\s?[\d.]+,\d\d/) || [''])[0]).replace(/\s/g, ' ')); });
 const ricTot = async T => { const t = (await T.page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))); return (t.match(/Sezione .*?Personale ([\d.,]+) (€ [\d.,]+)/) || [])[2]; };
-const salva = async T => { await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300); return JSON.parse(await L.ls(T, 'usoint-p-pd')).personnel; };
+const salva = async T => { /* ver182: senza modifiche il 💾 resta «✓ Salvato» e disabilitato: si preme solo se c'è da salvare (attesa aggiornata) */ const b = T.page.locator('button:has-text("💾 Salva")'); if (await b.count()) await b.first().click(); await L.aspetta(T, 300); return JSON.parse(await L.ls(T, 'usoint-p-pd')).personnel; };
 (async () => {
   // confronto ver156: Tariffario 2026 = 18 vale su tutti i mesi
   { const { ctx, T } = await apri('uso156', kv(), { 'alfa prova': { 2026: 18 } }); await progetto(T); await anno(T, 2026); const k = await costi(T);

@@ -62,7 +62,7 @@ const idxEnd = uso => uso.evaluate(() => { try { return JSON.parse(localStorage.
     await ctx.close(); }
   // ---------- ver181, 1280px ----------
   { const { ctx, uso } = await giro(browser, 'uso', 1280);
-    const t = await uso.evaluate(() => document.body.innerText.match(/ver\d+ · \d+[a-z]+\d+/)); chk('V01', 'USOINT', 'targhetta', 'ver181 · 17dic26', 'ver181 · 17dic26', String(t && t[0]), t && t[0] === 'ver181 · 17dic26');
+    const t = await uso.evaluate(() => document.body.innerText.match(/ver\d+ · \d+[a-z]+\d+/)); chk('V01', 'USOINT', 'targhetta (letta dal file)', L.TARGA, L.TARGA, String(t && t[0]), t && t[0] === L.TARGA);
     await apriMod(uso);
     let s = await info(uso, /^✓ Salva$/, SCH), a = await info(uso, /^Annulla$/, SCH);
     if (PNG && s) await shot(uso, 'uso-ver181-dopo-home-1280.png', s.box.top - 10, s.box.bottom - s.box.top + 20);

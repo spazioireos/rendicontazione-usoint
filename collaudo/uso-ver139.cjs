@@ -97,8 +97,9 @@ async function nonRegressione() {
   // 3a: salvare SENZA cambiare titolo/date non tocca l'elenco
   const prima = await L.ls(T, 'usoint-idx');
   await apriLavoro(T, 'LAVORO UNO PROVA');
-  await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300);
-  c('N01', '💾 senza rinomina né proroga', 'usoint-idx identico, carattere per carattere', (await L.ls(T, 'usoint-idx')) === prima, (await L.ls(T, 'usoint-idx')) === prima);
+  /* ver182: senza modifiche il 💾 è «✓ Salvato» disabilitato (non si può premere): attesa aggiornata, non aggirata */
+  const dis = await T.page.evaluate(() => { const b = [...document.querySelectorAll('.uso-topbar button')].find(x => /Salva/.test(x.innerText)); return b ? b.innerText.trim() + (b.disabled ? ' (disabilitato)' : '') : 'non trovato'; });
+  c('N01', '💾 senza rinomina né proroga (ver182: «✓ Salvato» disabilitato)', 'disabilitato · usoint-idx identico', dis + ' · ' + ((await L.ls(T, 'usoint-idx')) === prima), dis === '✓ Salvato (disabilitato)' && (await L.ls(T, 'usoint-idx')) === prima);
   // 3b: titolo doppio alla rinomina (ver127)
   T.risposte.push({ re: /Rinomina il lavoro/, text: 'lavoro due prova' });
   T.risposte.push({ re: /Esiste gi/, dismiss: true });

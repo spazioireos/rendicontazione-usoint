@@ -73,7 +73,8 @@ async function vincolo(dir) {
   // 💾 senza cambiare niente: l'elenco resta identico carattere per carattere
   const prima = await L.ls(T, 'usoint-idx');
   await apriLavoro(T, 'LAVORO DUE PROVA');
-  await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300);
+  /* ver182: senza modifiche il 💾 è «✓ Salvato» disabilitato; si preme solo se c'è (attesa aggiornata, non aggirata) */
+  { const b = T.page.locator('button:has-text("💾 Salva")'); if (await b.count()) await b.first().click(); } await L.aspetta(T, 300);
   r.identico = (await L.ls(T, 'usoint-idx')) === prima;
   await indietro(T); await L.aspetta(T, 300);
   r.timbri = timbri(T); r.errori = T.errori.length;

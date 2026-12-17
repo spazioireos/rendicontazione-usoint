@@ -335,6 +335,18 @@ ore», e le date diventate date vere si accettano); A4, una pagina in larghezza,
 Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
 
+## USOINT ver182 (17/12/2026, sul ramo): 💾 grigiolino finché non si cambia, costo orario portato agli anni dopo
+`uso-ver182.cjs` **31/0** (banco comune 8340 con finta Firebase, confronto con la ver181 in `/uso181/`, `localizza.py` su `git show b8b689b:index.html`;
+`USO_PNG=<cartella>` salva le anteprime). Scheda del lavoro: grigiolino all'apertura, dopo un ingresso in una casella senza scrivere, dopo il salvataggio e 3 s dopo;
+rosso dopo una modifica e all'apertura con l'elenco della Home non allineato. Costo orario (lavoro 2026-2028, budget 23): «✎ Cambia» 2026 a 24 → 2027/2028
+`eurA` 24, `eurOk`, `eurAuto` (anche nel cloud), casella grigia «Costo portato dal 2026», conti del 2027 a 24 (motore sui dati salvati); 2026 a 25 → seguono;
+2027 a 26 → 2028 segue, 2026 resta; 2026 a 27 → 2027/2028 non toccati; «✔ Conferma» uguale al budget → niente cambia; «dal LUG 2026 € 27» → 2027/2028 a 27;
+anno impostato da lui non toccato; 390px; Riepilogo («Lavorate» e simulazione) e Tariffario (casella vuota lasciata vuota); 0 errori.
+Batteria sulla ver182 a zero falliti: `uso-a01-base` · `budget` · `riep` · `dati` · `graf` · `int-a01` · `uso-cess` · `uso-ver139` · `ver140` · `ver151` · `ver155` ·
+`ver157` · `ver158` · `ver160` · `ver166` · `ver167` · `ver168` · `ver169` · `ver170` · `ver171` · `ver176` · `ver177` · `ver178` · `ver179` · `ver179b` · `ver180` · `ver181`;
+audit `unit`, `prop158` 0 differenze, `vfa180` 11/0. ⚠️ Attese aggiornate, non aggirate: `uso-ver179` S02/S03/S07/S14, `uso-ver169` S04-S07, `uso-ver157` (salva solo se
+c'è da salvare), `uso-ver181` V01 (targhetta dal file), `uso-ver139` N01, `uso-ver140` (💾 senza modifiche).
+
 ## USOINT ver181 (17/12/2026, sul ramo): i Salva in alto a destra del loro riquadro, «Annulla» morello in fondo
 `uso-ver181.cjs` **18/0** (banco comune 8340 con finta Firebase, confronto con la ver180 in `/uso180/`, `localizza.py` su `git show 3c7aad9:index.html`):
 Home («✓ Salva» rosso pieno nell'angolo in alto a destra della scheda, sopra «📋 Duplica»/«🗑 Elimina», nessuna sovrapposizione; «Annulla» morello con la scritta
