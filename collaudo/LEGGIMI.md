@@ -335,6 +335,15 @@ ore», e le date diventate date vere si accettano); A4, una pagina in larghezza,
 Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, non aggirate: `uso-a01-budget` D34/D36 (primo foglio «Budget personale»), `uso-ver177` S01 (targhetta letta dal file). ⚠️ Le batterie Excel leggono con la SheetJS di
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
 
+## USOINT ver183 (17/12/2026, su `main`): «Li porto a € …?» sugli anni dopo impostati a mano
+`uso-ver183.cjs` **17/0** (banco comune 8340, confronto con la ver182 in `/uso182/`, `localizza.py` sulla ver182 di `9a904e6`). Lavoro 2026-2028, budget 23,
+`eurA` 27,20 confermato nei tre anni: ver182 2026 a 24 → 2027/2028 restano 27,20 senza domande; ver183 domanda che elenca 2027 e 2028 a € 27,20, OK → 24/24/24
+automatici (casella «Costo portato dal 2026», conti a 240), poi 2026 a 25 senza domanda; Annulla → come la ver182; cambio «dal MAR» nel 2027 detto e tolto; anni
+già a 24 → nessuna domanda; un anno uguale e uno diverso → solo quello diverso; «✎ Cambia»; 390px; 0 errori.
+Batteria sulla ver183 a zero falliti: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `int-a01` 22 · `uso-cess` 16 · `uso-ver155` 12 · `ver157` 19 ·
+`ver158` 14 · `ver166` 14 · `ver168` 12 · `ver169` 9 · `ver171` 10 · `ver179` 17 · `ver180` 18 · `ver181` 18 · `ver182` 31; audit `unit`, `prop158` 0 differenze, `vfa180` 11/0.
+⚠️ Attese aggiornate, non aggirate: `uso-ver182` S14 e S19 rispondono Annulla alla domanda nuova (così provano ancora il comportamento della ver182).
+
 ## USOINT ver182 (17/12/2026, sul ramo): 💾 grigiolino finché non si cambia, costo orario portato agli anni dopo
 `uso-ver182.cjs` **31/0** (banco comune 8340 con finta Firebase, confronto con la ver181 in `/uso181/`, `localizza.py` su `git show b8b689b:index.html`;
 `USO_PNG=<cartella>` salva le anteprime). Scheda del lavoro: grigiolino all'apertura, dopo un ingresso in una casella senza scrivere, dopo il salvataggio e 3 s dopo;

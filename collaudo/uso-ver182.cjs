@@ -90,7 +90,7 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
   await anno(T, 2028); const t28 = await titolo(T);
   c('S13', 'Vista MESI 2028: «Costo portato dal 2027»', 'portato dal 2027', t28, /^Costo portato dal 2027:/.test(t28));
   // il 2026 cambia ancora: il 2027 (impostato da lui) e il 2028 (che segue il 2027) non si toccano
-  await anno(T, 2026); await cambiaDal(T, '27', '1', true); await salva(T); p = await riga(T);
+  await anno(T, 2026); T.risposte.push({ re: /Anche quest/, dismiss: true })/* ver183: la domanda «Li porto a …?» → Annulla = comportamento della ver182 */; await cambiaDal(T, '27', '1', true); await salva(T); p = await riga(T);
   c('S14', '2026 a 27: il 2027 impostato da lui resta 26 e il 2028 resta 26', '27/26/26 · eurAuto 2', ea(p) + ' · eurAuto ' + ks(p.eurAuto), ea(p) === '27/26/26' && ks(p.eurAuto) === '2');
   c('S15', 'Nessun errore di pagina', '0', L.err(T).length + ' ' + L.err(T).join(' | ').slice(0, 200), L.err(T).length === 0);
   await ctx.close();
@@ -107,7 +107,7 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
     c('S18', 'Nessun errore di pagina', '0', L.err(T2).length, L.err(T2).length === 0); await c2.close(); }
   // ---------- un anno impostato da lui non si tocca ----------
   { const { ctx: c3, T: T3 } = await apri('uso', { p: { eurA: [0, 30, 0], eurOk: { 1: true } } }); await anno(T3, 2026);
-    T3.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T3.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T3, 300);
+    T3.risposte.push({ re: /Anche quest/, dismiss: true })/* ver183: Annulla */; T3.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T3.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T3, 300);
     await salva(T3); const q = await riga(T3);
     c('S19', 'Con il 2027 impostato da lui a 30: 2026 a 24 non tocca né il 2027 né il 2028', '24/30/0 · eurAuto —', ea(q) + ' · eurAuto ' + ks(q.eurAuto), ea(q) === '24/30/0' && ks(q.eurAuto) === '—');
     await c3.close(); }
