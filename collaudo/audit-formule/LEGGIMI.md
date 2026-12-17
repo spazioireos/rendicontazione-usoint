@@ -34,3 +34,13 @@ cartella privata del Drive «Dati collaudo Spazio Ireos»; si scarica nello scra
   ricevuti/ceduti, speso e passaggi vecchi da convertire. **Sostituisce `reale-prev.cjs`**, che ricostruisce il Previsto con la formula di
   prima della ver156 (ore × €/ora delle annualità) e senza le annualità automatiche della ver160: sui dati veri dà differenze che non sono
   dell'app (le stesse righe tornano col motore di oggi e con `reale-e2e-reale.cjs`, 252/252).
+
+## V Formule App del 17/12/2026 (ver180)
+
+- `vfa180.cjs [N]`: le formule nate dopo la ver158, estratte dal file vero e confrontate con un ricalcolo scritto dalla specifica.
+  A) `fondiEsauriti` (ver166/171): mese in cui il disponibile in euro dell'anno scende al 49,99% del costo orario di dicembre o meno
+  (N casi casuali, più i tre casi a mano di 25 €/h: 12,25 · 12,50 · 12,4975 €). B) `costoProp` (ver169): costo proposto da confermare
+  (costo dell'anno, dicembre dell'anno prima, budget, costo del cessato per chi subentra). Esito del 17/12/2026: **11/0**, A01 2.457 casi 0 differenze.
+- `excel158.cjs` adeguato alla ver178: il foglio dell'anno è «2026 €» e l'intestazione si cerca dalla riga «Nominativo» (8/0).
+- Sui dati veri (backup del 28/11, solo nello scratchpad) con la ver180: `reale-motore-reale` 56 righe 0 differenze (anche ver179 → ver180),
+  `reale-e2e-reale` 252/252, `reale-cons` assegnato = budget in tutti i lavori, `reale-conversione` costi e finanziato invariati.

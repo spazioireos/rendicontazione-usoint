@@ -15,8 +15,8 @@ const d = L.prog('pe', 'XLS PROVA', '2026-01-01', '2026-12-31', 1, { vincolo: tr
   await T.page.locator('button', { hasText: /^2026$/ }).first().click(); await L.aspetta(T, 500);
   const video = await T.page.evaluate(() => [...document.querySelectorAll('tbody tr')].filter(x => /PROVA/.test(x.innerText) && x.cells.length > 20).map(tr => { const c = [...tr.cells].map(x => x.innerText.trim()); return { nome: c[0].split('\n')[0], totE: c[c.length - 5], fin: c[c.length - 4], cof: c[c.length - 3], res: c[c.length - 2] }; }));
   const [dl] = await Promise.all([T.page.waitForEvent('download'), T.page.locator('button', { hasText: 'Excel' }).first().click()]);
-  const f = await dl.path(); const wb = XLSX.readFile(f); const ws = wb.Sheets['2026']; const aoa = XLSX.utils.sheet_to_json(ws, { header: 1 });
-  const hdr = aoa[1]; const col = n => hdr.indexOf(n);
+  const f = await dl.path(); if (process.env.PROBE) { require('fs').copyFileSync(f, process.env.PROBE); } const wb = XLSX.readFile(f); const ws = wb.Sheets['2026 €'] || wb.Sheets['2026']; const aoa = XLSX.utils.sheet_to_json(ws, { header: 1 }); // dalla ver178 il foglio dell'anno è «2026 €» (ExcelJS)
+  const hdr = aoa.find(r => r && r[0] === 'Nominativo') || aoa[1]; const col = n => hdr.indexOf(n);
   const X = d.personnel.map(p => indipP(JSON.parse(JSON.stringify(p)), cy, true)[0]);
   const num = s => parseFloat(String(s).replace(/[€\s.]/g, '').replace(',', '.'));
   let ok = 0, ko = 0; const c = (id, a, b, cond) => { if (cond) ok++; else ko++; console.log((cond ? 'OK  ' : 'KO  ') + id + ' | ' + a + ' | ' + b); };
