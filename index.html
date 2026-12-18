@@ -259,7 +259,7 @@ function fbSync(uid){return fbDb.collection("users").doc(uid).collection("kv").g
 function fbPush(uid){var batch=fbDb.batch();var n=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("usoint")===0){batch.set(fbDb.collection("users").doc(uid).collection("kv").doc(k),{v:localStorage.getItem(k)});n++}}if(n>0)return batch.commit().then(function(){return n});return Promise.resolve(0)}
 const MESI=["GEN","FEB","MAR","APR","MAG","GIU","LUG","AGO","SET","OTT","NOV","DIC"];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VER="ver187";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
+const VER="ver188";const USO_SCHEMA=1;/* ver134: numero di schema dei dati, scritto nel backup (§10.1) */
 function nomeFile(base,ext){var mm=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];var d=new Date();var o={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"2-digit",month:"numeric",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value})}catch(e){o={day:("0"+d.getDate()).slice(-2),month:String(d.getMonth()+1),year:String(d.getFullYear()).slice(-2),hour:("0"+d.getHours()).slice(-2),minute:("0"+d.getMinutes()).slice(-2)}}var gg=("0"+o.day).slice(-2),mmm=mm[(+o.month)-1]||"",aa=o.year,HH=("0"+o.hour).slice(-2),MM=("0"+o.minute).slice(-2);if(HH==="24")HH="00";return base+" "+gg+mmm+aa+" - "+VER+" - "+HH+"."+MM+"."+ext}
 /* ===== Report Excel A4 (standard di Christian del 12/12/2026, §10.9) — USOINT ver178 =====
    Stesso modulo di Fogli ore (rev 38), Collaboratori (rev 33) e Dipendenti (ver238), ES5, ExcelJS 4.4.0 caricata solo quando serve.
@@ -2089,12 +2089,14 @@ var st=document.createElement('style');st.textContent=
 'button[data-col=xls]:not(:disabled){background:#008B29!important;color:#fff!important;border:2px solid #00611d!important;font-weight:800!important}'+
 'button[data-col=doc]:not(:disabled){background:#154889!important;color:#fff!important;border:2px solid #0e3460!important;font-weight:800!important}'+
 'button[data-col=del]:not(:disabled){background:#960018!important;color:#fff!important;border:2px solid #5e000f!important;font-weight:800!important}'+
+'button[data-col=ann]:not(:disabled){background:#5b2a6b!important;color:#ffe600!important;border:2px solid #3b1846!important;font-weight:800!important}'+
 'button[data-col=alt]:not(:disabled){background:#d8cdb0!important;color:#5b2a6b!important;border:2px solid #a08f65!important;font-weight:800!important}'+
-'button[data-col=xls]:disabled,button[data-col=doc]:disabled,button[data-col=del]:disabled,button[data-col=alt]:disabled{background:#e5e7eb!important;color:#9ca3af!important;border:2px solid #cbd5e1!important}';
+'button[data-col=xls]:disabled,button[data-col=doc]:disabled,button[data-col=del]:disabled,button[data-col=alt]:disabled,button[data-col=ann]:disabled{background:#e5e7eb!important;color:#9ca3af!important;border:2px solid #cbd5e1!important}';
 document.head.appendChild(st);
 function colTipo(b){
  var t=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim(),ti=b.title||'',bg=getComputedStyle(b).backgroundColor.replace(/\s/g,'');
  if(b.hasAttribute('data-col-tieni'))return 'keep';
+ if(/Annulla/.test(t))return 'ann';                                                   /* Christian, 18/12/2026: «Annulla, se presente, sia sempre morello» */
  if(bg==='rgb(225,6,0)'||bg==='rgb(91,42,107)')return 'keep';                         /* Salva rosso, Annulla morello */
  if(/💾 Salva|Salvato|Salvataggio/.test(t)||/Carica preventivo Excel/.test(t))return 'keep';
  if(!t)return 'keep';                                                                  /* pulsanti senza scritta (colori) */
