@@ -336,6 +336,8 @@ Batteria sulla ver178: 45 script, 775 superati, 0 falliti. Attese aggiornate, no
 `ore-mensili-dipendenti/collaudo/.strumenti` e con ExcelJS di `comune/.strumenti`.
 
 ## USOINT ver183 (17/12/2026, su `main`): «Li porto a € …?» sugli anni dopo impostati a mano
+`uso-ver184.cjs` **21/0** (banco comune 8340, confronto con la ver183 in `/uso183/`, `localizza.py` sulla ver183 di `a462cc7`). Quattro lavori inventati; frecce ▲ ▼ della Home: spente ai bordi, ordine a video / localStorage / cloud / dopo il ricaricamento, ricerca (vicino visibile, cerca nei nomi), un solo lavoro visibile senza frecce, cartellino in modifica senza frecce, timbro con due schede, 390px. Batteria sulla ver184 a zero falliti: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `int-a01` 22 · `uso-cess` 16 · `uso-ver139` 23 · `ver140` 15 · `ver164` 14 · `ver179` 17 · `ver181` 18 · `ver182` 31 · `ver183` 17.
+
 `uso-ver183.cjs` **17/0** (banco comune 8340, confronto con la ver182 in `/uso182/`, `localizza.py` sulla ver182 di `9a904e6`). Lavoro 2026-2028, budget 23,
 `eurA` 27,20 confermato nei tre anni: ver182 2026 a 24 → 2027/2028 restano 27,20 senza domande; ver183 domanda che elenca 2027 e 2028 a € 27,20, OK → 24/24/24
 automatici (casella «Costo portato dal 2026», conti a 240), poi 2026 a 25 senza domanda; Annulla → come la ver182; cambio «dal MAR» nel 2027 detto e tolto; anni
