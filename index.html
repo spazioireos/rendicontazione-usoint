@@ -2096,8 +2096,8 @@ document.head.appendChild(st);
 function colTipo(b){
  var t=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim(),ti=b.title||'',bg=getComputedStyle(b).backgroundColor.replace(/\s/g,'');
  if(b.hasAttribute('data-col-tieni'))return 'keep';
- if(/Annulla/.test(t))return 'ann';                                                   /* Christian, 18/12/2026: «Annulla, se presente, sia sempre morello» */
  if(bg==='rgb(225,6,0)'||bg==='rgb(91,42,107)')return 'keep';                         /* Salva rosso, Annulla morello */
+ if(/Annulla/.test(t))return 'ann';                                                   /* Christian, 18/12/2026: «Annulla, se presente, sia sempre morello» (quelli già morello restano come sono) */
  if(/💾 Salva|Salvato|Salvataggio/.test(t)||/Carica preventivo Excel/.test(t))return 'keep';
  if(!t)return 'keep';                                                                  /* pulsanti senza scritta (colori) */
  if(/^\d{4}$|BUDGET\/PREVENTIVO|^(🔒|🔓) (VINCOLO|LIBERO)/.test(t))return 'keep';          /* linguette e interruttori */

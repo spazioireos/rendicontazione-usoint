@@ -397,3 +397,11 @@ ver172 (21/0 e 15/0 il 16/12/2026).
 «✓ Salvato»), «💾 Salva simulazione» (idem), «✓ Salva» del cartellino della Home (solo colori): colori calcolati e ognuno salva ancora (localStorage e finta Firebase); 390px;
 0 errori. Confronto con la ver178 in `/uso178/`. Le immagini vanno nella cartella scritta in `USO_PNG` (il primo argomento è l'indirizzo, come negli altri script `ic-`).
 Batteria rieseguita a zero falliti.
+
+`uso-ver188.cjs` **16/0** (banco comune 8340, confronto con la ver187 in `/uso187/`; Christian: «Annulla, se presente, sia sempre morello»): scritte e colori di tutti gli
+altri pulsanti identici alla ver187 in Home e nel budget (riassegnazione aperta); «Annulla» del modulo «+ Nuovo Progetto» e «↩ Annulla» dei trasferimenti morello con
+scritta gialla (erano tortora), larghi come prima; l'«Annulla» già morello della modifica del cartellino resta `keep`; «Annulla» chiude senza creare niente; «↩ Annulla»
+chiede ancora conferma; contrasto 8,33:1; 390px; 0 errori. Batteria sulla ver188 a zero falliti: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 ·
+`int-a01` 22 · `uso-cess` 16 · `uso-ver139` 23 · `ver140` 15 · `ver141` 41 · `ver151` 22 · `ver155` 12 · `ver156` 21 · `ver157` 19 · `ver158` 14 · `ver158b` 8 · `ver160` 9 ·
+`ver161` 10 · `ver164` 14 · `ver165` 16 · `ver166` 14 · `ver168` 12 · `ver169` 9 · `ver170` 11 · `ver171` 10 · `ver172` 10 · `ver176` 18 · `ver177` 10 · `ver178` 18 ·
+`ver179` 17 · `ver179b` 12 · `ver180` 18 · `ver181` 18 · `ver182` 31 · `ver183` 17 · `ver184` 21 · `ver185` 20 · `ver186` 31 · `ver187` 22. Nessuna attesa da aggiornare.
