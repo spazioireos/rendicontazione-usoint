@@ -44,3 +44,12 @@ cartella privata del Drive «Dati collaudo Spazio Ireos»; si scarica nello scra
 - `excel158.cjs` adeguato alla ver178: il foglio dell'anno è «2026 €» e l'intestazione si cerca dalla riga «Nominativo» (8/0).
 - Sui dati veri (backup del 28/11, solo nello scratchpad) con la ver180: `reale-motore-reale` 56 righe 0 differenze (anche ver179 → ver180),
   `reale-e2e-reale` 252/252, `reale-cons` assegnato = budget in tutti i lavori, `reale-conversione` costi e finanziato invariati.
+
+## V Formule App del 19/12/2026 (ver189)
+
+- `vfa189.cjs [N]`: le formule nate dopo la ver180, estratte dal file vero e confrontate con un ricalcolo scritto dalla specifica: `parseNum` (11.193 numeri
+  in 2-3 scritture), `taglia4`, `fmt4` (4.000 valori), `prevNum` + `prevLeggi` (300 preventivi casuali, semplici e in ATS), `portaCosto` + `manualiDopo`
+  (4.000 persone casuali, più il caso della ver183). Esito: **11/0**. Prove di mutazione: cambiando `portaCosto`, `parseNum` o `fmt4` cade (1-2 falliti).
+- Sui dati veri (backup del 17/12, solo nello scratchpad) con la ver189: `reale-motore-reale` 60 righe 0 differenze (anche ver188 → ver189),
+  `reale-e2e-reale` 266/266, `reale-conversione` 0 righe cambiate; `reale-cons` assegnato = budget in tutti i lavori tranne DOPOSCUOLA MUN3 (dato già
+  segnalato: annualità più basse delle Ore tot.). `e2e158` 720/720, `excel158` 8/0, `prop158` 2.490 casi 0 differenze, `vfa180` 11/0, `unit` tutti superati.
