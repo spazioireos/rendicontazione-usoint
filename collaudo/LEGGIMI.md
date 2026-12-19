@@ -296,6 +296,10 @@ servizi chiusi del mese (rev 34, punto 7). Dati veri (solo nello scratchpad): US
 
 ## Pagina integrata rev 11 (11/12/2026, su `main` dall'11/12/2026)
 
+`int-rev14.cjs` (banco comune 8340; confronto con la rev 13 in `/integrata13/`, che si costruisce con `localizza.py --integrata` su `git show 92387bd:integrata/index.html`):
+colori dei pulsanti come nelle altre app (sezioni invariate, «📦 Backup» e la sua finestra tortora con icone ⬇️ / ↩️), barra e pulsante alti come prima, Scarica, Chiudi,
+apertura di una sezione, 390px, 0 errori. **12/0** il 19/12/2026.
+
 `int-rev11.cjs` (banco comune 8340; confronto con la rev 10 in `/int10/`, che si costruisce con `localizza.py --integrata` su
 `git show origin/main:integrata/index.html`): pulsante «📦 Backup» sotto la targhetta (barra ancora 62px, cinque pulsanti visibili a 1280px), riquadro con le
 tre app e i loro numeri, nomi dei file, «Scarica tutti», file di Collaboratori identico al backup dell'app (salvo la data) e accettato dal suo ripristino,
