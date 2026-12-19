@@ -15,7 +15,7 @@ const semina = (p, d) => p.evaluate(([fo, uid, dd]) => __fakefb.seed(fo, { ['rep
 const dt = iso => { const q = new Date(iso), d2 = n => (n < 10 ? '0' : '') + n; return d2(q.getDate()) + '/' + d2(q.getMonth() + 1) + '/' + q.getFullYear() + ' alle ' + d2(q.getHours()) + '.' + d2(q.getMinutes()); };
 const avviso = p => p.evaluate(() => { const e = document.querySelector('.uso-avviso-lav'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; });
 async function home(p, url) { await p.goto(K.URL + (url || 'uso/')); await K.aspettaTesto(p, /I tuoi Progetti/, 30000); await K.attesa(1800); }
-async function indietro(p) { await p.locator('button', { hasText: '← Indietro' }).first().click(); await K.aspettaTesto(p, /I tuoi Progetti/, 15000); await K.attesa(1800); }
+async function indietro(p) { await p.locator('button', { hasText: /(←|⬅️) Indietro/ }).first().click(); await K.aspettaTesto(p, /I tuoi Progetti/, 15000); await K.attesa(1800); }
 async function salvaLav(p) { const b = p.locator('button', { hasText: 'Salva ore lavorate' }); if (await b.count()) { await b.first().click(); await K.attesa(900); } }
 
 (async () => {

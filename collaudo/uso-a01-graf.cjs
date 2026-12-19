@@ -38,7 +38,7 @@ const misura = () => {
     else c('G-' + w + '-P3', 'griglia del budget a ' + w + 'px', 'nessun riferimento storico (misura)', s.griglia + 'px (contenuto ' + s.cont + ')', true, 'SUPERATO');
     c('G-' + w + '-P4', 'altezza cella della griglia', '41px (46 × zoom 0,9)', s.cella, Math.abs(s.cella - 41.4) < 0.6);
     c('G-' + w + '-P5', 'comandi < 32px fuori dalla griglia (misura)', 'misura', s.comandi, true, 'SUPERATO');
-    await T.page.locator('button', { hasText: '←' }).first().click(); await L.aspetta(T, 400);
+    await T.page.locator('button', { hasText: /^(←|⬅️)/ }).first().click(); await L.aspetta(T, 400);
     await T.page.click('button:has-text("👥 Riepilogo operatori")'); await L.aspetta(T, 1200);
     const r = await T.page.evaluate(misura);
     c('G-' + w + '-R1', 'Riepilogo a ' + w + 'px: scorrimento laterale', 'non sborda', r.sw + ' su ' + r.iw, r.sw <= r.iw);

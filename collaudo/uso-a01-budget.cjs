@@ -104,10 +104,10 @@ async function riga(loc) { return loc.evaluate(el => { let n = el; for (let i = 
   t = await L.testo(T);
   c('D22', 'totale ore anno nella riga', '21,50 e € 494,29 (21,5×22,99)', /21,50/.test(t) + ' ' + /494,29/.test(t), /21,50/.test(t) && /494,29/.test(t));
   /* fatture */
-  let nf = await T.page.locator('button', { hasText: '+ Aggiungi fattura' }).count();
+  let nf = await T.page.locator('button', { hasText: /(\+|➕) Aggiungi fattura/ }).count();
   c('D23', 'riquadro FATTURAZIONE nella vista MESI', '+ Aggiungi fattura presente', nf, nf === 1);
   if (nf) {
-    await T.page.click('button:has-text("+ Aggiungi fattura")'); await T.page.click('button:has-text("+ Aggiungi fattura")'); await L.aspetta(T, 200);
+    await T.page.click('button:has-text("Aggiungi fattura")'); await T.page.click('button:has-text("Aggiungi fattura")'); await L.aspetta(T, 200);
     const f110 = T.page.locator('input[style*="width: 110px"]');
     await scrivi(T, f110.nth(0), '1234567,89'); await scrivi(T, f110.nth(1), '1000');
     await T.page.locator('input[style*="width: 100px"]').nth(0).fill('2026/777');
@@ -161,7 +161,7 @@ async function riga(loc) { return loc.evaluate(el => { let n = el; for (let i = 
   await scrivi(T, T.page.locator('input[style*="width: 58px"]').nth(0), '9');
   await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300);
   d = JSON.parse(await L.ls(T, 'usoint-p-pb'));
-  await T.page.locator('button', { hasText: '←' }).first().click(); await L.aspetta(T, 400);
+  await T.page.locator('button', { hasText: /^(←|⬅️)/ }).first().click(); await L.aspetta(T, 400);
   const tHome = await L.testo(T);
   c('D39', 'Home dopo la proroga', 'periodo del cartellino fino al 2028', (tHome.match(/BUDGET PROVA[\s\S]{0,80}/) || [''])[0].replace(/\n/g, ' '), /2028/.test((tHome.match(/BUDGET PROVA[\s\S]{0,80}/) || [''])[0]));
   await T.page.click('button:has-text("👥 Riepilogo operatori")'); await L.aspetta(T, 800);

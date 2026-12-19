@@ -94,7 +94,7 @@ async function giro(dir) {
   await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 400);
   R.numSalvato = JSON.parse(await L.ls(T, 'usoint-p-pa')).personnel.map(p => p.oreT);
   T.risposte.push({ re: /.*/ });
-  await T.page.locator('button', { hasText: '←' }).first().click(); await L.aspetta(T, 500);
+  await T.page.locator('button', { hasText: /^(←|⬅️)/ }).first().click(); await L.aspetta(T, 500);
   /* ---- TarIn: Tariffario (width 82px) ---- */
   await T.page.click('button:has-text("📋 Tariffario costi orari")'); await L.aspetta(T, 500);
   const tar = T.page.locator('input[style*="width: 82px"]');
@@ -104,7 +104,7 @@ async function giro(dir) {
   await T.page.locator('button', { hasText: '💾 Salva' }).first().click(); await L.aspetta(T, 300);
   R.tarSalvato = JSON.parse(await L.ls(T, 'usoint-tariffe'));
   T.risposte.push({ re: /.*/ });
-  await T.page.locator('button', { hasText: '← Indietro' }).first().click(); await L.aspetta(T, 500);
+  await T.page.locator('button', { hasText: /(←|⬅️) Indietro/ }).first().click(); await L.aspetta(T, 500);
   /* ---- LavIn e SimIn: Riepilogo operatori, ALFA PROVA ---- */
   await T.page.click('button:has-text("👥 Riepilogo operatori")'); await L.aspetta(T, 1200);
   const s0 = T.page.locator('select').first();

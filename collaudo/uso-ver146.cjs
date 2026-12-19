@@ -54,8 +54,8 @@ const rinfresca = (p) => p.evaluate(() => { window._NOMI_T = 0; });
   chk('N05', 'Collaboratori → USOINT', 'nome aggiunto in Collaboratori', 'ora non c\'è più l\'avviso', '0', String(await avvisi(u)), (await avvisi(u)) === 0);
   await u.evaluate(() => { const c = JSON.parse(localStorage.getItem('spazioireos_opoc')); localStorage.setItem('spazioireos_opoc', JSON.stringify(c.slice(0, 1))); });
   /* l'import del Riepilogo operatori aggiunge i nomi del documento di Dipendenti (NERI ANNA) */
-  const indietro = u.locator('button', { hasText: '←' }).first(); await indietro.click(); await K.attesa(800);
-  await K.usoRiepilogo(u); await u.locator('button', { hasText: '←' }).first().click().catch(() => {}); await K.attesa(800);
+  const indietro = u.locator('button', { hasText: /^(←|⬅️)/ }).first(); await indietro.click(); await K.attesa(800);
+  await K.usoRiepilogo(u); await u.locator('button', { hasText: /^(←|⬅️)/ }).first().click().catch(() => {}); await K.attesa(800);
   const nd = await u.evaluate(() => localStorage.getItem('uso-nomi-dip'));
   chk('N06', 'Dipendenti (cloud) → USOINT', 'dopo l\'import del Riepilogo', 'uso-nomi-dip con i nomi del documento', '["ROSSI MARIO","NERI ANNA"]', String(nd), nd === '["ROSSI MARIO","NERI ANNA"]');
   await K.attesa(500);

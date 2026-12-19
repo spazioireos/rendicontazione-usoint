@@ -22,8 +22,8 @@ async function apri(app, w) {
 }
 const lav = async T => { await T.page.evaluate(() => { const el = [...document.querySelectorAll('div')].filter(d => getComputedStyle(d).cursor === 'pointer' && /LAVORO A/.test(d.innerText)); el[el.length - 1].click(); }); await T.page.waitForFunction(() => /BUDGET\/PREVENTIVO/.test(document.body.innerText), null, { timeout: 15000 }); await L.aspetta(T, 500); };
 const stile = (T, txt, i) => T.page.locator('button', { hasText: txt }).nth(i || 0).evaluate(b => { const s = getComputedStyle(b); return { bg: s.backgroundColor, co: s.color, fw: s.fontWeight, col: b.getAttribute('data-col') }; });
-const testi = T => T.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ').trim()));
-const colori = T => T.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/\s+/g, ' ').trim() + '=' + getComputedStyle(b).backgroundColor));
+const testi = T => T.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u29ff\u2b00-\u2bff\ufe0f]|[\u{1F300}-\u{1FAFF}]/gu, '').replace(/^\s*\+\s/, '').replace(/\s+/g, ' ').trim()));
+const colori = T => T.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => b.innerText.replace(/[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u29ff\u2b00-\u2bff\ufe0f]|[\u{1F300}-\u{1FAFF}]/gu, '').replace(/^\s*\+\s/, '').replace(/\s+/g, ' ').trim() + '=' + getComputedStyle(b).backgroundColor));
 function lum(rgb) { const v = rgb.match(/\d+/g).slice(0, 3).map(x => { x = x / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
 const contr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const shot = async (T, n) => { if (PNG) await T.page.screenshot({ path: path.join(PNG, n) }); };
@@ -66,7 +66,7 @@ const shot = async (T, n) => { if (PNG) await T.page.screenshot({ path: path.joi
   c('C10', '«🗑 Elimina» chiede ancora conferma (annullando il lavoro resta)', '2 lavori', JSON.parse(await L.ls(T, 'usoint-idx')).length + ' lavori', JSON.parse(await L.ls(T, 'usoint-idx')).length === 2);
   await lav(T);
   c('C11', 'Budget: le scritte dei pulsanti sono le stesse della ver186', V.budTesti.length + ' pulsanti', JSON.stringify(await testi(T)) === JSON.stringify(V.budTesti) ? 'identiche' : 'diverse', JSON.stringify(await testi(T)) === JSON.stringify(V.budTesti));
-  const xl = await stile(T, '📊 Excel'), pv = await stile(T, 'Carica preventivo'), mp = await stile(T, '− Pers.'), pp = await stile(T, '+ Pers.'), rs = await stile(T, 'Residui');
+  const xl = await stile(T, '📊 Excel'), pv = await stile(T, 'Carica preventivo'), mp = await stile(T, '− Pers.'), pp = await stile(T, /(\+|➕) Pers\./), rs = await stile(T, 'Residui');
   c('C12', 'Budget: «📊 Excel» verde RAL 6037 con scritta bianca; «📥 Carica preventivo Excel» come prima', VERDE + ' bianco · ' + VERDE, xl.bg + ' ' + xl.co + ' · ' + pv.bg, xl.bg === VERDE && xl.co === BIANCO && pv.bg === VERDE);
   c('C13', 'Budget: «− Pers.» rosso #960018, «+ Pers.» e «📊 Residui» tortora', CARM + ' · ' + TORT + ' · ' + TORT, mp.bg + ' · ' + pp.bg + ' · ' + rs.bg, mp.bg === CARM && pp.bg === TORT && rs.bg === TORT);
   const fx = await T.page.locator('button[title="Elimina questa fattura"]').evaluate(b => getComputedStyle(b).backgroundColor);
@@ -80,7 +80,7 @@ const shot = async (T, n) => { if (PNG) await T.page.screenshot({ path: path.joi
   await shot(T, 'uso187-budget-1280.png');
   // funzioni: + Pers., Salva rosso poi grigio
   const n0 = JSON.parse(await L.ls(T, 'usoint-p-p1')).personnel.length;
-  await T.page.locator('button', { hasText: '+ Pers.' }).first().click(); await L.aspetta(T, 300);
+  await T.page.locator('button', { hasText: /(\+|➕) Pers\./ }).first().click(); await L.aspetta(T, 300);
   const sr = await T.page.locator('.uso-topbar button', { hasText: 'Salva' }).evaluate(b => getComputedStyle(b).backgroundColor);
   await T.page.locator('.uso-topbar button', { hasText: 'Salva' }).click(); await L.aspetta(T, 400);
   const n1 = JSON.parse(await L.ls(T, 'usoint-p-p1')).personnel.length;

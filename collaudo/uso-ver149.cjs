@@ -42,7 +42,7 @@ const salva = async T => { await T.page.click('button:has-text("💾 Salva")'); 
   // imposta BETA
   await box(T).locator('select').nth(1).selectOption({ label: 'BETA PROVA' });
   T.risposte.push({ re: /subentra a/ });
-  await box(T).locator('button', { hasText: '✔ Imposta subentro' }).click(); await L.aspetta(T, 300);
+  await box(T).locator('button', { hasText: /(✔|✅) Imposta subentro/ }).click(); await L.aspetta(T, 300);
   t = await testoBox(T);
   c('X03', 'Imposta subentro: «ora: BETA PROVA dal 16/06/2026»', 'ora: BETA PROVA dal 16/06/2026', (t.match(/ora: .{0,40}/) || [''])[0], /ora: BETA PROVA dal 16\/06\/2026/.test(t));
   const lab = await T.page.locator('span[title^="Subentra dal 16/06/2026"]').allInnerTexts();
@@ -65,7 +65,7 @@ const salva = async T => { await T.page.click('button:has-text("💾 Salva")'); 
   await box(T).locator('select').nth(1).selectOption({ label: 'GAMMA PROVA' });
   /* ver156 (A8): la data non si scrive più, è il giorno dopo la cessazione */
   T.risposte.push({ re: /subentra a/ });
-  await box(T).locator('button', { hasText: '✔ Imposta subentro' }).click(); await L.aspetta(T, 300); await salva(T);
+  await box(T).locator('button', { hasText: /(✔|✅) Imposta subentro/ }).click(); await L.aspetta(T, 300); await salva(T);
   P = await pers(T);
   c('X09', 'Cambio subentrante: GAMMA dal 16/06/2026 (ver156: giorno dopo la cessazione), BETA senza subentro', 'BETA «» · GAMMA 2026-06-16', 'BETA «' + P[1].subentro + '» · GAMMA ' + P[2].subentro, P[1].subentro === '' && P[2].subentro === '2026-06-16' && P[2].subentroDi === 'ALFA PROVA');
   const dlg = T.dialoghi.filter(d => /subentra a/.test(d.msg)).pop();

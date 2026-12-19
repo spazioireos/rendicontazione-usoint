@@ -26,7 +26,7 @@ const salva = async T => { /* ver182: senza modifiche il 💾 resta «✓ Salvat
   { const { ctx, T } = await apri(APP, kv()); await progetto(T); await anno(T, 2026);
     let k = await costi(T); c('W01', 'Senza cambi: 20 h × 10 € = € 200,00 in ogni mese', '€ 200,00 × 12', JSON.stringify([k[0], k[11]]), k.every(x => x === '€ 200,00'));
     T.risposte.push({ re: /Nuovo costo orario di ALFA PROVA/, text: '15' }, { re: /Da quale mese del 2026/, text: '7' });
-    await T.page.locator('button', { hasText: '⇢ dal mese…' }).first().click(); await L.aspetta(T, 400);
+    await T.page.locator('button', { hasText: /(⇢|➡️) dal mese…/ }).first().click(); await L.aspetta(T, 400);
     k = await costi(T); c('W02', 'Dal LUG 15 €/h: GEN-GIU € 200,00, LUG-DIC € 300,00', 'GIU 200 · LUG 300', k[5] + ' · ' + k[6], k.slice(0, 6).every(x => x === '€ 200,00') && k.slice(6).every(x => x === '€ 300,00'));
     const chip = await T.page.locator('div', { hasText: /^dal LUG € 15,00/ }).count();
     c('W03', 'Sotto il €/ora eff. compare «dal LUG € 15,00 ✕»', '1', chip, chip >= 1);
@@ -47,8 +47,8 @@ const salva = async T => { /* ver182: senza modifiche il 💾 resta «✓ Salvat
     c('W08', 'Doppio clic sul €/ora grigio: 12,50 dal OTT', 'SET 200 · OTT 250', k[8] + ' · ' + k[9], k[8] === '€ 200,00' && k[9] === '€ 250,00');
     // valori non validi
     const n0 = (await salva(T))[0].eurDal.length;
-    T.risposte.push({ re: /Nuovo costo orario/, text: 'abc' }); await T.page.locator('button', { hasText: '⇢ dal mese…' }).first().click(); await L.aspetta(T, 200);
-    T.risposte.push({ re: /Nuovo costo orario/, text: '9' }, { re: /Da quale mese/, text: '13' }); await T.page.locator('button', { hasText: '⇢ dal mese…' }).first().click(); await L.aspetta(T, 200);
+    T.risposte.push({ re: /Nuovo costo orario/, text: 'abc' }); await T.page.locator('button', { hasText: /(⇢|➡️) dal mese…/ }).first().click(); await L.aspetta(T, 200);
+    T.risposte.push({ re: /Nuovo costo orario/, text: '9' }, { re: /Da quale mese/, text: '13' }); await T.page.locator('button', { hasText: /(⇢|➡️) dal mese…/ }).first().click(); await L.aspetta(T, 200);
     const n1 = (await salva(T))[0].eurDal.length; const al = T.dialoghi.filter(d => d.tipo === 'alert').map(d => d.msg);
     c('W09', 'Costo non valido o mese 13: avviso e niente cambia', '2 avvisi · cambi ' + n0, al.length + ' · ' + n1, al.length >= 2 && n1 === n0);
     c('W10', 'Errori di pagina', '0', T.errori.length, T.errori.length === 0); await ctx.close(); }
@@ -63,7 +63,7 @@ const salva = async T => { /* ver182: senza modifiche il 💾 resta «✓ Salvat
     await T.page.click('button:has-text("💾 Salva")'); await L.aspetta(T, 300);
     const tar = JSON.parse(await L.ls(T, 'usoint-tariffe'));
     c('W12', 'Salvato come {eur 18, dal 8}', '{"2026":{"eur":18,"dal":8}}', JSON.stringify(tar['alfa prova']), JSON.stringify(tar['alfa prova']) === '{"2026":{"eur":18,"dal":8}}');
-    await T.page.click('button:has-text("← Indietro")'); await L.aspetta(T, 300); await progetto(T); await anno(T, 2026);
+    await T.page.click('button:has-text("Indietro")'); await L.aspetta(T, 300); await progetto(T); await anno(T, 2026);
     const k = await costi(T); const lock = await T.page.locator('span', { hasText: /🔒 € 18,00 dal SET/ }).count();
     c('W13', 'Nel progetto: GEN-AGO restano € 200,00, SET-DIC € 360,00; lucchetto «🔒 € 18,00 dal SET»', 'AGO 200 · SET 360 · 🔒', k[7] + ' · ' + k[8] + ' · ' + lock, k.slice(0, 8).every(x => x === '€ 200,00') && k.slice(8).every(x => x === '€ 360,00') && lock === 1);
     if (PNG) await T.page.screenshot({ path: PNG + '/v157-tariffario-mesi.png', clip: { x: 0, y: 80, width: 1500, height: 330 } });

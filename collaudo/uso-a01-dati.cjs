@@ -64,7 +64,7 @@ async function ripristina(T, contenuto) {
     c('T03', 'annulla: elenco e timbro dell\'altra intatti', 'idx uguale a quello di B, timbro uguale', ((await L.ls(A, 'usoint-idx')) === idxB) + ' / ' + ((await L.ls(A, 'uso-timbro')) === tmB), (await L.ls(A, 'usoint-idx')) === idxB && (await L.ls(A, 'uso-timbro')) === tmB);
     // salvataggio dentro un lavoro dalla scheda A
     await A.page.reload(); await L.aspetta(A, 1200);
-    await B.page.locator('button', { hasText: '←' }).first().click(); await L.aspetta(B, 400);
+    await B.page.locator('button', { hasText: /^(←|⬅️)/ }).first().click(); await L.aspetta(B, 400);
     await apri(A, 'LAVORO Y'); await apri(B, 'LAVORO Y');
     await oreT(B, '5'); await B.page.click('button:has-text("💾 Salva")'); await L.aspetta(B, 300);
     A.risposte.push({ re: /Un'altra scheda ha salvato/ });

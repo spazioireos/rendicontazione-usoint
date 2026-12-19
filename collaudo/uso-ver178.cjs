@@ -27,7 +27,7 @@ async function tutto(app) { const { ctx } = await L.contesto({ kv: KV }); const 
   await T.page.evaluate(() => { const el = [...document.querySelectorAll('div')].filter(d => getComputedStyle(d).cursor === 'pointer' && /PRJ EXCEL/.test(d.innerText)); el[el.length - 1].click(); });
   await T.page.waitForFunction(() => /BUDGET\/PREVENTIVO|Torna a budget/.test(document.body.innerText), null, { timeout: 15000 });
   o.prog = await scarica(T, () => T.page.click('button:has-text("📊 Excel")'), app);
-  await T.page.click('button:has-text("←")').catch(() => {}); await L.aspetta(T, 500);
+  await T.page.click('button:text-matches("^(←|⬅️)")').catch(() => {}); await L.aspetta(T, 500);
   await T.page.waitForFunction(() => /I tuoi Progetti/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
   await T.page.click('button:has-text("👥 Riepilogo operatori")'); await L.aspetta(T, 1500);
   await T.page.locator('button', { hasText: 'ALFA PROVA' }).first().click(); await L.aspetta(T, 600);

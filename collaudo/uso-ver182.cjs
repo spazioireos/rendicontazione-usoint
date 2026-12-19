@@ -48,7 +48,7 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
   // ---------- ver181 (confronto) ----------
   { const { ctx, T } = await apri('uso181'); await anno(T, 2026);
     const s0 = await salvaInfo(T);
-    T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T, 300);
+    T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: /(✎|✏️) Cambia/ }).first().click(); await L.aspetta(T, 300);
     await salva(T); await L.aspetta(T, 3000); const s1 = await salvaInfo(T); const p = await riga(T);
     c('S00', 'ver181 (confronto): Salva rosso all\'apertura e di nuovo rosso 3 s dopo il salvataggio; 24 nel 2026 non passa al 2027 (eurA 24/0/0)', 'rosso · rosso · 24/0/0',
       ds(s0) + ' → ' + ds(s1) + ' · ' + ea(p), rosso(s0) && rosso(s1) && ea(p) === '24/0/0');
@@ -63,7 +63,7 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
   const ore = T.page.locator('td input[type=text]').first(); await ore.click(); await ore.press('Tab'); await L.aspetta(T, 300);
   s = await salvaInfo(T);
   c('S03', 'Entrare e uscire da una casella senza scrivere: resta grigiolino', 'grigio', ds(s), grigio(s));
-  T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T, 300);
+  T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: /(✎|✏️) Cambia/ }).first().click(); await L.aspetta(T, 300);
   s = await salvaInfo(T);
   c('S04', 'Dopo una modifica («✎ Cambia» 2026 a 24): «💾 Salva» rosso', 'rosso', ds(s), rosso(s));
   await salva(T); const sA = await salvaInfo(T); await L.aspetta(T, 3000); const sB = await salvaInfo(T);
@@ -96,18 +96,18 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
   await ctx.close();
   // ---------- conferma uguale al budget, poi «dal LUG 2026 € 27» ----------
   { const { ctx: c2, T: T2 } = await apri('uso'); await anno(T2, 2026);
-    await T2.page.locator('td.uso-costo-conf button', { hasText: '✔ Conferma' }).first().click(); await L.aspetta(T2, 300); await salva(T2); let q = await riga(T2);
+    await T2.page.locator('td.uso-costo-conf button', { hasText: /(✔|✅) Conferma/ }).first().click(); await L.aspetta(T2, 300); await salva(T2); let q = await riga(T2);
     c('S16', '«✔ Conferma» del 2026 uguale al budget (23), senza anni automatici: niente cambia negli anni dopo', '23/0/0 · eurOk 0 · eurAuto —', ea(q) + ' · eurOk ' + ks(q.eurOk) + ' · eurAuto ' + ks(q.eurAuto),
       ea(q) === '23/0/0' && ks(q.eurOk) === '0' && ks(q.eurAuto) === '—');
     T2.risposte.push({ re: /Nuovo costo orario di/, text: '27' }); T2.risposte.push({ re: /Da quale mese del/, text: '7' });
-    await T2.page.locator('button', { hasText: '⇢ dal mese…' }).first().click(); await L.aspetta(T2, 400); await salva(T2); q = await riga(T2);
+    await T2.page.locator('button', { hasText: /(⇢|➡️) dal mese…/ }).first().click(); await L.aspetta(T2, 400); await salva(T2); q = await riga(T2);
     const dal = (q.eurDal || []).map(x => x.yi + ':' + x.m + ':' + x.eur).join(',');
     c('S17', '«dal LUG 2026 € 27»: 2027 e 2028 automatici a 27; il 2026 resta 23 fino a giugno', '23/27/27 · eurAuto 1,2 · dal 0:6:27 · GEN 2026 = 230', ea(q) + ' · eurAuto ' + ks(q.eurAuto) + ' · dal ' + dal + ' · GEN 2026 = ' + costoAnno(q, 0),
       ea(q) === '23/27/27' && ks(q.eurAuto) === '1,2' && dal === '0:6:27' && costoAnno(q, 0) === 230);
     c('S18', 'Nessun errore di pagina', '0', L.err(T2).length, L.err(T2).length === 0); await c2.close(); }
   // ---------- un anno impostato da lui non si tocca ----------
   { const { ctx: c3, T: T3 } = await apri('uso', { p: { eurA: [0, 30, 0], eurOk: { 1: true } } }); await anno(T3, 2026);
-    T3.risposte.push({ re: /Anche quest/, dismiss: true })/* ver183: Annulla */; T3.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T3.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T3, 300);
+    T3.risposte.push({ re: /Anche quest/, dismiss: true })/* ver183: Annulla */; T3.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T3.page.locator('td.uso-costo-conf button', { hasText: /(✎|✏️) Cambia/ }).first().click(); await L.aspetta(T3, 300);
     await salva(T3); const q = await riga(T3);
     c('S19', 'Con il 2027 impostato da lui a 30: 2026 a 24 non tocca né il 2027 né il 2028', '24/30/0 · eurAuto —', ea(q) + ' · eurAuto ' + ks(q.eurAuto), ea(q) === '24/30/0' && ks(q.eurAuto) === '—');
     await c3.close(); }

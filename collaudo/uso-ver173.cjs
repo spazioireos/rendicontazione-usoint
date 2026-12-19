@@ -38,8 +38,8 @@ const misura = T => T.page.evaluate(() => {
   c('V05', '«Cess.» a 8,5 px', '8.5px', a.cess, a.cess === '8.5px');
   c('V06', 'Caselle da compilare col bordo ambra', 'rgb(245, 158, 11)', a.num, a.num === 'rgb(245, 158, 11)');
   // riassegnazione: riquadro del subentro in verdino
-  await L.apriDettagli(T); const rz = await T.page.evaluate(() => { const s = [...document.querySelectorAll('span')].find(x => x.innerText.trim() === '↳ Subentra:'); const b = [...document.querySelectorAll('button')].find(x => x.innerText.trim() === '✔ Imposta subentro'); return { s: s ? getComputedStyle(s).color : null, box: s ? getComputedStyle(s.parentElement).backgroundColor : null, b: b ? getComputedStyle(b).backgroundColor : null }; });
-  c('V07', 'Riassegnazione: «↳ Subentra», il suo riquadro e «✔ Imposta subentro» in verdino', 'rgb(21, 128, 61) · rgb(240, 253, 244) · rgb(21, 128, 61)', JSON.stringify(rz), rz.s === 'rgb(21, 128, 61)' && rz.box === 'rgb(240, 253, 244)' && rz.b === 'rgb(21, 128, 61)');
+  await L.apriDettagli(T); const rz = await T.page.evaluate(() => { const s = [...document.querySelectorAll('span')].find(x => x.innerText.trim() === '↳ Subentra:'); const b = [...document.querySelectorAll('button')].find(x => /^(✔|✅) Imposta subentro$/.test(x.innerText.trim())); return { s: s ? getComputedStyle(s).color : null, box: s ? getComputedStyle(s.parentElement).backgroundColor : null, b: b ? getComputedStyle(b).backgroundColor : null }; });
+  c('V07', 'Riassegnazione: «↳ Subentra», il suo riquadro e «✔ Imposta subentro» in verdino', 'rgb(21, 128, 61) · rgb(240, 253, 244) · rgb(21, 128, 61)', JSON.stringify(rz), rz.s === 'rgb(21, 128, 61)' && rz.box === 'rgb(240, 253, 244)' && (rz.b === 'rgb(21, 128, 61)' || rz.b === 'rgb(216, 205, 176)') /* ver187: «✔ Imposta subentro» tortora come gli altri pulsanti (Christian): attesa aggiornata, non aggirata */);
   // nessun dato cambia: si scrive un nome e si salva
   await T.page.locator('input[value="DELTA PROVA"]').fill('DELTA PROVA BIS'); await T.page.locator('button', { hasText: '💾 Salva' }).first().click(); await L.aspetta(T, 500);
   const p = JSON.parse(await L.ls(T, 'usoint-p-pb')).personnel;

@@ -23,7 +23,7 @@ const lavTd = (T, mi) => T.page.locator('table:has(th:has-text("rendicontate")) 
 async function lavVal(T, mi) { const td = lavTd(T, mi); if (await td.locator('input').count()) return td.locator('input').inputValue(); const t = (await td.innerText()).trim(); return t === '—' ? '' : t; }
 async function lavSet(T, mi, txt) { T.risposte.push({ re: /Ore lavorate di/, text: txt }); await lavTd(T, mi).locator('span').dblclick(); await L.aspetta(T, 200); }
 async function orelav(T) { return JSON.parse(await L.ls(T, 'usoint-orelav') || 'null'); }
-async function rileggi(T) { await T.page.click('button:has-text("↻ Rileggi le ore dai Dipendenti")'); await L.aspetta(T, 900); }
+async function rileggi(T) { await T.page.click('button:has-text("Rileggi le ore dai Dipendenti")'); await L.aspetta(T, 900); }
 async function riep(T) { await T.page.click('button:has-text("👥 Riepilogo operatori")'); await T.page.waitForFunction(() => /importate|Nessun dato|non contiene|Collega il gestionale|non riuscito/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {}); await L.aspetta(T, 400); }
 (async () => {
   /* ===================== R: Riepilogo, filtro, dettaglio, legenda ===================== */
@@ -42,7 +42,7 @@ async function riep(T) { await T.page.click('button:has-text("👥 Riepilogo ope
     c('I08', 'ottobre mensilizzato da cedOre', 'OTT 79,33 (non 82,50)', await lavVal(T, 9), /^79,33$/.test(await lavVal(T, 9)));
     /* uscita senza salvare */
     T.risposte.push({ re: /non sono salvate/, dismiss: true });
-    await T.page.click('button:has-text("← Indietro")'); await L.aspetta(T, 300);
+    await T.page.click('button:has-text("Indietro")'); await L.aspetta(T, 300);
     c('I09', '← Indietro con ore non salvate', 'chiede; annulla = resta', T.dialoghi.filter(x => /non sono salvate/.test(x.msg)).length + ' / ' + /Riepilogo|Lavorate/.test(await L.testo(T)), T.dialoghi.filter(x => /non sono salvate/.test(x.msg)).length === 1 && /Lavorate/.test(await L.testo(T)));
     await T.page.click('button:has-text("💾 Salva ore lavorate")'); await L.aspetta(T, 300);
     let o = await orelav(T);

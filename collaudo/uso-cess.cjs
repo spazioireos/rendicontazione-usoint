@@ -82,7 +82,7 @@ async function torna(T) { await T.page.click('button:has-text("Torna a budget")'
   const sal = JSON.parse(await L.ls(T, 'usoint-p-pc'));
   c('Z14', 'Col 💾 la data di cessazione è salvata', 'cessato 2026-08-31', sal.personnel[0].cessato, sal.personnel[0].cessato === '2026-08-31');
   /* Riepilogo operatori: le ore dopo la cessazione non sono rendicontate */
-  await T.page.click('button:has-text("←")').catch(() => {}); await L.aspetta(T, 400);
+  await T.page.click('button:text-matches("^(←|⬅️)")').catch(() => {}); await L.aspetta(T, 400);
   await T.page.click('button:has-text("👥 Riepilogo operatori")').catch(() => {}); await L.aspetta(T, 900);
   const s = T.page.locator('select').first();
   const v = await s.evaluate(s => { const o = [...s.options].find(o => /ALFA PROVA/.test(o.text)); return o ? o.value : null; }).catch(() => null);

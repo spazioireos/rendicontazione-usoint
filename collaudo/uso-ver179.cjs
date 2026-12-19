@@ -50,13 +50,13 @@ const shot = async (T, nome) => { if (!PNG) return; const bb = await T.page.loca
   c('S07', 'ver182: 1,9 s dopo il salvataggio resta «✓ Salvato» grigiolino (prima tornava rosso)', '✓ Salvato · grigio', desc(s), s.txt === '✓ Salvato' && grigio(s));
   // uscita con modifiche non salvate: la domanda c'è ancora
   T.risposte.push({ re: /Rinomina il lavoro/, text: 'SALVA PROVA TRE' }); await T.page.locator('span[title="Clicca per rinominare il lavoro"]').click(); await L.aspetta(T, 300);
-  T.risposte.push({ re: /modifiche non salvate/, dismiss: true }); await T.page.locator('.uso-topbar button', { hasText: '←' }).click(); await L.aspetta(T, 300);
+  T.risposte.push({ re: /modifiche non salvate/, dismiss: true }); await T.page.locator('.uso-topbar button', { hasText: /^(←|⬅️)/ }).click(); await L.aspetta(T, 300);
   const dom = T.dialoghi.filter(d => /modifiche non salvate/.test(d.msg)).length; const resta = /BUDGET\/PREVENTIVO/.test(await L.testo(T));
   c('S08', '← con modifiche non salvate: chiede ancora conferma e annullando si resta', 'domanda 1 · resta', 'domanda ' + dom + ' · ' + (resta ? 'resta' : 'uscito'), dom === 1 && resta);
   // vista dei mesi: il pulsante resta l'ultimo a destra
   await T.page.locator('.uso-topbar button', { hasText: /^2026$/ }).first().click(); await L.aspetta(T, 500); s = await stile(T, '.uso-topbar');
   c('S09', 'Vista dei mesi: «💾 Salva» ancora rosso e ultimo a destra (dopo Torna a budget)', 'rosso · ultimo', desc(s), rosso(s) && s.ultimo && s.destra);
-  T.risposte.push({ re: /modifiche non salvate/ }); await T.page.locator('.uso-topbar button', { hasText: '←' }).click(); await L.aspetta(T, 500);
+  T.risposte.push({ re: /modifiche non salvate/ }); await T.page.locator('.uso-topbar button', { hasText: /^(←|⬅️)/ }).click(); await L.aspetta(T, 500);
   // Tariffario
   await T.page.click('button:has-text("📋 Tariffario costi orari")'); await L.aspetta(T, 500);
   const t0 = await stile(T); await shot(T, 'uso179-tariffario-salvato-1280.png');
@@ -73,7 +73,7 @@ const shot = async (T, nome) => { if (!PNG) return; const bb = await T.page.loca
   { const { ctx: c2, T: T2 } = await apri(APP, 390); await scheda(T2); const w = await T2.page.evaluate(() => document.documentElement.scrollWidth); const m = await stile(T2, '.uso-topbar');
     if (PNG) await T2.page.screenshot({ path: path.join(PNG, 'uso179-scheda-390.png') });
     c('S14', '390 px: niente scorrimento laterale, il pulsante (ver182: «✓ Salvato» grigiolino all\'apertura) dentro lo schermo e a destra della sua riga', '390 · dentro · a destra', w + ' · ' + desc(m) + ' · dentro ' + m.dentro, w <= 390 && grigio(m) && m.dentro && m.destra);
-    await T2.page.locator('.uso-topbar button', { hasText: '←' }).click(); await L.aspetta(T2, 400); await T2.page.click('button:has-text("📋 Tariffario costi orari")'); await L.aspetta(T2, 500);
+    await T2.page.locator('.uso-topbar button', { hasText: /^(←|⬅️)/ }).click(); await L.aspetta(T2, 400); await T2.page.click('button:has-text("📋 Tariffario costi orari")'); await L.aspetta(T2, 500);
     const w2 = await T2.page.evaluate(() => document.documentElement.scrollWidth); const m2 = await stile(T2);
     c('S15', '390 px, Tariffario: niente scorrimento laterale, pulsante dentro lo schermo', '390 · dentro', w2 + ' · dentro ' + m2.dentro, w2 <= 390 && m2.dentro);
     c('S16', '390 px: nessun errore di pagina', '0', L.err(T2).length, L.err(T2).length === 0); await c2.close(); }

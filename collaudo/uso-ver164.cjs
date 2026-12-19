@@ -18,7 +18,7 @@ const stato = p => p.evaluate(() => {
   const exc = [...document.querySelectorAll('button')].some(b => /📄 Excel/.test(b.innerText));
   return { pul, opt, persona: m ? m[1].trim() : '', tutte: /Tutti gli operatori — ore per anno civile/.test(t), exc, scegli: !!document.querySelector('.uso-sceglip') };
 });
-async function indietro(p) { await p.locator('button', { hasText: '← Indietro' }).first().click(); await K.aspettaTesto(p, /I tuoi Progetti/, 15000); await K.attesa(600); }
+async function indietro(p) { await p.locator('button', { hasText: /(←|⬅️) Indietro/ }).first().click(); await K.aspettaTesto(p, /I tuoi Progetti/, 15000); await K.attesa(600); }
 (async () => {
   const browser = await K.chromium.launch();
   const ctx = await K.contesto(browser, { seed });

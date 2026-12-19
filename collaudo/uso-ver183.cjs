@@ -93,7 +93,7 @@ const shot = async (T, nome) => { if (PNG) await T.page.screenshot({ path: path.
     await ctx.close(); }
   // ---------- «✔ Conferma» e «✎ Cambia» (ver169) ----------
   { const { ctx, T } = await apri('uso', { eurA: [0, 27.2, 27.2], eurOk: { 1: true, 2: true } }); await anno(T, 2026);
-    T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: '✎ Cambia' }).first().click(); await L.aspetta(T, 400);
+    T.risposte.push({ re: /Costo orario di «ALFA PROVA/, text: '24' }); await T.page.locator('td.uso-costo-conf button', { hasText: /(✎|✏️) Cambia/ }).first().click(); await L.aspetta(T, 400);
     await salva(T); const p = await riga(T);
     c('T14', '«✎ Cambia» del 2026 a 24 con il 2027 e il 2028 confermati a 27,20: domanda, OK → 24/24/24', '1 domanda · 24/24/24', domande(T).length + ' · ' + ea(p), domande(T).length === 1 && ea(p) === '24/24/24');
     await ctx.close(); }

@@ -402,6 +402,9 @@ ver172 (21/0 e 15/0 il 16/12/2026).
 0 errori. Confronto con la ver178 in `/uso178/`. Le immagini vanno nella cartella scritta in `USO_PNG` (il primo argomento è l'indirizzo, come negli altri script `ic-`).
 Batteria rieseguita a zero falliti.
 
+`uso-ver189.cjs` **37/0** (banco comune 8340, confronto con la ver188 in `/uso188/`, copia con `localizza.py` su `origin/main`): icone sui tortora; Home, budget, mesi,
+Riepilogo operatori a 1280 e 390px; stessi pulsanti salvo le icone, stessi colori, solo i tortora fuori da tabelle e mesi cambiano, larghezza identica, nessuna icona doppia.
+
 `uso-ver188.cjs` **16/0** (banco comune 8340, confronto con la ver187 in `/uso187/`; Christian: «Annulla, se presente, sia sempre morello»): scritte e colori di tutti gli
 altri pulsanti identici alla ver187 in Home e nel budget (riassegnazione aperta); «Annulla» del modulo «+ Nuovo Progetto» e «↩ Annulla» dei trasferimenti morello con
 scritta gialla (erano tortora), larghi come prima; l'«Annulla» già morello della modifica del cartellino resta `keep`; «Annulla» chiude senza creare niente; «↩ Annulla»

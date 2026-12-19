@@ -33,7 +33,7 @@ async function apriLavoro(T, titolo) {
   await T.page.waitForFunction(() => /BUDGET\/PREVENTIVO/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
   await L.aspetta(T, 300);
 }
-const indietro = T => T.page.locator('button', { hasText: '←' }).first().click();
+const indietro = T => T.page.locator('button', { hasText: /^(←|⬅️)/ }).first().click();
 const idxLS = async T => JSON.parse(await L.ls(T, 'usoint-idx'));
 const idxCloud = async T => JSON.parse(await L.cloud(T, 'usoint-idx'));
 const timbri = T => T.dialoghi.filter(d => /altra scheda ha salvato/.test(d.msg)).length;
