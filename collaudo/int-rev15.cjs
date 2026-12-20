@@ -45,7 +45,7 @@ async function collegaDrive(ctx, D, conGoogle) {
   const REVI = (fs.readFileSync(path.join(__dirname, '..', 'integrata', 'index.html'), 'utf8').match(/rev \d+ · \d{2}[a-z]{3}\d{2}/) || [''])[0];
   // 1) caricamento normale, cartella creata
   let D = nuovoDrive(); let { ctx, page } = await apri('integrata', D); const t15 = await testi(page);
-  c('D01', 'targhetta ' + REVI, await page.textContent('.rev'), REVI === 'rev 15 · 20dic26');
+  c('D01', 'targhetta ' + REVI, await page.textContent('.rev'), /^rev 1[5-9] · \d{2}[a-z]{3}\d{2}$/.test(REVI)); // dalla rev 16 la targhetta va avanti
   c('D02', 'pulsanti: quelli della rev 14 più «☁️ Backup nel Drive»', t15.join(' | '), JSON.stringify(t15.filter(t => !/Drive/.test(t))) === JSON.stringify(t14) && t15.some(t => /Backup nel Drive/.test(t)));
   const col = await page.$eval('#bk-drive', x => [x.getAttribute('data-col'), getComputedStyle(x).backgroundColor, getComputedStyle(x).color]);
   c('D03', 'colore tortora con scritta morello (data-col=alt)', col.join(' '), col[0] === 'alt' && col[1] === 'rgb(216, 205, 176)' && col[2] === 'rgb(91, 42, 107)');
@@ -56,7 +56,7 @@ async function collegaDrive(ctx, D, conGoogle) {
   const files = Object.values(D.files); const cart = files.find(f => f.mimeType === FOLD); const caricati = files.filter(f => f.mimeType !== FOLD);
   c('D05', 'esito: tre app caricate nella cartella', e, /✅ Caricati nel Drive, cartella «Gestionale Spazio Ireos»: Collaboratori · Rendicontazione progetti · Dipendenti/.test(e) && !/NON/.test(e));
   c('D06', 'cartella «Gestionale Spazio Ireos» creata (non c\'era) e i 3 file dentro', (cart && cart.name) + ' · ' + caricati.map(f => f.name).join(' | '), cart && cart.name === 'Gestionale Spazio Ireos' && caricati.length === 3 && caricati.every(f => f.parents[0] === cart.id));
-  c('D07', 'nomi dei file come «Scarica tutti» (Backup di tutto - ‹app› - ggmmmaa - rev15 - HH.MM.json)', caricati.map(f => f.name).join(' | '), caricati.every(f => /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}[a-z]{3}\d{2} - rev15 - \d{2}\.\d{2}\.json$/.test(f.name)));
+  c('D07', 'nomi dei file come «Scarica tutti» (Backup di tutto - ‹app› - ggmmmaa - rev15 - HH.MM.json)', caricati.map(f => f.name).join(' | '), caricati.every(f => /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}[a-z]{3}\d{2} - rev1[5-9] - \d{2}\.\d{2}\.json$/.test(f.name)));
   const ugu = caricati.every(f => { const a = JSON.parse(f.content), x = scaricati[f.name.split(' - ')[1]]; const tog = o => { const z = JSON.parse(JSON.stringify(o)); delete z.creato; delete z.__creato; return JSON.stringify(z); }; return tog(a) === tog(x); });
   c('D08', 'contenuto di ogni file = quello di «Scarica» (salvo la data di creazione)', ugu, ugu);
   // 2) secondo giro: la cartella c'è già, si usa quella, file NUOVI (nessuna sovrascrittura), nessun nuovo accesso Google

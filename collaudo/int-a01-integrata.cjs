@@ -29,7 +29,7 @@ function c(id, f, a, e, cond) { const st = cond ? 'SUPERATO' : 'FALLITO'; cond ?
   c('05', 'barra a 1280px (rev 10: titolo e pulsanti su UNA riga, tutti e cinque visibili, carattere Leelawadee)', '62px · stessa riga · non scorre · Leelawadee UI', g.barra + ' · ' + JSON.stringify(riga), g.barra === 62 && riga.stessa && !riga.scorre && /^"?Leelawadee UI/.test(riga.ff));
   const col = await page.evaluate(() => ({ bg: getComputedStyle(document.querySelector('.barra')).backgroundColor, t: getComputedStyle(document.querySelector('.titolo')).color, b: getComputedStyle(document.querySelector('.btn')).color, fw: getComputedStyle(document.querySelector('.btn')).fontWeight }));
   c('05b', 'rev 9: barra ambra, scritte viola melanzana in grassetto', 'rgb(251, 191, 36) · rgb(74, 25, 66) · 800', JSON.stringify(col), col.bg === 'rgb(251, 191, 36)' && col.t === 'rgb(74, 25, 66)' && col.b === 'rgb(74, 25, 66)' && col.fw === '800');
-  c('06', 'pulsanti alti 48px; a 1280px (rev 12, sei pulsanti) scritta 13,5px e titolo 15px per stare in una riga', '48 · 13.5px · 15px', g.btn.join(',') + ' · ' + g.bf + ' · ' + g.tit, g.btn.every(h => h === 48) && g.bf === '13.5px' && g.tit === '15px');
+  c('06', 'pulsanti alti 48px; a 1280px (rev 16, sei pulsanti con «Fogli ore (TS)») scritta 13px e titolo 15px per stare in una riga', '48 · 13px · 15px', g.btn.join(',') + ' · ' + g.bf + ' · ' + g.tit, g.btn.every(h => h === 48) && g.bf === '13px' && g.tit === '15px'); // rev 12: 13,5px; rev 16: 13px
   c('07', 'targhetta della pagina: misura (rilievo 🟡 dell\'11/11)', 'misura', g.rev, true);
   // apertura iniziale: una sola richiesta del documento dell'app
   const iniz = docs.filter(u => !u.startsWith(URL.replace('index.html', '')) || /\?v=/.test(u)).filter(u => /\?v=\d+/.test(u));

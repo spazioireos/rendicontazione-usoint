@@ -423,3 +423,16 @@ codice da scegliere, 390 e 1280px. `uso-a01-lib.cjs` accetta `foDocs` (altri doc
 Batteria sulla ver190, tutta a zero falliti: `uso-a01-base` 36 · `budget` 41 · `dati` 33 · `graf` 50 · `riep` 48 · `uso-cess` 16 · `uso-ver139…189`
 (53 script; `uso-ver174` non rifatto: chiede `/uso173/`) · `int-a01` 22 · collegamenti `ic-01-b3` 22 · `b5` 12 · `b6` 8 · `b7` 10 · `b8` 11 · `b9` 6 ·
 `ic-03-b11` 18 · `ic-04-b12` 25.
+
+## 20/12/2026: pagina integrata rev 16 (ordine dei pulsanti)
+
+| script | esito |
+|---|---|
+| `int-rev16.cjs` (nuovo, confronto con la rev 15 in `/integrata15/`) | 17/0 |
+| `int-a01-integrata.cjs` (B06: scritta 13px a 1280px) | 22/0 |
+| `int-rev11.cjs` | 17/0 |
+| `int-rev14.cjs` (I02: confronto senza ordine e senza «(TS)») | 12/0 |
+| `int-rev15.cjs` (D01, D07: revisione 15 o successiva) | 19/0 |
+| `interconnessioni/ic-01-b5-integrata.cjs` | 12/0 |
+
+Banco: `localizza.py integrata/index.html .banco/integrata/index.html --integrata`; la rev 15 in `.banco/integrata15/` dalla copia salvata prima della modifica.

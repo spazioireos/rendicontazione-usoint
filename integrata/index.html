@@ -146,7 +146,7 @@
      Perché i sei pulsanti stiano ancora su una riga fra 1100 e 1440px, lì si stringono un poco carattere (14px) e spazi;
      sotto i 1100px la fila scorre di lato come prima. Altezze minime e telaio invariati. */
   @media (max-width:1440px){ .btn{ font-size:14px; padding:9px 8px; gap:4px; } .pulsanti{ gap:4px; } }
-  @media (max-width:1300px){ .titolo{ font-size:15px; } .btn{ font-size:13.5px; padding:9px 5px; gap:3px; } .pulsanti{ gap:3px; } }
+  @media (max-width:1300px){ .titolo{ font-size:15px; } .btn{ font-size:13px; padding:9px 5px; gap:3px; } .pulsanti{ gap:3px; } }   /* rev 16: 13px, così «Fogli ore (TS)» ci sta a 1280px */
   @media (max-width:640px){ .btn{ font-size:15px; padding:10px 12px; } }
   /* ---- fine aggiunta rev 12 ---- */
 
@@ -189,27 +189,27 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 15 · 20dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 16 · 20dic26</span>
       <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
     </div>
     <nav class="pulsanti">
+      <button class="btn" id="btn-dipendenti" type="button" onclick="apri('dipendenti')">
+        <span class="ico">&#129333;</span> Dipendenti
+      </button>
       <button class="btn" id="btn-collaboratori" type="button" onclick="apri('collaboratori')">
         <span class="ico">&#128101;</span> Collaboratori
       </button>
-      <button class="btn" id="btn-dipendenti" type="button" onclick="apri('dipendenti')">
-        <span class="ico">&#129333;</span> Dipendenti
+      <button class="btn" id="btn-titolari" type="button" onclick="apri('titolari')">
+        <span class="ico">&#129534;</span> Titolari P.IVA
+      </button>
+      <button class="btn" id="btn-fogliore" type="button" onclick="apri('fogliore')">
+        <span class="ico">&#128203;</span> Fogli ore (TS)
       </button>
       <button class="btn" id="btn-rendicontazione" type="button" onclick="apri('rendicontazione')">
         <span class="ico">&#128202;</span> Rendicontazione progetti
       </button>
-      <button class="btn" id="btn-fogliore" type="button" onclick="apri('fogliore')">
-        <span class="ico">&#128203;</span> Fogli ore
-      </button>
       <button class="btn" id="btn-anagrafiche" type="button" onclick="apri('anagrafiche')">
         <span class="ico">&#129706;</span> Anagrafiche
-      </button>
-      <button class="btn" id="btn-titolari" type="button" onclick="apri('titolari')">
-        <span class="ico">&#129534;</span> Titolari P.IVA
       </button>
     </nav>
   </header>
@@ -311,7 +311,7 @@
      formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
      doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
      Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
-  var BK_REV = 'rev15';
+  var BK_REV = 'rev16';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){

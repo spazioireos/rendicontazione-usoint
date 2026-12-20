@@ -9,7 +9,15 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 15 · 20dic26`, **su `main` dal 20/12/2026** («Procedi» dopo l'anteprima); prima `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 16 · 20dic26`, **sul ramo di lavoro, in attesa del Nu\***; prima `rev 15 · 20dic26`, su `main` dal 20/12/2026 («Procedi» dopo l'anteprima); prima `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  🔀 **rev 16 (20/12/2026, Christian: «Nell' intestazione del gestionale metti i pulsanti così ordinati: Dipendenti, Collaboratori, Titolari p.iva, Fogli ore (TS),
+  Rendicontazioni progetti»)**: i sei pulsanti nell'ordine **Dipendenti · Collaboratori · Titolari P.IVA · Fogli ore (TS) · Rendicontazione progetti · Anagrafiche**
+  (Anagrafiche, non nominata, resta in fondo: scelta di Claude). La scritta «Fogli ore» diventa **«Fogli ore (TS)»** (parole di Christian); le altre scritte,
+  i titoli delle sezioni (`SEZIONI`), la sezione che si apre di serie (Collaboratori) e cosa apre ogni pulsante non cambiano. Per farci stare «(TS)» a 1280px,
+  fra 1100 e 1300px le scritte dei pulsanti passano da 13,5 a **13px** (sopra il minimo di 12,5). `BK_REV` rev16. **Provato**: `collaudo/int-rev16.cjs` **17/0**
+  (confronto con la rev 15 in `/integrata15/`: stessi pulsanti in altro ordine, stesse scritte salvo «(TS)», stesse sezioni; barra 62px su una riga e fila che non
+  scorre a 1280, 1440 e 1700px; 390px; ogni pulsante apre la sua app; 0 errori); `int-a01` 22/0 (B06: 13px a 1280), `int-rev11` 17/0, `int-rev14` 12/0 (I02: confronto
+  senza l'ordine e senza «(TS)»), `int-rev15` 19/0 (D01, D07: revisione 15 o successiva), `ic-01-b5` 12/0. Attese aggiornate, non aggirate.
   ☁️ **rev 15 (20/12/2026, Christian: «Entrambi» alla proposta dei backup settimanali nel Drive)**: nel riquadro «📦 Backup» il pulsante **«☁️ Backup nel Drive»**
   (`bkDrive`, `bkToken`, `bkCartella`, `bkCarica`; Google Identity `gsi/client` nella testata): accesso Google col permesso `drive.file` e lo **stesso client di
   Collaboratori** (`BK_DRIVE_CLIENT`), quindi vede e usa la cartella **«Gestionale Spazio Ireos»** creata dal backup su Drive di Collaboratori (se non c'è la crea).

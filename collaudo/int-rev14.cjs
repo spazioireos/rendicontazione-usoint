@@ -19,7 +19,7 @@ const senzaIcone = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B07\u21A9
   const { ctx, page } = await apri('integrata'); await page.click('#btn-backup'); await page.waitForTimeout(400); const e14 = await el(page);
   const REVI = (fs.readFileSync(path.join(__dirname, '..', 'integrata', 'index.html'), 'utf8').match(/rev \d+ · \d{2}[a-z]{3}\d{2}/) || [''])[0];
   c('I01', 'targhetta ' + REVI, await page.textContent('.rev'), +(REVI.match(/rev (\d+)/)||[0,0])[1] >= 14 && (await page.textContent('.rev')).indexOf(REVI) >= 0);
-  c('I02', 'stessi pulsanti della rev 13, salvo le icone', e14.map(x => x.t).join(' | '), JSON.stringify(e13.map(x => senzaIcone(x.t))) === JSON.stringify(e14.filter(x => !/Backup nel Drive/.test(x.t)).map(x => senzaIcone(x.t)))); // rev 15: in più «☁️ Backup nel Drive»
+  c('I02', 'stessi pulsanti della rev 13, salvo le icone', e14.map(x => x.t).join(' | '), JSON.stringify(e13.map(x => senzaIcone(x.t)).sort()) === JSON.stringify(e14.filter(x => !/Backup nel Drive/.test(x.t)).map(x => senzaIcone(x.t).replace('Fogli ore (TS)','Fogli ore')).sort())); // rev 15: in più «☁️ Backup nel Drive»; rev 16: ordine nuovo e «Fogli ore (TS)»
   c('I03', 'ogni pulsante ha data-col', e14.filter(x => !x.c).map(x => x.t).join(','), e14.every(x => x.c));
   const sez = e14.filter(x => /^btn-/.test(x.id) && x.id !== 'btn-backup');
   c('I04', 'le sei sezioni restano come nella rev 13 (keep, stessi colori)', sez.map(x => x.t + ' ' + x.bg).join(' | '), sez.length === 6 && sez.every(x => { const v = e13.find(y => y.id === x.id); return x.c === 'keep' && v && v.bg === x.bg && v.fg === x.fg; }));
