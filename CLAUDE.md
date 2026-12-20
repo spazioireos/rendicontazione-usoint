@@ -9,7 +9,15 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 16 · 20dic26`, **su `main` dal 20/12/2026** («Nu\*» sull'anteprima); prima `rev 15 · 20dic26`, su `main` dal 20/12/2026 («Procedi» dopo l'anteprima); prima `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 17 · 20dic26`, **sul ramo di lavoro, in attesa del Nu\***; prima `rev 16 · 20dic26`, su `main` dal 20/12/2026 («Nu\*» sull'anteprima); prima `rev 15 · 20dic26`, su `main` dal 20/12/2026 («Procedi» dopo l'anteprima); prima `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  🏁 **rev 17 (20/12/2026, Christian: «Dipendenti sia la sezione che si apre all'avvio»)**: all'avvio la pagina apre **sempre Dipendenti** (`apri('dipendenti')`);
+  prima apriva l'ultima sezione usata (chiave `spazioireos_integrato_tab`, che si scrive ancora ma all'avvio non si legge più), di serie Collaboratori. Anche il
+  ripiego per un nome di sezione sconosciuto è ora Dipendenti. Pulsanti, scritte e cosa apre ogni pulsante invariati. ⚠️ Scelta di Claude, dichiarata: «sempre»,
+  anche se l'ultima volta si era su un'altra sezione. `BK_REV` rev17. **Provato**: `collaudo/int-rev17.cjs` **8/0** (confronto con la rev 16 in `/integrata16/`: là
+  Collaboratori e, ricaricando, l'ultima sezione; qui Dipendenti anche dopo aver usato Fogli ore; gli altri pulsanti e il «non ricaricare» invariati; 0 errori);
+  `int-a01` 22/0 (B13: ricaricando si apre Dipendenti), `int-rev11` 17/0, `int-rev14` 12/0 (I04: colori confrontati senza badare a quale pulsante è acceso),
+  `int-rev15` 19/0, `int-rev16` 17/0 (P06: revisione 16 o successiva), `ic-01-b5` 12/0 (B5-01: sezione iniziale Dipendenti, poi si apre Collaboratori). Attese
+  aggiornate, non aggirate.
   🔀 **rev 16 (20/12/2026, Christian: «Nell' intestazione del gestionale metti i pulsanti così ordinati: Dipendenti, Collaboratori, Titolari p.iva, Fogli ore (TS),
   Rendicontazioni progetti»; su `main` dal 20/12/2026: «Nu\*»)**: i sei pulsanti nell'ordine **Dipendenti · Collaboratori · Titolari P.IVA · Fogli ore (TS) · Rendicontazione progetti · Anagrafiche**
   (Anagrafiche, non nominata, resta in fondo: scelta di Claude). La scritta «Fogli ore» diventa **«Fogli ore (TS)»** (parole di Christian); le altre scritte,

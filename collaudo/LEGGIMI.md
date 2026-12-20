@@ -436,3 +436,15 @@ Batteria sulla ver190, tutta a zero falliti: `uso-a01-base` 36 · `budget` 41 ·
 | `interconnessioni/ic-01-b5-integrata.cjs` | 12/0 |
 
 Banco: `localizza.py integrata/index.html .banco/integrata/index.html --integrata`; la rev 15 in `.banco/integrata15/` dalla copia salvata prima della modifica.
+
+## 20/12/2026: pagina integrata rev 17 (all'avvio si apre Dipendenti)
+
+| script | esito |
+|---|---|
+| `int-rev17.cjs` (nuovo, confronto con la rev 16 in `/integrata16/`) | 8/0 |
+| `int-a01-integrata.cjs` (B13: ricaricando si apre Dipendenti) | 22/0 |
+| `int-rev11.cjs` | 17/0 |
+| `int-rev14.cjs` (I04: colori senza badare al pulsante acceso) | 12/0 |
+| `int-rev15.cjs` | 19/0 |
+| `int-rev16.cjs` (P06: revisione 16 o successiva) | 17/0 |
+| `interconnessioni/ic-01-b5-integrata.cjs` (B5-01: sezione iniziale Dipendenti) | 12/0 |

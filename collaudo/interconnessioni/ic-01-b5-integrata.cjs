@@ -23,9 +23,11 @@ async function sezione(page, btn, perc) {
   const ctx = await K.contesto(browser, { seed, ls });
   const pg = await K.pagina(ctx);
   await pg.goto(K.URL + 'integrata/'); await K.attesa(800);
-  /* Collaboratori (sezione iniziale) */
-  let f = fr(pg, '/col/');
-  chk('B5-01', 'integrata', 'iframe', 'sezione iniziale Collaboratori con indirizzo fresco (?v=)', '/col/?v=…', f ? f.url() : '(nessuno)', !!f && /\/col\/\?v=\d+/.test(f.url()));
+  /* Dipendenti (sezione iniziale dalla rev 17; prima Collaboratori), poi si apre Collaboratori */
+  let f = fr(pg, '/dip/');
+  chk('B5-01', 'integrata', 'iframe', 'sezione iniziale Dipendenti con indirizzo fresco (?v=)', '/dip/?v=…', f ? f.url() : '(nessuno)', !!f && /\/dip\/\?v=\d+/.test(f.url()));
+  await pg.click('#btn-collaboratori'); await K.attesa(1500);
+  f = fr(pg, '/col/');
   await f.waitForSelector('#pinInput'); await f.fill('#pinInput', '123456'); await f.click('.pin-btn'); await K.attesa(800);
   const urlCol = f.url();
   await f.evaluate(() => { window.__marcatore = 'resto'; });

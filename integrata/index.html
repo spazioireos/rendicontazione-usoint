@@ -189,7 +189,7 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 16 · 20dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 17 · 20dic26</span>
       <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
     </div>
     <nav class="pulsanti">
@@ -265,7 +265,7 @@
   function assoluto(u){ try { return new URL(u, location.href).href; } catch(e){ return u; } }
 
   function segna(nome){
-    var s = SEZIONI[nome] || SEZIONI.collaboratori;
+    var s = SEZIONI[nome] || SEZIONI.dipendenti;
     for (var k in SEZIONI){
       var b = document.getElementById(SEZIONI[k].btn);
       if (b) b.classList.toggle('attivo', k === nome);
@@ -277,8 +277,8 @@
   }
 
   function apri(nome){
-    var s = SEZIONI[nome] || SEZIONI.collaboratori;
-    if (!SEZIONI[nome]) nome = 'collaboratori';
+    var s = SEZIONI[nome] || SEZIONI.dipendenti;
+    if (!SEZIONI[nome]) nome = 'dipendenti';
     var frame = document.getElementById('app');
     /* Se si ripreme il pulsante della sezione gia' aperta NON si ricarica niente: dentro
        l'app potrebbero esserci modifiche non ancora salvate con il 💾. */
@@ -299,19 +299,16 @@
   });
 
   (function(){
-    var iniziale = 'collaboratori';
-    try {
-      var salvata = localStorage.getItem(CHIAVE);
-      if (salvata && SEZIONI[salvata]) iniziale = salvata;
-    } catch(e){}
-    apri(iniziale);
+    /* rev 17 (20/12/2026, Christian: «Dipendenti sia la sezione che si apre all'avvio»): all'avvio si apre sempre
+       Dipendenti; prima si apriva l'ultima sezione usata (CHIAVE), di serie Collaboratori. */
+    apri('dipendenti');
   })();
   /* ===== rev 11 (11/12/2026): «📦 Backup» =====
      Legge SOLO il localStorage di questo browser (stesso sito delle app) e scarica un file per app, nello stesso
      formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
      doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
      Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
-  var BK_REV = 'rev16';
+  var BK_REV = 'rev17';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
