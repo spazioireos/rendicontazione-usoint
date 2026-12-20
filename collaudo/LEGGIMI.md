@@ -412,3 +412,14 @@ chiede ancora conferma; contrasto 8,33:1; 390px; 0 errori. Batteria sulla ver188
 `int-a01` 22 · `uso-cess` 16 · `uso-ver139` 23 · `ver140` 15 · `ver141` 41 · `ver151` 22 · `ver155` 12 · `ver156` 21 · `ver157` 19 · `ver158` 14 · `ver158b` 8 · `ver160` 9 ·
 `ver161` 10 · `ver164` 14 · `ver165` 16 · `ver166` 14 · `ver168` 12 · `ver169` 9 · `ver170` 11 · `ver171` 10 · `ver172` 10 · `ver176` 18 · `ver177` 10 · `ver178` 18 ·
 `ver179` 17 · `ver179b` 12 · `ver180` 18 · `ver181` 18 · `ver182` 31 · `ver183` 17 · `ver184` 21 · `ver185` 20 · `ver186` 31 · `ver187` 22. Nessuna attesa da aggiornare.
+
+## 20/12/2026: USOINT ver190 (codice operatore di Anagrafiche)
+
+`uso-ver190.cjs` **27/0** (banco comune 8340, finta Firebase, persone INVENTATE in `anagrafiche`; confronto con la ver189 in `/uso189/`,
+rifatta con `localizza.py` dal commit precedente): pastiglia grigia, tendina gialla degli omonimi (anche archiviate), codice salvato solo col 💾,
+codice rimesso o tolto cambiando il nome, Riepilogo con gli omonimi distinti, import per sigla (10 · 20 · 5), ver189 che li fondeva, senza omonimi
+stessi operatori, stesso `usoint-orelav` e stessi numeri della ver189, senza accesso «dip» (pastiglie dei codici salvati, divisione con due codici),
+codice da scegliere, 390 e 1280px. `uso-a01-lib.cjs` accetta `foDocs` (altri documenti del progetto di Fogli ore).
+Batteria sulla ver190, tutta a zero falliti: `uso-a01-base` 36 · `budget` 41 · `dati` 33 · `graf` 50 · `riep` 48 · `uso-cess` 16 · `uso-ver139…189`
+(53 script; `uso-ver174` non rifatto: chiede `/uso173/`) · `int-a01` 22 · collegamenti `ic-01-b3` 22 · `b5` 12 · `b6` 8 · `b7` 10 · `b8` 11 · `b9` 6 ·
+`ic-03-b11` 18 · `ic-04-b12` 25.

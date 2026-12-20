@@ -46,6 +46,7 @@ async function contesto(opz) {
   if (opz.sessione !== false) seed[USO].session = { email: MAIL, app: '[DEFAULT]' };
   seed[FO] = { reset: true, resetUsers: true, users: [{ email: ADMIN, password: PWD, uid: DUID }], docs: {} };
   if (opz.dip) { seed[FO].docs['report-ore-mensile/' + DUID] = opz.dip; }
+  if (opz.foDocs) Object.assign(seed[FO].docs, opz.foDocs);   /* ver190: altri documenti del progetto di Fogli ore (es. anagrafiche) */
   if (opz.dipSessione !== false && opz.dip !== undefined) seed[FO].session = { email: ADMIN, app: 'dip' };
   if (opz.cfg) seed.cfg = opz.cfg;
   await ctx.addInitScript(s => { window.__FAKEFB_SEED__ = s; }, seed);
