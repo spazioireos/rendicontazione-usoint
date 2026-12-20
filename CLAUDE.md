@@ -9,7 +9,18 @@ USOINT sta per **"uso interno"**.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
-  copie: ha un suo numero di revisione (attuale `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  copie: ha un suo numero di revisione (attuale `rev 15 · 20dic26`, **sul ramo di lavoro, anteprima mostrata, in attesa del «Nu\*»**; prima `rev 14 · 19dic26`, su `main` dal 19/12/2026, «Nu\*» sull'anteprima; prima `rev 13 · 14dic26`, su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main»; prima `rev 12 · 14dic26`, su `main` dal 14/12/2026, «Passa su main»; prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*»; prima la `rev 10 · 04dic26`, dal 04/12/2026, «Nu\* main») nella barra.
+  ☁️ **rev 15 (20/12/2026, Christian: «Entrambi» alla proposta dei backup settimanali nel Drive)**: nel riquadro «📦 Backup» il pulsante **«☁️ Backup nel Drive»**
+  (`bkDrive`, `bkToken`, `bkCartella`, `bkCarica`; Google Identity `gsi/client` nella testata): accesso Google col permesso `drive.file` e lo **stesso client di
+  Collaboratori** (`BK_DRIVE_CLIENT`), quindi vede e usa la cartella **«Gestionale Spazio Ireos»** creata dal backup su Drive di Collaboratori (se non c'è la crea).
+  Carica **un file nuovo per app** (gli stessi di «Scarica tutti», stesso nome «Backup di tutto - ‹app› - ggmmmaa - rev15 - HH.MM.json»), **mai sovrascrive**;
+  dopo ogni file controlla che la dimensione nel Drive sia quella giusta. Esito sotto le righe (`#bk-esito`): «✅ Caricati nel Drive …» oppure «⚠️ NON caricati: …»
+  col motivo (risposta del Drive, file arrivato a metà, sessione scaduta, Google non caricato). Il pulsante compare solo se nel browser ci sono dati; un solo
+  accesso per sessione; doppio clic = un solo giro; nelle app non si scrive niente. In più, l'**attività pianificata del lunedì alle 8.44** («Controllo backup
+  settimanali nel Drive», sessione nuova con notifica sul telefono) guarda nel Drive se ci sono i backup della settimana. ⚠️ Diciture nuove, scritte da Claude:
+  il pulsante, la riga di spiegazione, gli esiti. ⚠️ Non provato con Google vero (finto Drive al banco). **Provato**: `collaudo/int-rev15.cjs` **19/0** (confronto con
+  la rev 14 in `/integrata14/`); `int-a01-integrata` 22/0, `int-rev11` 17/0, `int-rev14` 12/0 (I01, I02, I07: il pulsante nuovo e la revisione nel nome del file;
+  attese aggiornate, non aggirate), `ic-01-b5` 12/0.
   🎨 **rev 14 (19/12/2026, Christian: colori dei pulsanti uguali in tutte le app e icone sui pulsanti tortora; «Nu\*» sull'anteprima)**: in fondo alla pagina lo
   stesso script delle app (ES5, `colTipo`, `colGiro`, MutationObserver, attributo `data-col`): «📦 Backup», «⬇️ Scarica», «⬇️ Scarica tutti» (file di backup, non Excel)
   e «↩️ Chiudi» tortora `#d8cdb0` con scritta morello `#5b2a6b`; i sei pulsanti delle sezioni (classe `btn`) restano come sono (barra ambra, scritte melanzana, rev 9).
