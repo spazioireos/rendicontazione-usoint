@@ -16,7 +16,7 @@ const ORDINE = ['btn-dipendenti', 'btn-collaboratori', 'btn-titolari', 'btn-fogl
         acceso: (document.querySelector('.btn.attivo,.btn.on,.btn[aria-current]') || {}).id || '' }; });
     return { p, r }; };
   const v = await leggi('/integrata15/', 1500), n = await leggi('/integrata/', 1500);
-  c('P01', 'ordine nuovo', n.r.ids.join(','), JSON.stringify(n.r.ids) === JSON.stringify(ORDINE));
+  c('P01', 'ordine nuovo (dalla rev 17 Anagrafiche in testa, il resto nello stesso ordine)', n.r.ids.join(','), JSON.stringify(n.r.ids) === JSON.stringify(ORDINE) || JSON.stringify(n.r.ids) === JSON.stringify(['btn-anagrafiche'].concat(ORDINE.filter(k => k !== 'btn-anagrafiche'))));
   c('P02', 'stessi pulsanti della rev 15, solo in altro ordine', v.r.ids.join(','), JSON.stringify([...v.r.ids].sort()) === JSON.stringify([...n.r.ids].sort()));
   const tv = {}, tn = {}; v.r.ids.forEach((id, i) => tv[id] = v.r.testi[i]); n.r.ids.forEach((id, i) => tn[id] = n.r.testi[i]);
   c('P03', 'scritta «Fogli ore (TS)»', tn['btn-fogliore'], /Fogli ore \(TS\)$/.test(tn['btn-fogliore']));

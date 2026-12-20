@@ -439,6 +439,8 @@ Banco: `localizza.py integrata/index.html .banco/integrata/index.html --integrat
 
 ## 20/12/2026: pagina integrata rev 17 (all'avvio si apre Dipendenti)
 
+Nella stessa rev 17 (Christian: «Anagrafiche all'inizio») il pulsante Anagrafiche è il primo. `int-rev17` aggiunge N06 (ordine) e N07 (Anagrafiche apre la sua app): **10/0**; `int-rev16` P01 accetta Anagrafiche in testa con il resto nello stesso ordine (attesa aggiornata, non aggirata): 17/0. `int-a01` 22/0 · `int-rev11` 17/0 · `int-rev14` 12/0 · `int-rev15` 19/0 · `ic-01-b5` 12/0.
+
 | script | esito |
 |---|---|
 | `int-rev17.cjs` (nuovo, confronto con la rev 16 in `/integrata16/`) | 8/0 |

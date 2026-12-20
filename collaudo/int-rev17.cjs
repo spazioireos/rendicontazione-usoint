@@ -1,5 +1,5 @@
 // int-rev17 — pagina integrata rev 17 (20/12/2026): all'avvio si apre sempre Dipendenti (Christian: «Dipendenti sia la sezione che si apre
-// all'avvio»). Confronto con la rev 16 in /integrata16/ (lì si apriva l'ultima sezione usata, di serie Collaboratori).
+// all'avvio»), e Anagrafiche diventa il primo pulsante («Anagrafiche all'inizio»). Confronto con la rev 16 in /integrata16/ (lì si apriva l'ultima sezione usata, di serie Collaboratori).
 // Uso: PORTA=8340 node collaudo/int-rev17.cjs
 const { chromium } = require('playwright');
 const PORTA = process.env.PORTA || 8340, B = 'http://127.0.0.1:' + PORTA;
@@ -21,6 +21,10 @@ let ok = 0, ko = 0; const c = (id, d, eff, cond) => { cond ? ok++ : ko++; consol
       c('N03', 'gli altri pulsanti aprono ancora la loro app', s2.att + ' · ' + s2.src.slice(0, 30), s2.att === 'btn-collaboratori' && /\/col\//.test(s2.src));
       const n0 = s2.src; await p.click('#btn-collaboratori'); await p.waitForTimeout(600); const s3 = await stato(p);
       c('N04', 'ripremere la sezione aperta non ricarica', String(s3.src === n0), s3.src === n0);
+      const ord = await p.evaluate(() => [...document.querySelectorAll('.pulsanti button.btn')].map(x => x.id));
+      c('N06', 'rev 17: Anagrafiche in testa, poi Dipendenti, Collaboratori, Titolari, Fogli ore (TS), Rendicontazione (Christian: «Anagrafiche all\'inizio»)', ord.join(','), JSON.stringify(ord) === JSON.stringify(['btn-anagrafiche', 'btn-dipendenti', 'btn-collaboratori', 'btn-titolari', 'btn-fogliore', 'btn-rendicontazione']));
+      await p.click('#btn-anagrafiche'); await p.waitForTimeout(1200); const s4 = await stato(p);
+      c('N07', 'Anagrafiche apre ancora la sua app', s4.att + ' · ' + s4.src.slice(0, 30), s4.att === 'btn-anagrafiche' && /\/anag\//.test(s4.src));
       c('N05', 'targhetta rev 17', await p.textContent('.rev'), /^rev 17 · 20dic26$/.test((await p.textContent('.rev')).trim()));
     }
     await ctx.close();
