@@ -473,3 +473,6 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 ## Pagina integrata rev 19 (23/12/2026)
 
 `int-rev19.cjs` **20/0** («🩺 Errori», confronto con la rev 18 in `/int18/`). `int-rev20.cjs` **11/0** (righe di Collaboratori e Titolari P.IVA che contano gli errori; confronto con la rev 19 in `/int19/`; le copie della pagina integrata si localizzano con `localizza.py … --integrata`, altrimenti i pulsanti aprono le app pubblicate). ⚠️ Il banco va rifatto con `prepara-comune.sh` (non solo con `localizza.py`): altrimenti i pulsanti della pagina integrata aprono le app pubblicate.
+
+## Collaudo integrato del 23/12/2026 (dopo Fase 0 e prime versioni della Fase 1)
+`interconnessioni/ic-01-b7-isolamento`: dalla pagina integrata rev 19 il riquadro «🩺» legge `fo_errlog` (solo lettura) e legge/svuota il registro comune `spazioireos_errori` (libreria v1): ammessi come chiavi condivise. Attesa aggiornata, non aggirata: 10/0.

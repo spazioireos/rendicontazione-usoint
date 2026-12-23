@@ -43,12 +43,15 @@ const SPIA = () => {
     'Collaboratori': k => /^spazioireos_opoc/.test(k) || /^firebase:/.test(k),
     'Dipendenti': k => /^spazioireos_(reportore|contratto_template_v1|proroga_template_v1|trasformazione_template_v1)/.test(k),
     'USOINT': k => /^usoint/.test(k) || /^uso-/.test(k),
-    'integrata (pagina esterna)': k => k === 'spazioireos_integrato_tab'
+    'integrata (pagina esterna)': k => k === 'spazioireos_integrato_tab' || k === 'spazioireos_errori' /* rev 19: registro comune degli errori (libreria v1), letto e svuotato dal riquadro «🩺» */
   };
+  /* rev 19: la pagina integrata LEGGE (solo get) il registro di Fogli ore fo_errlog; attesa aggiornata, non aggirata */
+  const soloLettura = { 'integrata (pagina esterna)': x => x === 'get fo_errlog' };
+  const condivise = { spazioireos_errori: 'registro comune degli errori (libreria v1)', fo_errlog: 'scritto da Fogli ore, letto dalla pagina integrata' };
   const tutte = {};
   for (const app in chiavi) {
     const usate = [...new Set(chiavi[app].filter(x => x[0] !== 'key').map(x => x[0] + ' ' + x[1]))];
-    const estranee = usate.filter(x => { const k = x.slice(4); return x[0] !== 'C' && !propri[app](k) && k !== 'debug'; });
+    const estranee = usate.filter(x => { const k = x.slice(4); return x[0] !== 'C' && !propri[app](k) && !(soloLettura[app] && soloLettura[app](x)) && k !== 'debug'; });
     const lib = usate.filter(x => x.slice(4) === 'debug');
     const clear = chiavi[app].some(x => x[0] === 'CLEAR');
     const nKey = chiavi[app].filter(x => x[0] === 'key').length;
@@ -56,7 +59,7 @@ const SPIA = () => {
     chk('B7-' + app.slice(0, 3).toUpperCase(), app, 'localStorage', 'chiavi lette/scritte fuori dal proprio prefisso; clear(); scansione key(i)', '0 estranee · nessun clear',
       'usate: ' + [...new Set(usate.map(x => x.slice(4)))].join(', ').slice(0, 170) + ' | estranee: ' + (estranee.join(', ') || 'nessuna') + (lib.length ? ' | libreria Babel («debug»): ' + lib.join('/') : '') + ' | clear: ' + clear + ' | key(i): ' + nKey, estranee.length === 0 && !clear);
   }
-  const cond = Object.keys(tutte).filter(k => tutte[k].size > 1 && k !== 'debug');
+  const cond = Object.keys(tutte).filter(k => tutte[k].size > 1 && k !== 'debug' && !condivise[k]);
   riga('B7-09', 'Dipendenti + USOINT', 'localStorage «debug»', 'chiave «debug» letta e TOLTA (removeItem) dalla libreria Babel standalone, non dal codice delle app', 'nessun effetto sui dati', tutte.debug ? [...tutte.debug].join('+') : 'non toccata', 'SUPERATO');
   chk('B7-10', 'tutte', 'localStorage', 'chiavi toccate da più di un\'app', 'nessuna', cond.map(k => k + ' ← ' + [...tutte[k]].join('+')).join(' | ') || 'nessuna', cond.length === 0);
   const pref = ['spazioireos_opoc', 'spazioireos_reportore', 'spazioireos_contratto_template_v1', 'spazioireos_proroga_template_v1', 'spazioireos_trasformazione_template_v1', 'usoint', 'uso-', 'spazioireos_integrato_tab'];
