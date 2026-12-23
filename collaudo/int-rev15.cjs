@@ -46,7 +46,7 @@ async function collegaDrive(ctx, D, conGoogle) {
   // 1) caricamento normale, cartella creata
   let D = nuovoDrive(); let { ctx, page } = await apri('integrata', D); const t15 = await testi(page);
   c('D01', 'targhetta ' + REVI, await page.textContent('.rev'), /^rev 1[5-9] · \d{2}[a-z]{3}\d{2}$/.test(REVI)); // dalla rev 16 la targhetta va avanti
-  c('D02', 'pulsanti: quelli della rev 14 più «☁️ Backup nel Drive»', t15.join(' | '), JSON.stringify(t15.filter(t => !/Drive/.test(t))) === JSON.stringify(t14) && t15.some(t => /Backup nel Drive/.test(t)));
+  c('D02', 'pulsanti: quelli della rev 14 più «☁️ Backup nel Drive»', t15.join(' | '), JSON.stringify(t15.filter(t => !/Drive|Collega/.test(t))) === JSON.stringify(t14) && t15.some(t => /Backup nel Drive/.test(t)));
   const col = await page.$eval('#bk-drive', x => [x.getAttribute('data-col'), getComputedStyle(x).backgroundColor, getComputedStyle(x).color]);
   c('D03', 'colore tortora con scritta morello (data-col=alt)', col.join(' '), col[0] === 'alt' && col[1] === 'rgb(216, 205, 176)' && col[2] === 'rgb(91, 42, 107)');
   c('D04', 'la nota spiega dove vanno i file', await page.textContent('#bk-righe'), /Gestionale Spazio Ireos/.test(await page.textContent('#bk-righe')));
@@ -54,7 +54,7 @@ async function collegaDrive(ctx, D, conGoogle) {
   const scaricati = {}; for (const id of ['col', 'uso', 'dip']) { const [d] = await Promise.all([page.waitForEvent('download'), page.evaluate(i => bkScarica(i), id)]); scaricati[d.suggestedFilename().split(' - ')[1]] = JSON.parse(fs.readFileSync(await d.path(), 'utf8')); }
   await page.click('#bk-drive'); let e = await esito(page);
   const files = Object.values(D.files); const cart = files.find(f => f.mimeType === FOLD); const caricati = files.filter(f => f.mimeType !== FOLD);
-  c('D05', 'esito: tre app caricate nella cartella', e, /✅ Caricati nel Drive, cartella «Gestionale Spazio Ireos»: Collaboratori · Rendicontazione progetti · Dipendenti/.test(e) && !/NON/.test(e));
+  c('D05', 'esito: tre app caricate nella cartella', e, /✅ Caricati nel Drive, cartella «Gestionale Spazio Ireos»: /.test(e) && ['Collaboratori', 'Rendicontazione progetti', 'Dipendenti'].every(n => e.indexOf(n) >= 0) /* rev 18: ordine delle righe nuovo */ && !/NON/.test(e));
   c('D06', 'cartella «Gestionale Spazio Ireos» creata (non c\'era) e i 3 file dentro', (cart && cart.name) + ' · ' + caricati.map(f => f.name).join(' | '), cart && cart.name === 'Gestionale Spazio Ireos' && caricati.length === 3 && caricati.every(f => f.parents[0] === cart.id));
   c('D07', 'nomi dei file come «Scarica tutti» (Backup di tutto - ‹app› - ggmmmaa - rev15 - HH.MM.json)', caricati.map(f => f.name).join(' | '), caricati.every(f => /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}[a-z]{3}\d{2} - rev1[5-9] - \d{2}\.\d{2}\.json$/.test(f.name)));
   const ugu = caricati.every(f => { const a = JSON.parse(f.content), x = scaricati[f.name.split(' - ')[1]]; const tog = o => { const z = JSON.parse(JSON.stringify(o)); delete z.creato; delete z.__creato; return JSON.stringify(z); }; return tog(a) === tog(x); });
@@ -65,7 +65,7 @@ async function collegaDrive(ctx, D, conGoogle) {
     files2.filter(f => f.mimeType === FOLD).length === 1 && files2.filter(f => f.mimeType !== FOLD).length === 6 && await page.evaluate(() => window.__accessi) === 1);
   // 3) un caricamento che fallisce e uno che arriva corto: lo dice, non dice «tutti»
   D.rotto = 'Rendicontazione'; D.corto = 'Dipendenti'; await page.click('#bk-drive'); e = await esito(page);
-  c('D10', 'caricamento fallito e file arrivato a metà: «NON caricati» con i due nomi, Collaboratori caricato', e, /Caricati.*Collaboratori/.test(e) && /NON caricati: Rendicontazione progetti \(Google Drive ha risposto 500\) · Dipendenti \(arrivati \d+ byte su \d+\)/.test(e));
+  c('D10', 'caricamento fallito e file arrivato a metà: «NON caricati» con i due nomi, Collaboratori caricato', e, /Caricati.*Collaboratori/.test(e) && /NON caricati: .*Rendicontazione progetti \(Google Drive ha risposto 500\)/.test(e) && /NON caricati: .*Dipendenti \(arrivati \d+ byte su \d+\)/.test(e) /* rev 18: ordine nuovo */);
   // 4) sessione scaduta
   D.rotto = null; D.corto = null; D.scaduto = true; await page.click('#bk-drive'); e = await esito(page);
   c('D11', 'sessione Google scaduta: «NON caricato» e al giro dopo si richiede l\'accesso', e, /NON caricato nel Drive: sessione Google scaduta/.test(e));

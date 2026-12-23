@@ -20,7 +20,7 @@ Uso amministrativo di Christian; Fogli ore è usata anche dagli operatori estern
 
 | App | Repository | Versione attuale | Tecnologia | Dati | Accesso |
 |---|---|---|---|---|---|
-| **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 17 · 20dic26 | HTML + JS | nessuno proprio | nessuno |
+| **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 18 · 23dic26 (sul ramo; su `main` rev 17) | HTML + JS | nessuno proprio | nessuno |
 | **Anagrafiche** (fonte unica delle persone) | `anagrafiche` | rev 13 · 19dic26 | JS vanilla (`testa.html` + `corpo.js`, `bash build.sh`) | Firebase `spazio-ireos-foglio-ore`, `anagrafiche` | solo amministratore |
 | **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver251 · 22dic26 | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
 | **Collaboratori** (Operatori occasionali) | `ore-e-importi-collaboratori` | rev 41 · 21dic26 | JS vanilla ES5 | **browser** (`spazioireos_opoc*`) + backup su Google Drive | PIN locale; login amministratore Firebase in sola lettura |

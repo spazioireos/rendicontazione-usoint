@@ -180,17 +180,27 @@
   .bk-esito:empty{ display:none; }
   .bk-esito .ok{ color:#15803d; font-weight:800; } .bk-esito .ko{ color:#b91c1c; font-weight:800; }
   .bk-azioni{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:8px; }
+  /* ---- rev 18: backup di tutto il gestionale ---- */
+  .bk-sez{ margin-top:10px; font-weight:900; color:var(--melanzana); font-size:15px; }
+  .bk-prog{ font-size:13.5px; } .bk-prog .bk-nome{ font-weight:700; }
+  .bk-ko, .bk-info.bk-ko{ color:#b91c1c; font-weight:800; }
+  .bk-form{ display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; padding:0 0 8px; }
+  .bk-form label{ display:flex; flex-direction:column; font-size:13px; font-weight:700; color:#475569; flex:1 1 180px; }
+  .bk-form input{ font:inherit; font-size:15px; min-height:36px; padding:4px 8px; border:2px solid #f59e0b; background:#fffde7; border-radius:6px; }
   /* ---- fine aggiunta rev 11 ---- */
 
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 17 · 20dic26</span>
-      <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup delle app che tengono i dati in questo browser">&#128230; Backup</button>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 18 · 23dic26</span>
+      <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup di tutto il gestionale: dati del browser e del cloud">&#128230; Backup</button>
     </div>
     <nav class="pulsanti">
       <!-- rev 17 (20/12/2026, Christian: «Anagrafiche all'inizio») -->
@@ -217,7 +227,7 @@
 
   <div class="bk-velo" id="bk-velo" onclick="if(event.target===this)bkChiudi()">
     <div class="bk-box" role="dialog" aria-label="Backup">
-      <h2>&#128230; Backup dei dati salvati in questo browser</h2>
+      <h2>&#128230; Backup di tutto il gestionale</h2>
       <p class="bk-nota">Ogni file è nello stesso formato del pulsante di backup dell'app: se serve, si rimette con il pulsante «Ripristina» o «Importa» di quell'app. Qui non si cambia niente.</p>
       <div id="bk-righe"></div>
       <div id="bk-esito" class="bk-esito" aria-live="polite"></div>
@@ -305,11 +315,18 @@
     apri('dipendenti');
   })();
   /* ===== rev 11 (11/12/2026): «📦 Backup» =====
-     Legge SOLO il localStorage di questo browser (stesso sito delle app) e scarica un file per app, nello stesso
-     formato del backup dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come
-     doBackup, con version), Rendicontazione progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»).
-     Fogli ore e Anagrafiche hanno i dati solo nel cloud: il backup si fa dentro l'app. Non scrive niente. */
-  var BK_REV = 'rev17';
+     Legge il localStorage di questo browser (stesso sito delle app) e scarica un file per app, nello stesso formato del backup
+     dell'app: Collaboratori «opoc-3» (come pacchetto()), Dipendenti {…stato, modelli} (come doBackup, con version), Rendicontazione
+     progetti {__schema, __app, chiavi usoint*} (come il «💾 Backup dati»). Non scrive niente.
+     ===== rev 18 (23/12/2026, Christian: Fase 0 del progetto di evoluzione, «Nu*» sull'anteprima) =====
+     Backup di TUTTO il gestionale: in più i dati che stanno nel cloud (Firebase), letti in SOLA LETTURA con gli accessi già usati dalle app
+     (progetto «spazio-ireos-foglio-ore»: la sessione del browser è la stessa di Dipendenti, Anagrafiche, Titolari e Fogli ore; progetto
+     «rendicontazione-usoint»: un accesso suo, che il browser poi ricorda). Ogni file è nel formato del pulsante di backup dell'app di origine
+     (Fogli ore «📥 Backup JSON», Dipendenti «⬇️ Backup», Anagrafiche e Titolari «📥 Backup», Rendicontazione «💾 Backup dati»), così si
+     rimette col «Ripristina»/«Importa» di quell'app: nessun sistema di ripristino nuovo. Titolari comprende il modello Word (oggi solo nel
+     browser) e, se si sceglie, i documenti firmati. In fondo, l'ultimo backup nel Drive e l'elenco dei file nella cartella. Non scrive niente
+     né nelle app né nel database (non si esce mai: nessun signOut). */
+  var BK_REV = 'rev18';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
@@ -319,72 +336,244 @@
   function bkLeggi(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function bkJSON(k){ var s = bkLeggi(k); if (!s) return null; try { return JSON.parse(s); } catch(e){ return null; } }
   function bkData(iso){ var d = new Date(iso); if (isNaN(d.getTime())) return ''; return bkDue(d.getDate()) + '/' + bkDue(d.getMonth()+1) + '/' + d.getFullYear() + ' alle ' + bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()); }
-  var BK_APP = [
-    { id:'col', nome:'Collaboratori', file:'Collaboratori', costruisci:function(){
-        var op = bkJSON('spazioireos_opoc'); if (!op || !op.length) return null;
-        var mod = bkJSON('spazioireos_opoc_modello'); if (!mod || !mod.b64) mod = null;
-        var li = bkJSON('spazioireos_opoc_listino'); if (!li || !li.length) li = [];
-        var be = bkJSON('spazioireos_opoc_belfiore'); if (!be || typeof be !== 'object') be = {};
-        return { dati:{ formato:'opoc-3', versione:3, creato:new Date().toISOString(), operatori:op, modello:mod, listino:li, belfiore:be },
-                 info: (op.length === 1 ? '1 scheda' : op.length + ' schede') + ' — i dati dell’app (stanno solo in questo browser)' };
-      } },
-    { id:'uso', nome:'Rendicontazione progetti', file:'Rendicontazione progetti', costruisci:function(){
-        var bk = { __schema:1, __app:'USOINT', __ver:'pagina integrata ' + BK_REV, __creato:new Date().toISOString() }, n = 0, lavori = 0;
-        try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('usoint') === 0){ bk[k] = localStorage.getItem(k); n++; if (k.indexOf('usoint-p-') === 0) lavori++; } } } catch(e){ return null; }
-        if (!n) return null;
-        return { dati:bk, info: (lavori === 1 ? '1 lavoro' : lavori + ' lavori') + ' — copia di questo browser (aggiornata all’ultima apertura dell’app qui); la copia del cloud si scarica con «💾 Backup dati» dentro l’app' };
-      } },
-    { id:'dip', nome:'Dipendenti', file:'Dipendenti', costruisci:function(){
-        var st = bkJSON('spazioireos_reportore_v1'); if (!st || !st.dipendenti || !st.dipendenti.length) return null;
-        var m = {}, c = bkLeggi('spazioireos_contratto_template_v1'), p = bkLeggi('spazioireos_proroga_template_v1'), t = bkLeggi('spazioireos_trasformazione_template_v1');
-        if (c) m.c = c; if (p) m.p = p; if (t) m.t = t;
-        var o = {}; for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) o[k] = st[k];
-        o.modelli = m;
-        return { dati:o, info: (st.dipendenti.length === 1 ? '1 dipendente' : st.dipendenti.length + ' dipendenti') + ' — copia salvata in questo browser all’ultimo 💾 fatto qui; la copia del cloud si scarica con «⬇ Backup» dentro l’app' };
-      } }
-  ];
-  function bkScarica(id){
-    for (var i = 0; i < BK_APP.length; i++){
-      var a = BK_APP[i]; if (a.id !== id) continue;
-      var r = a.costruisci(); if (!r) return false;
+  function bkPl(n, uno, piu){ return n === 1 ? '1 ' + uno : n + ' ' + piu; }
+  function bkEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  /* --- dati del browser (come rev 11) --- */
+  function bkLocCol(){
+    var op = bkJSON('spazioireos_opoc'); if (!op || !op.length) return null;
+    var mod = bkJSON('spazioireos_opoc_modello'); if (!mod || !mod.b64) mod = null;
+    var li = bkJSON('spazioireos_opoc_listino'); if (!li || !li.length) li = [];
+    var be = bkJSON('spazioireos_opoc_belfiore'); if (!be || typeof be !== 'object') be = {};
+    return { dati:{ formato:'opoc-3', versione:3, creato:new Date().toISOString(), operatori:op, modello:mod, listino:li, belfiore:be },
+             info: bkPl(op.length, 'scheda', 'schede') + ' — i dati dell’app (stanno solo in questo browser)' };
+  }
+  function bkLocUso(){
+    var bk = { __schema:1, __app:'USOINT', __ver:'pagina integrata ' + BK_REV, __creato:new Date().toISOString() }, n = 0, lavori = 0;
+    try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('usoint') === 0){ bk[k] = localStorage.getItem(k); n++; if (k.indexOf('usoint-p-') === 0) lavori++; } } } catch(e){ return null; }
+    if (!n) return null;
+    return { dati:bk, info:'copia di questo browser (' + bkPl(lavori, 'lavoro', 'lavori') + '): per quella del cloud premi «🔑 Collega» qui sopra' };
+  }
+  function bkModelliDip(){
+    var m = {}, c = bkLeggi('spazioireos_contratto_template_v1'), p = bkLeggi('spazioireos_proroga_template_v1'), t = bkLeggi('spazioireos_trasformazione_template_v1');
+    if (c) m.c = c; if (p) m.p = p; if (t) m.t = t; return m;
+  }
+  function bkLocDip(){
+    var st = bkJSON('spazioireos_reportore_v1'); if (!st || !st.dipendenti || !st.dipendenti.length) return null;
+    var o = {}; for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) o[k] = st[k];
+    o.modelli = bkModelliDip();
+    return { dati:o, info:'copia di questo browser (' + bkPl(st.dipendenti.length, 'dipendente', 'dipendenti') + ', all’ultimo 💾 fatto qui): per quella del cloud collega il progetto qui sopra' };
+  }
+  function bkModPiva(){ var m = bkJSON('spazioireos_piva_modello'); return (m && typeof m.b64 === 'string' && m.b64) ? { nome:m.nome || 'modello.docx', b64:m.b64 } : null; }
+  function bkLocTp(){
+    var m = bkModPiva(); if (!m) return null;
+    return { dati:{ __app:'Titolari P.IVA', __schema:1, __rev:'pagina integrata ' + BK_REV, __creato:new Date().toISOString(), incarichi:[], modello:m },
+             info:'solo il modello Word del contratto «' + bkEsc(m.nome) + '» (sta solo in questo browser): per gli incarichi collega il progetto qui sopra' };
+  }
+
+  /* --- Firebase: due progetti, in sola lettura --- */
+  var BK_ADMIN = 'spazioireos@gmail.com';
+  var BK_CFG = {
+    A:{ apiKey:'AIzaSyA-xbQcfzd6YwMT8y-YV7WDBCw-iwFH__k', authDomain:'spazio-ireos-foglio-ore.firebaseapp.com', projectId:'spazio-ireos-foglio-ore',
+        storageBucket:'spazio-ireos-foglio-ore.firebasestorage.app', messagingSenderId:'230937360062', appId:'1:230937360062:web:5b10aa7246904ad13dd0ef' },
+    B:{ apiKey:'AIzaSyCsCVQBL37Kpk4nFmuGTwiZMuS6ZWFr6Bk', authDomain:'rendicontazione-usoint.firebaseapp.com', projectId:'rendicontazione-usoint',
+        storageBucket:'rendicontazione-usoint.firebasestorage.app', messagingSenderId:'594693692646', appId:'1:594693692646:web:d62b63258099898fd0ef27' }
+  };
+  /* A = app predefinita (stessa sessione delle app nel riquadro); B = app «usointegr» (accesso suo, ricordato dal browser) */
+  var bkFb = { A:{ app:null, user:null, pronto:false, form:false, err:'', lett:null }, B:{ app:null, user:null, pronto:false, form:false, err:'', lett:null } };
+  function bkFbInit(){
+    if (!window.firebase || !firebase.initializeApp) return false;
+    ['A','B'].forEach(function(p){
+      var f = bkFb[p]; if (f.app) return;
       try {
-        var bl = new Blob([JSON.stringify(r.dati, null, 1)], { type:'application/json' });
-        var u = URL.createObjectURL(bl), l = document.createElement('a');
-        l.href = u; l.download = bkNomeFile(a.file); document.body.appendChild(l); l.click(); document.body.removeChild(l);
-        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
-        return true;
-      } catch(e){ window.alert('Backup di ' + a.nome + ' NON scaricato: ' + (e && e.message || e)); return false; }
+        if (p === 'A'){ try { f.app = firebase.app(); } catch(e){ f.app = firebase.initializeApp(BK_CFG.A); } }
+        else { try { f.app = firebase.app('usointegr'); } catch(e){ f.app = firebase.initializeApp(BK_CFG.B, 'usointegr'); } }
+        f.app.auth().onAuthStateChanged(function(u){ f.user = u || null; f.pronto = true; if (!u) f.lett = null; bkLeggiProg(p); bkDisegna(); });
+      } catch(e){ f.app = null; f.err = 'Firebase non si avvia: ' + ((e && e.message) || e); }
+    });
+    return true;
+  }
+  function bkCollegato(p){ var u = bkFb[p].user; return !!(u && (p === 'B' || String(u.email || '').toLowerCase() === BK_ADMIN)); }
+  function bkErr(e){ var c = e && e.code || ''; if (/permission-denied/.test(c)) return 'permesso negato (serve l’account amministratore)'; if (/unavailable|deadline|network/.test(c) || /offline/i.test(e && e.message || '')) return 'non c’è collegamento, riprova quando torna la linea'; if (/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c)) return 'mail o password non giuste'; if (/too-many-requests/.test(c)) return 'troppi tentativi: aspetta qualche minuto'; return (e && e.message) || String(e || 'errore'); }
+  /* un Timestamp di Firestore diventa {seconds, nanoseconds}, la forma che i ripristini delle app sanno rileggere */
+  function bkPiano(v){
+    if (v && typeof v === 'object'){
+      if (typeof v.toMillis === 'function' && typeof v.seconds === 'number') return { seconds:v.seconds, nanoseconds:v.nanoseconds || 0 };
+      if (Array.isArray(v)) return v.map(bkPiano);
+      var o = {}; for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = bkPiano(v[k]); return o;
     }
-    return false;
+    return v;
+  }
+  function bkColl(db, nome){ return db.collection(nome).get().then(function(q){ var a = []; q.forEach(function(d){ var x = bkPiano(d.data() || {}); x.id = d.id; a.push(x); }); a.sort(function(x, y){ return x.id < y.id ? -1 : x.id > y.id ? 1 : 0; }); return a; }); }
+  function bkLeggiProg(p){
+    var f = bkFb[p];
+    if (!bkCollegato(p)){ f.lett = null; return; }
+    if (f.lett && f.lett.stato === 'leggo') return;
+    if (f.lett && f.lett.stato === 'ok' && Date.now() - f.lett.quando < 60000) return;
+    f.lett = { stato:'leggo', quando:Date.now() }; bkDisegna();
+    var db = f.app.firestore(), uid = f.user.uid, R = {};
+    var fatto = function(){ f.lett = { stato:'ok', quando:Date.now(), r:R }; bkDisegna(); };
+    if (p === 'A'){
+      var adesso = new Date().toISOString();
+      var pFo = Promise.all([bkColl(db,'users'), bkColl(db,'timesheets'), bkColl(db,'lightsheets'), bkColl(db,'svccaps'), bkColl(db,'caps'), bkColl(db,'locks').catch(function(){ return []; })])
+        .then(function(x){ R.fo = { dati:{ __schema:1, __app:'Fogli ore', __rev:'pagina integrata ' + BK_REV, exportDate:adesso, users:x[0], timesheets:x[1], lightsheets:x[2], svccaps:x[3], caps:x[4], locks:x[5] },
+          info:bkPl(x[0].length, 'operatore', 'operatori') + ' · ' + bkPl(x[1].length, 'foglio', 'fogli') + ' · massimali, blocchi, operatori light — come «📥 Backup JSON» dell’app' }; },
+          function(e){ R.fo = { err:bkErr(e) }; });
+      var pDip = db.collection('report-ore-mensile').doc(uid).get().then(function(d){
+          if (!d.exists){ R.dip = { err:'nel cloud non c’è ancora il documento di Dipendenti' }; return; }
+          var o = bkPiano(d.data() || {}), mb = bkModelliDip(), m = {}, k; if (o.modelli && typeof o.modelli === 'object') for (k in o.modelli) m[k] = o.modelli[k]; for (k in mb) m[k] = mb[k]; o.modelli = m;
+          var nd = (o.dipendenti || []).length, nm = Object.keys(o.dati || {}).length;
+          R.dip = { dati:o, info:bkPl(nd, 'dipendente', 'dipendenti') + ' · ' + bkPl(nm, 'mese', 'mesi') + ' — dal cloud, come «⬇️ Backup» dell’app' };
+        }, function(e){ R.dip = { err:bkErr(e) }; });
+      var pAna = bkColl(db,'anagrafiche').then(function(a){ R.ana = { dati:{ __app:'Foglio anagrafiche', __schema:1, __rev:'pagina integrata ' + BK_REV, __creato:adesso, anagrafiche:a },
+          info:bkPl(a.length, 'scheda', 'schede') + ' — come «📥 Backup» dell’app' }; }, function(e){ R.ana = { err:bkErr(e) }; });
+      var pTp = Promise.all([bkColl(db,'incarichiPiva'), bkColl(db,'allegatiPiva').catch(function(){ return null; })]).then(function(x){
+          var m = bkModPiva(), al = x[1];
+          R.tp = { dati:{ __app:'Titolari P.IVA', __schema:1, __rev:'pagina integrata ' + BK_REV, __creato:adesso, incarichi:x[0], modello:m }, all:al || [],
+            info:bkPl(x[0].length, 'incarico', 'incarichi') + (m ? ' e il modello Word (dal browser)' : ' (nessun modello Word in questo browser)') +
+              (al === null ? ' · ⚠️ documenti firmati non leggibili' : al.length ? ' · ' + bkPl(al.length, 'documento firmato', 'documenti firmati') + ': chiede se metterli' : '') + ' — come «📥 Backup» dell’app' };
+        }, function(e){ R.tp = { err:bkErr(e) }; });
+      Promise.all([pFo, pDip, pAna, pTp]).then(fatto);
+    } else {
+      db.collection('users').doc(uid).collection('kv').get().then(function(q){
+        var bk = { __schema:1, __app:'USOINT', __ver:'pagina integrata ' + BK_REV, __creato:new Date().toISOString() }, n = 0, lavori = 0;
+        q.forEach(function(d){ var k = d.id, v = (d.data() || {}).v; if (k.indexOf('usoint') === 0 && typeof v === 'string'){ bk[k] = v; n++; if (k.indexOf('usoint-p-') === 0) lavori++; } });
+        R.uso = n ? { dati:bk, info:bkPl(lavori, 'lavoro', 'lavori') + ' — dal cloud, come «💾 Backup dati» dell’app' } : { err:'nel cloud non ci sono dati di Rendicontazione per questo account' };
+        fatto();
+      }, function(e){ R.uso = { err:bkErr(e) }; fatto(); });
+    }
+  }
+  function bkAccedi(p){
+    var em = document.getElementById('bk-em-' + p), pw = document.getElementById('bk-pw-' + p), f = bkFb[p];
+    if (!f.app){ f.err = 'Firebase non caricato: controlla la linea e riapri il riquadro'; bkDisegna(); return; }
+    f.err = ''; var b = document.getElementById('bk-ok-' + p); if (b) b.disabled = true;
+    f.app.auth().signInWithEmailAndPassword(String(em && em.value || '').trim(), String(pw && pw.value || '')).then(function(){ f.form = false; f.lett = null; bkLeggiProg(p); bkDisegna(); },
+      function(e){ f.err = 'Accesso non riuscito: ' + bkErr(e); bkDisegna(); });
+  }
+  function bkMostraForm(p){ bkFb[p].form = true; bkFb[p].err = ''; bkDisegna(); var e = document.getElementById(p === 'A' ? 'bk-pw-A' : 'bk-em-B'); if (e) e.focus(); }
+  function bkRileggi(p){ bkFb[p].lett = null; bkLeggiProg(p); bkDisegna(); }
+
+  /* --- le voci del riquadro --- */
+  function bkVoci(){
+    var V = [], rA = bkCollegato('A') && bkFb.A.lett && bkFb.A.lett.stato === 'ok' ? bkFb.A.lett.r : null,
+        rB = bkCollegato('B') && bkFb.B.lett && bkFb.B.lett.stato === 'ok' ? bkFb.B.lett.r : null, x;
+    x = bkLocCol(); V.push({ id:'col', nome:'Collaboratori', file:'Collaboratori', dove:'b', r:x, vuoto:'nessun dato salvato in questo browser' });
+    V.push({ id:'fo', nome:'Fogli ore', file:'Fogli ore', dove:'c', r:rA ? rA.fo : null, vuoto:'collega il progetto qui sopra' });
+    V.push({ id:'dip', nome:'Dipendenti', file:'Dipendenti', dove:'c', r:rA ? rA.dip : bkLocDip(), vuoto:'nessun dato in questo browser: collega il progetto qui sopra' });
+    V.push({ id:'ana', nome:'Anagrafiche', file:'Anagrafiche', dove:'c', r:rA ? rA.ana : null, vuoto:'collega il progetto qui sopra' });
+    V.push({ id:'tp', nome:'Titolari P.IVA', file:'Titolari P.IVA', dove:'c', r:rA ? rA.tp : bkLocTp(), vuoto:'collega il progetto qui sopra' });
+    V.push({ id:'uso', nome:'Rendicontazione progetti', file:'Rendicontazione progetti', dove:'c', r:rB ? rB.uso : bkLocUso(), vuoto:'nessun dato in questo browser: collega il progetto qui sopra' });
+    return V;
+  }
+  function bkPronta(v){ return !!(v.r && v.r.dati); }
+  /* prepara i dati da scaricare; per Titolari chiede se mettere i documenti firmati (una volta per giro) */
+  function bkPrepara(v, giro){
+    if (v.id !== 'tp' || !v.r.all || !v.r.all.length) return Promise.resolve(v.r.dati);
+    var al = v.r.all, tot = 0; al.forEach(function(y){ tot += Number(y.byte) || 0; });
+    if (giro && giro.conAll === undefined) giro.conAll = window.confirm('Metto nel backup di Titolari P.IVA anche ' + (al.length === 1 ? 'il documento firmato' : 'i ' + al.length + ' documenti firmati') + ' (' + (tot / 1048576).toFixed(1).replace('.', ',') + ' MB)? Il file sarà più grande.\n\nOK = sì · Annulla = solo incarichi e modello Word (i documenti restano comunque nell’archivio)');
+    var si = giro ? giro.conAll : window.confirm('Metto nel backup di Titolari P.IVA anche ' + (al.length === 1 ? 'il documento firmato' : 'i ' + al.length + ' documenti firmati') + ' (' + (tot / 1048576).toFixed(1).replace('.', ',') + ' MB)? Il file sarà più grande.\n\nOK = sì · Annulla = solo incarichi e modello Word (i documenti restano comunque nell’archivio)');
+    if (!si) return Promise.resolve(v.r.dati);
+    var db = bkFb.A.app.firestore(), out = [], i = 0;
+    return new Promise(function(ok, ko){
+      (function prossimo(){
+        if (i >= al.length){ var d = {}; for (var k in v.r.dati) d[k] = v.r.dati[k]; d.allegati = out; ok(d); return; }
+        var m = al[i++]; bkEsito('⏳ Leggo i documenti firmati… ' + i + ' di ' + al.length);
+        db.collection('allegatiPiva').doc(m.id).collection('parti').get().then(function(q){
+          var P = []; q.forEach(function(d){ P.push(d.data() || {}); }); P.sort(function(a, b){ return a.i - b.i; });
+          if (P.length !== m.parti) throw new Error('mancano dei pezzi del documento «' + m.nomeFile + '» (' + P.length + ' su ' + m.parti + ')');
+          var c = JSON.parse(JSON.stringify(m)); c.b64 = P.map(function(p){ return p.b64; }).join('');
+          try { if (atob(c.b64).length !== m.byte) throw 0; } catch(e){ throw new Error('la dimensione del documento «' + m.nomeFile + '» non torna'); }
+          out.push(c); prossimo();
+        }).catch(function(e){ ko(new Error((e && e.message) || bkErr(e))); });
+      })();
+    });
+  }
+  function bkSalvaFile(nome, dati){
+    var bl = new Blob([JSON.stringify(dati, null, 1)], { type:'application/json' });
+    var u = URL.createObjectURL(bl), l = document.createElement('a');
+    l.href = u; l.download = nome; document.body.appendChild(l); l.click(); document.body.removeChild(l);
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+  }
+  function bkScarica(id, giro){
+    var V = bkVoci(), v = null; for (var i = 0; i < V.length; i++) if (V[i].id === id) v = V[i];
+    if (!v || !bkPronta(v)) return Promise.resolve(false);
+    return bkPrepara(v, giro).then(function(d){ bkSalvaFile(bkNomeFile(v.file), d); return true; },
+      function(e){ window.alert('⚠️ Backup di ' + v.nome + ' NON scaricato: ' + ((e && e.message) || e) + '.\n\nRiprova; per Titolari puoi rispondere Annulla alla domanda sui documenti firmati.'); return false; });
   }
   function bkTutti(){
-    var fatti = 0, i = 0;
-    (function prossimo(){
-      while (i < BK_APP.length){ var a = BK_APP[i++]; if (a.costruisci()){ if (bkScarica(a.id)) fatti++; setTimeout(prossimo, 400); return; } }
-    })();
+    var V = bkVoci().filter(bkPronta), i = 0, giro = {};
+    (function prossimo(){ if (i >= V.length){ bkEsito(''); return; } var v = V[i++]; bkScarica(v.id, giro).then(function(){ setTimeout(prossimo, 400); }); })();
   }
-  function bkApri(){
-    var h = '', disp = 0;
-    for (var i = 0; i < BK_APP.length; i++){
-      var a = BK_APP[i], r = null; try { r = a.costruisci(); } catch(e){ r = null; }
-      if (r){ disp++; h += '<div class="bk-riga"><span class="bk-nome">' + a.nome + '<span class="bk-info">' + r.info + '</span></span><button class="bk-scar" type="button" onclick="bkScarica(\'' + a.id + '\')">&#11015;&#65039; Scarica</button></div>'; }
-      else h += '<div class="bk-riga"><span class="bk-nome">' + a.nome + '<span class="bk-info">nessun dato salvato in questo browser</span></span></div>';
+
+  /* --- disegno --- */
+  function bkRiga(nome, info, bott){ return '<div class="bk-riga"><span class="bk-nome">' + nome + '<span class="bk-info">' + info + '</span></span>' + (bott || '') + '</div>'; }
+  function bkProgRiga(p){
+    var f = bkFb[p], tit = p === 'A' ? 'Progetto Fogli ore · Dipendenti · Anagrafiche · Titolari' : 'Progetto Rendicontazione progetti', info, bott = '';
+    if (!f.app) info = '⚠️ ' + (f.err || 'Firebase non caricato: controlla la linea e riapri il riquadro');
+    else if (!f.pronto) info = '⏳ controllo l’accesso…';
+    else if (bkCollegato(p)){
+      var l = f.lett;
+      info = '✅ collegato' + (p === 'A' ? ' come amministratore' : '') + ' (' + bkEsc(f.user.email || '') + ')' + (l && l.stato === 'leggo' ? ' · ⏳ leggo i dati…' : '');
+      if (l && l.stato === 'ok') bott = '<button class="bk-scar" type="button" onclick="bkRileggi(\'' + p + '\')">&#128260; Rileggi</button>';
+    } else {
+      info = f.user ? '⚠️ questo browser è entrato con ' + bkEsc(f.user.email || 'un altro account') + ', che non è l’amministratore (collegandoti qui, anche le app aperte in questo browser passano all’amministratore)' : 'non collegato';
+      if (!f.form) bott = '<button class="bk-scar" type="button" onclick="bkMostraForm(\'' + p + '\')">&#128273; Collega</button>';
     }
-    h += '<div class="bk-riga"><span class="bk-nome">Fogli ore e Anagrafiche<span class="bk-info">i dati stanno solo nel cloud: il backup si fa dentro l’app (Fogli ore: «📥 Backup JSON» dell’amministratore; Anagrafiche: «📥 Backup»)</span></span></div>';
-    if (disp > 1) h += '<p class="bk-nota">Con «Scarica tutti» il browser può chiedere il permesso di scaricare più file: rispondi «Consenti».</p>';
-    if (disp) h += '<p class="bk-nota">«☁️ Backup nel Drive» carica gli stessi file nella cartella «Gestionale Spazio Ireos» del tuo Google Drive (la prima volta chiede l’accesso con Google). Ogni volta si aggiungono file nuovi: quelli vecchi restano.</p>';
+    var h = '<div class="bk-riga bk-prog"><span class="bk-nome">' + tit + '<span class="bk-info">' + info + '</span>' + (f.err && f.app ? '<span class="bk-info bk-ko">' + bkEsc(f.err) + '</span>' : '') + '</span>' + bott + '</div>';
+    if (f.form && !bkCollegato(p)) h += '<div class="bk-form"><label>E-mail <input id="bk-em-' + p + '" type="email" autocomplete="username" value="' + (p === 'A' ? BK_ADMIN : '') + '"></label>' +
+      '<label>Password <input id="bk-pw-' + p + '" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')bkAccedi(\'' + p + '\')"></label>' +
+      '<button class="bk-scar" id="bk-ok-' + p + '" type="button" onclick="bkAccedi(\'' + p + '\')">&#128273; Entra</button></div>';
+    return h;
+  }
+  var BK_LS_DRIVE = 'spazioireos_integrato_ultimodrive', bkDriveLista = null;
+  function bkDriveRiga(){
+    var u = bkLeggi(BK_LS_DRIVE), gg = u ? Math.floor((Date.now() - new Date(u).getTime()) / 86400000) : null, nome, info = '';
+    if (u && !isNaN(gg)){ nome = 'Ultimo: ' + bkData(u); if (gg > 7) info += '<span class="bk-info bk-ko">⚠️ ha ' + gg + ' giorni: fanne uno adesso con «☁️ Backup nel Drive»</span>'; }
+    else { nome = 'Nessun «☁️ Backup nel Drive» registrato da questo browser'; info += '<span class="bk-info bk-ko">⚠️ fanne uno adesso con «☁️ Backup nel Drive»</span>'; }
+    if (bkDriveLista && bkDriveLista.err) info += '<span class="bk-info bk-ko">' + bkEsc(bkDriveLista.err) + '</span>';
+    else if (bkDriveLista){
+      var L = bkDriveLista.files, ult = L.slice(0, 6).map(function(x){ return bkEsc(x.name.replace(/^Backup di tutto - /, '').replace(/ - \d{2}[a-z]{3}\d{2} - rev\d+ - \d{2}\.\d{2}\.json$/, '').replace(/\.json$/, '')) + ' (' + bkData(x.createdTime).replace(' alle ', ', ') + ')'; });
+      info += '<span class="bk-info">Nella cartella «' + BK_DRIVE_CARTELLA + '»: ' + bkPl(L.length, 'file', 'file') + (ult.length ? '. Ultimi: ' + ult.join(' · ') : '') + '</span>';
+    }
+    return '<div class="bk-riga bk-prog"><span class="bk-nome">' + nome + info + '</span><button class="bk-scar" type="button" onclick="bkGuarda()">&#128260; Guarda nel Drive</button></div>';
+  }
+  function bkSez(t){ return '<div class="bk-sez">' + t + '</div>'; }
+  function bkDisegna(){
+    var velo = document.getElementById('bk-velo'); if (!velo || !velo.classList.contains('aperto')) return;
+    var V = bkVoci(), h = '', disp = 0, rA = bkCollegato('A'), rB = bkCollegato('B');
+    var riga = function(v){
+      if (bkPronta(v)){ disp++; return bkRiga(v.nome, v.r.info, '<button class="bk-scar" type="button" onclick="bkScarica(\'' + v.id + '\')">&#11015;&#65039; Scarica</button>'); }
+      if (v.r && v.r.err) return bkRiga(v.nome, '<span class="bk-ko">⚠️ non letto: ' + bkEsc(v.r.err) + '</span>');
+      var lA = (v.id === 'uso' ? rB && bkFb.B.lett : rA && bkFb.A.lett);
+      if (v.dove === 'c' && lA && lA.stato === 'leggo') return bkRiga(v.nome, '⏳ leggo dal cloud…');
+      return bkRiga(v.nome, v.vuoto);
+    };
+    h += bkSez('&#128187; Dati salvati in questo browser') + riga(V[0]);
+    h += bkSez('&#9729;&#65039; Dati salvati nel cloud (Firebase)') + bkProgRiga('A') + riga(V[1]) + riga(V[2]) + riga(V[3]) + riga(V[4]) + bkProgRiga('B') + riga(V[5]);
+    h += bkSez('&#128450;&#65039; Backup già nel Drive') + bkDriveRiga();
+    h += '<p class="bk-nota">Ogni file si rimette con «Ripristina» o «Importa» della sua app. Qui non si cambia niente.</p>';
+    if (disp > 1) h += '<p class="bk-nota">Con «Scarica tutti» il browser può chiedere il permesso di scaricare più file: rispondi «Consenti». «☁️ Backup nel Drive» carica gli stessi file nella cartella «Gestionale Spazio Ireos» del tuo Google Drive: ogni volta si aggiungono file nuovi, quelli vecchi restano.</p>';
+    var foc = document.activeElement && document.activeElement.id, val = {};
+    ['A','B'].forEach(function(p){ ['em','pw'].forEach(function(k){ var e = document.getElementById('bk-' + k + '-' + p); if (e) val[k + p] = e.value; }); });
     document.getElementById('bk-righe').innerHTML = h;
+    ['A','B'].forEach(function(p){ ['em','pw'].forEach(function(k){ var e = document.getElementById('bk-' + k + '-' + p); if (e && val[k + p] != null) e.value = val[k + p]; }); });
+    if (foc){ var e = document.getElementById(foc); if (e && e.focus) e.focus(); }
     document.getElementById('bk-tutti').style.display = disp > 1 ? '' : 'none';
     document.getElementById('bk-drive').style.display = disp ? '' : 'none';
+  }
+  function bkApri(){
     document.getElementById('bk-esito').innerHTML = '';
     document.getElementById('bk-velo').classList.add('aperto');
+    bkFbInit(); bkLeggiProg('A'); bkLeggiProg('B');
+    bkDisegna();
   }
   function bkChiudi(){ document.getElementById('bk-velo').classList.remove('aperto'); }
   /* ===== rev 15 (20/12/2026, Christian: «Entrambi», cioè pulsante che carica i backup nel Drive + controllo del lunedì) =====
      «☁️ Backup nel Drive»: accesso Google col permesso drive.file (lo stesso client di Collaboratori, quindi vede la stessa cartella
      «Gestionale Spazio Ireos» creata dal backup su Drive di Collaboratori, e la crea se non c'è). Carica un file NUOVO per app (gli
      stessi file di «Scarica tutti», stesso nome), mai sovrascrive. Dopo ogni caricamento controlla che la dimensione nel Drive sia
-     quella del file; se un file non arriva lo dice e non dice «fatto». Non scrive niente nelle app. */
+     quella del file; se un file non arriva lo dice e non dice «fatto». Non scrive niente nelle app.
+     rev 18: carica anche i file del cloud; a giro riuscito ricorda la data (BK_LS_DRIVE, fuori dai dati); «🔄 Guarda nel Drive» elenca la cartella. */
   var BK_DRIVE_CLIENT = '703306709757-thc8e8oacrnbqlpmi1ood986dsv6umpl.apps.googleusercontent.com';
   var BK_DRIVE_CARTELLA = 'Gestionale Spazio Ireos';
   var bkTok = null, bkInCorso = false;
@@ -420,29 +609,48 @@
       .then(function(f){ if (!f || !f.id) throw new Error('nessun file creato'); if (f.size != null && +f.size !== byte) throw new Error('arrivati ' + f.size + ' byte su ' + byte); cb(null, f); })
       .catch(function(e){ cb((e && e.message) || 'non caricato'); });
   }
+  function bkGuarda(){
+    bkEsito('⏳ Accesso a Google…');
+    bkToken(function(tok, err){
+      if (!tok){ bkDriveLista = { err:'⚠️ Non riesco a guardare nel Drive: ' + err }; bkEsito(''); bkDisegna(); return; }
+      bkCartella(tok, function(cart, err2){
+        if (!cart){ bkDriveLista = { err:'⚠️ Non riesco a guardare nel Drive: ' + err2 }; bkEsito(''); bkDisegna(); return; }
+        fetch('https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent("'" + cart + "' in parents and trashed=false") + '&orderBy=createdTime%20desc&pageSize=200&fields=files(name,size,createdTime)', { headers:{ Authorization:'Bearer ' + tok } })
+          .then(function(r){ if (r.status === 401){ bkTok = null; throw new Error('sessione Google scaduta: premi di nuovo'); } if (!r.ok) throw new Error('Google Drive ha risposto ' + r.status); return r.json(); })
+          .then(function(d){
+            var L = (d && d.files) || []; bkDriveLista = { files:L };
+            for (var i = 0; i < L.length; i++) if (/^Backup di tutto - /.test(L[i].name)){ var mio = bkLeggi(BK_LS_DRIVE); if (!mio || new Date(L[i].createdTime) > new Date(mio)) { try { localStorage.setItem(BK_LS_DRIVE, L[i].createdTime); } catch(e){} } break; }
+            bkEsito(''); bkDisegna();
+          }).catch(function(e){ bkDriveLista = { err:'⚠️ Non riesco a guardare nel Drive: ' + ((e && e.message) || e) }; bkEsito(''); bkDisegna(); });
+      });
+    });
+  }
   function bkDrive(){
     if (bkInCorso) return;
-    var lista = [];
-    for (var i = 0; i < BK_APP.length; i++){ var r = null; try { r = BK_APP[i].costruisci(); } catch(e){ r = null; } if (r) lista.push({ a:BK_APP[i], r:r }); }
-    if (!lista.length){ bkEsito('<span class="ko">Non c’è niente da caricare: in questo browser non ci sono dati delle app.</span>'); return; }
+    var lista = bkVoci().filter(bkPronta);
+    if (!lista.length){ bkEsito('<span class="ko">Non c’è niente da caricare: nessun dato pronto.</span>'); return; }
     bkInCorso = true; var bt = document.getElementById('bk-drive'); bt.disabled = true;
     bkEsito('⏳ Accesso a Google…');
-    var fine = function(h){ bkInCorso = false; bt.disabled = false; bkEsito(h); };
+    var fine = function(h){ bkInCorso = false; bt.disabled = false; bkEsito(h); bkDisegna(); };
     bkToken(function(tok, err){
       if (!tok){ fine('<span class="ko">⚠️ Backup NON caricato nel Drive: ' + err + '</span>'); return; }
       bkEsito('⏳ Cerco la cartella «' + BK_DRIVE_CARTELLA + '»…');
       bkCartella(tok, function(cart, err2){
         if (!cart){ fine('<span class="ko">⚠️ Backup NON caricato nel Drive: ' + err2 + '</span>'); return; }
-        var fatti = [], falliti = [], k = 0;
+        var fatti = [], falliti = [], k = 0, giro = {};
         (function prossimo(){
           if (k >= lista.length){
             var h = '';
             if (fatti.length) h += '<span class="ok">✅ Caricati nel Drive, cartella «' + BK_DRIVE_CARTELLA + '»: ' + fatti.join(' · ') + '</span>';
             if (falliti.length) h += (h ? '<br>' : '') + '<span class="ko">⚠️ NON caricati: ' + falliti.join(' · ') + '. Riprova, oppure usa «Scarica tutti».</span>';
+            if (fatti.length && !falliti.length){ try { localStorage.setItem(BK_LS_DRIVE, new Date().toISOString()); } catch(e){} bkDriveLista = null; }
             fine(h); return;
           }
-          var x = lista[k++]; bkEsito('⏳ Carico ' + x.a.nome + ' (' + k + ' di ' + lista.length + ')…');
-          bkCarica(tok, cart, bkNomeFile(x.a.file), JSON.stringify(x.r.dati, null, 1), function(e){ if (e) falliti.push(x.a.nome + ' (' + e + ')'); else fatti.push(x.a.nome); prossimo(); });
+          var x = lista[k++];
+          bkPrepara(x, giro).then(function(d){
+            bkEsito('⏳ Carico ' + x.nome + ' (' + k + ' di ' + lista.length + ')…');
+            bkCarica(tok, cart, bkNomeFile(x.file), JSON.stringify(d, null, 1), function(e){ if (e) falliti.push(x.nome + ' (' + e + ')'); else fatti.push(x.nome); prossimo(); });
+          }, function(e){ falliti.push(x.nome + ' (' + ((e && e.message) || e) + ')'); prossimo(); });
         })();
       });
     });

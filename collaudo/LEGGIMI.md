@@ -450,3 +450,18 @@ Nella stessa rev 17 (Christian: «Anagrafiche all'inizio») il pulsante Anagrafi
 | `int-rev15.cjs` | 19/0 |
 | `int-rev16.cjs` (P06: revisione 16 o successiva) | 17/0 |
 | `interconnessioni/ic-01-b5-integrata.cjs` (B5-01: sezione iniziale Dipendenti) | 12/0 |
+
+## 23/12/2026: pagina integrata rev 18 (backup di tutto il gestionale)
+
+Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il modello Word di Titolari e l'ultimo backup nel Drive (finto Drive). Prima: `bash collaudo/comune/prepara-comune.sh 8340`; la rev 17 in `.banco/integrata17/` (da `git show <commit della rev 17>:integrata/index.html` con `localizza.py --integrata`). Con `FOTO=<percorso>` `int-rev18` salva anche le immagini a 1280 e 390px.
+
+| script | esito |
+|---|---|
+| `int-rev18.cjs` (nuovo) | 37/0 |
+| `int-a01-integrata.cjs` | 22/0 |
+| `int-rev11.cjs` (I03, I13 e i download cercano le righe per nome: attese aggiornate) | 17/0 |
+| `int-rev14.cjs` (I02 senza «Collega» e «Guarda nel Drive») | 12/0 |
+| `int-rev15.cjs` (D02, D05, D10: pulsanti nuovi e ordine dei file) | 19/0 |
+| `int-rev16.cjs` | 17/0 |
+| `int-rev17.cjs` (N05: targhetta 17 o successiva) | 10/0 |
+| `interconnessioni/ic-01-b5-integrata.cjs` | 12/0 |
