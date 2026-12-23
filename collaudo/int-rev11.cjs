@@ -41,10 +41,11 @@ const SEME = { spazioireos_opoc: JSON.stringify(OPS), spazioireos_opoc_pin: '123
   await page.click('#btn-backup'); await page.waitForTimeout(200);
   const righe = await page.$$eval('#bk-righe .bk-riga', rr => rr.map(r => r.innerText.replace(/\s+/g, ' ').trim()));
   c('I03', 'Riquadro: tre app con i loro numeri, più la riga di Fogli ore e Anagrafiche', 'Collaboratori 2 schede · Rendicontazione 1 lavoro · Dipendenti 1 dipendente', righe.join(' | '),
-    /Collaboratori 2 schede/.test(righe[0]) && /Rendicontazione progetti 1 lavoro /.test(righe[1]) && /Dipendenti 1 dipendente /.test(righe[2]) && /Fogli ore e Anagrafiche/.test(righe[3]));
+    /* rev 18: righe in tre parti (browser, cloud, Drive); senza collegamento al cloud Rendicontazione e Dipendenti restano la copia del browser */
+    righe.some(r => /^Collaboratori 2 schede/.test(r)) && righe.some(r => /^Rendicontazione progetti copia di questo browser \(1 lavoro\)/.test(r)) && righe.some(r => /^Dipendenti copia di questo browser \(1 dipendente/.test(r)) && righe.some(r => /^Fogli ore collega il progetto/.test(r)));
   const files = {};
-  for (const [i, k] of [[0, 'col'], [1, 'uso'], [2, 'dip']]) {
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#bk-righe .bk-riga').nth(i).locator('button').click()]);
+  for (const [i, k] of [['Collaboratori', 'col'], ['Rendicontazione progetti', 'uso'], ['Dipendenti', 'dip']]) {   // rev 18: la riga si cerca per nome
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#bk-righe .bk-riga').filter({ has: page.locator('.bk-nome', { hasText: new RegExp('^' + i) }) }).first().locator('button').click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); files[k] = { nome: dl.suggestedFilename(), dati: JSON.parse(fs.readFileSync(p, 'utf8')) };
   }
   const reNome = /^Backup di tutto - (Collaboratori|Rendicontazione progetti|Dipendenti) - \d{2}(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\d{2} - rev1[1-9] - \d{2}\.\d{2}\.json$/;
@@ -96,7 +97,7 @@ const SEME = { spazioireos_opoc: JSON.stringify(OPS), spazioireos_opoc_pin: '123
   await v.page.click('#btn-backup'); await v.page.waitForTimeout(200);
   const vr = await v.page.$$eval('#bk-righe .bk-riga', rr => rr.map(r => r.innerText.replace(/\s+/g, ' ')));
   c('I13', 'Browser senza dati: «nessun dato salvato in questo browser», nessun pulsante Scarica, niente «Scarica tutti»', '3 righe senza dati',
-    vr.join(' | '), vr.slice(0, 3).every(r => /nessun dato salvato/.test(r)) && (await v.page.locator('#bk-righe button').count()) === 0 && !(await v.page.isVisible('#bk-tutti')));
+    vr.join(' | '), ['Collaboratori', 'Dipendenti', 'Rendicontazione progetti'].every(n => vr.some(r => r.indexOf(n + ' nessun dato') === 0)) && (await v.page.locator('#bk-righe button', { hasText: 'Scarica' }).count()) === 0 && !(await v.page.isVisible('#bk-tutti')));   // rev 18: restano «🔑 Collega» e «🔄 Guarda nel Drive»
   await v.ctx.close();
   // 390px
   const t = await ctxCon(SEME, 390);

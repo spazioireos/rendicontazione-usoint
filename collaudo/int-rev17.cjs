@@ -25,7 +25,7 @@ let ok = 0, ko = 0; const c = (id, d, eff, cond) => { cond ? ok++ : ko++; consol
       c('N06', 'rev 17: Anagrafiche in testa, poi Dipendenti, Collaboratori, Titolari, Fogli ore (TS), Rendicontazione (Christian: «Anagrafiche all\'inizio»)', ord.join(','), JSON.stringify(ord) === JSON.stringify(['btn-anagrafiche', 'btn-dipendenti', 'btn-collaboratori', 'btn-titolari', 'btn-fogliore', 'btn-rendicontazione']));
       await p.click('#btn-anagrafiche'); await p.waitForTimeout(1200); const s4 = await stato(p);
       c('N07', 'Anagrafiche apre ancora la sua app', s4.att + ' · ' + s4.src.slice(0, 30), s4.att === 'btn-anagrafiche' && /\/anag\//.test(s4.src));
-      c('N05', 'targhetta rev 17', await p.textContent('.rev'), /^rev 17 · 20dic26$/.test((await p.textContent('.rev')).trim()));
+      c('N05', 'targhetta rev 17', await p.textContent('.rev'), /^rev 1[7-9] · \d{2}[a-z]{3}\d{2}$/.test((await p.textContent('.rev')).trim()));
     }
     await ctx.close();
   }
