@@ -131,7 +131,7 @@ Non esiste un server: le app sono pagine statiche che leggono Firebase direttame
 Il 23/12/2026 è stato fatto l'audit generale con il progetto di evoluzione (contabilità, prima nota e fattura elettronica **escluse**
 per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 1. documentazione aggiornata (questo riepilogo);
-2. regole di sicurezza: versionare e provare quelle di USOINT, controllare l'e-mail verificata dell'amministratore; — **23/12/2026**: regole di USOINT copiate in `regole-firestore/` di questo repository (sicure per i dati: ogni account vede solo i suoi); mail di spazioireos@gmail.com confermata da Christian; pronte e provate sull'emulatore, **non pubblicate**, le `regole-23dic26.rules` di Fogli ore (l'amministrazione chiede anche la mail confermata e il codice dell'account);
+2. regole di sicurezza: versionare e provare quelle di USOINT, controllare l'e-mail verificata dell'amministratore; — **23/12/2026**: regole di USOINT copiate in `regole-firestore/` di questo repository (sicure per i dati: ogni account vede solo i suoi); mail di spazioireos@gmail.com confermata da Christian; **pubblicate da Christian il 23/12/2026** («ok legge»), dopo la prova sull'emulatore, le `regole-23dic26.rules` di Fogli ore (l'amministrazione chiede anche la mail confermata e il codice dell'account);
 3. libreria comune alle app;
 4. backup completo anche dei dati Firebase, compreso il modello Word di Titolari;
 5. elenco dei backup presenti nel Drive.
