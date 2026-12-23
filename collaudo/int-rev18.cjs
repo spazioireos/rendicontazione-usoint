@@ -60,7 +60,7 @@ async function collegaDrive(ctx, D) {
 
   // 1) amministratore collegato in A, B non collegato
   let { ctx, page, D } = await apri('integrata');
-  c('R01', 'titolo e targhetta', (await page.textContent('.bk-box h2')) + ' · ' + await page.textContent('.rev'), /Backup di tutto il gestionale/.test(await page.textContent('.bk-box h2')) && /^rev 18 · 23dic26$/.test(await page.textContent('.rev')));
+  c('R01', 'titolo e targhetta', (await page.textContent('#bk-velo .bk-box h2')) + ' · ' + await page.textContent('.rev'), /Backup di tutto il gestionale/.test(await page.textContent('#bk-velo .bk-box h2')) && /^rev (18|19|[2-9]\d) · \d{2}[a-z]{3}\d{2}$/.test(await page.textContent('.rev'))); /* rev 19: riquadro del backup per id, revisione 18 o successiva (attesa aggiornata, non aggirata) */
   const sez = await page.$$eval('.bk-sez', xs => xs.map(x => x.textContent));
   c('R02', 'tre parti: browser, cloud, Drive', sez.join(' | '), sez.length === 3 && /browser/.test(sez[0]) && /cloud/.test(sez[1]) && /Drive/.test(sez[2]));
   c('R03', 'progetto A collegato come amministratore', await riga(page, 'Progetto Fogli ore · Dipendenti · Anagrafiche · Titolari'), /collegato come amministratore/.test(await riga(page, 'Progetto Fogli ore · Dipendenti · Anagrafiche · Titolari')));
@@ -72,7 +72,7 @@ async function collegaDrive(ctx, D) {
   c('R09', 'Rendicontazione: copia del browser finché B non è collegato', await riga(page, 'Rendicontazione progetti'), /copia di questo browser \(1 lavoro\)/.test(await riga(page, 'Rendicontazione progetti')));
   // file uno per uno, controllati con la funzione di controllo dell'app di origine
   const fo = await scarica(page, 'fo'), dip = await scarica(page, 'dip'), ana = await scarica(page, 'ana'); page._dlg = []; const tp = await scarica(page, 'tp');
-  c('R10', 'nomi dei file', [fo.nome, dip.nome, ana.nome, tp.nome].join(' | '), [fo, dip, ana, tp].every(x => /^Backup di tutto - (Fogli ore|Dipendenti|Anagrafiche|Titolari P\.IVA) - \d{2}[a-z]{3}\d{2} - rev18 - \d{2}\.\d{2}\.json$/.test(x.nome)));
+  c('R10', 'nomi dei file', [fo.nome, dip.nome, ana.nome, tp.nome].join(' | '), [fo, dip, ana, tp].every(x => /^Backup di tutto - (Fogli ore|Dipendenti|Anagrafiche|Titolari P\.IVA) - \d{2}[a-z]{3}\d{2} - rev(18|19|[2-9]\d) - \d{2}\.\d{2}\.json$/.test(x.nome)));
   c('R11', 'Fogli ore: sei collection con i documenti seminati, data in {seconds,nanoseconds}', JSON.stringify(fo.o).slice(0, 200),
     fo.o.__app === 'Fogli ore' && fo.o.__schema === 1 && fo.o.users.length === 2 && fo.o.timesheets.length === 1 && fo.o.lightsheets.length === 1 && fo.o.svccaps.length === 1 && fo.o.caps.length === 1 && fo.o.locks.length === 1
     && fo.o.timesheets[0].id === 'W0000001__2026_11_0' && JSON.stringify(Object.keys(fo.o.users.find(u => u.id === 'W0000001').creato).sort()) === '["nanoseconds","seconds"]');
@@ -109,7 +109,7 @@ async function collegaDrive(ctx, D) {
   c('R24', '«Scarica tutti»: sei file', nd + ' · dom ' + page._dlg.length, nd === 6 && page._dlg.length === 1);
   c('R25', 'niente scritto in nessun database', await scritture(page), await scritture(page) === 0);
   c('R26', 'i dati delle app nel browser non cambiano', '', await page.evaluate(ls => Object.keys(ls).every(k => localStorage.getItem(k) === ls[k]), LS));
-  const colori = await page.$$eval('.bk-box button', bs => bs.map(x => x.getAttribute('data-col')));
+  const colori = await page.$$eval('#bk-velo .bk-box button', bs => bs.map(x => x.getAttribute('data-col'))); /* rev 19: solo il riquadro del backup */
   c('R27', 'pulsanti del riquadro tortora (data-col=alt)', colori.join(','), colori.every(x => x === 'alt'));
   if (process.env.FOTO) await page.screenshot({ path: process.env.FOTO + '-1280.png', fullPage: true });
   c('R28', '0 errori di pagina', page._err.join(' | '), page._err.length === 0); await ctx.close();

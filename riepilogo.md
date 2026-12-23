@@ -138,6 +138,8 @@ per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 
 ✅ **Fase 0 completata il 23/12/2026.**
 
+**Fase 1** (Christian, 23/12/2026: «Sì, avvia la Fase 1 con l'anteprima»): P10 elenco degli errori → pagina integrata rev 19 («🩺 Errori», sul ramo, anteprima approvata con «Nu\*»).
+
 Poi, se approvate: Fase 1 (incarichi P.IVA in Anagrafiche, avvisi unici in Collaboratori, ore dei collaboratori in USOINT, legame
 persona ↔ account di Fogli ore, raccolta degli errori), Fase 2 (registro delle modifiche), Fase 3 (centro di controllo: scadenziario,
 ricerca, controlli incrociati), Fase 4 (archivio documentale e fascicolo), Fase 5 (cruscotto e previsioni).
@@ -149,7 +151,7 @@ titolari P.IVA compilano Fogli ore; dove mettere il centro di controllo; se le s
 
 ## 9. Prompt di ripartenza (per una chat nuova)
 
-> Gestionale integrato Spazio Ireos, organizzazione GitHub `spazioireos`, tutto su GitHub Pages. App: pagina integrata (rev 18),
+> Gestionale integrato Spazio Ireos, organizzazione GitHub `spazioireos`, tutto su GitHub Pages. App: pagina integrata (rev 18; rev 19 sul ramo),
 > Anagrafiche (rev 14), Dipendenti (ver251), Collaboratori (rev 41), Titolari P.IVA (rev 12), Fogli ore (rev 48), USOINT (ver190).
 > Leggi prima `riepilogo.md` e `master.md` nel repository `rendicontazione-usoint`, poi il `CLAUDE.md` dell'app su cui lavori.
 > Rispetta le regole e le decisioni dei §4-6 di `riepilogo.md`: non riproporre ciò che è respinto, non duplicare ciò che esiste.

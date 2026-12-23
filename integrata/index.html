@@ -187,6 +187,26 @@
   .bk-form{ display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; padding:0 0 8px; }
   .bk-form label{ display:flex; flex-direction:column; font-size:13px; font-weight:700; color:#475569; flex:1 1 180px; }
   .bk-form input{ font:inherit; font-size:15px; min-height:36px; padding:4px 8px; border:2px solid #f59e0b; background:#fffde7; border-radius:6px; }
+  /* ---- rev 19 (23/12/2026, Fase 1, P10): «🩺 Errori» — elenco degli errori raccolti dalle app in QUESTO browser (sola lettura) ---- */
+  .rev-az{ display:flex; gap:4px; }
+  .rev-az .bk-mini{ flex:1 1 auto; }
+  #btn-errori{ flex:0 0 auto; padding:1px 5px; position:relative; }
+  #btn-errori .er-num{ position:absolute; top:-7px; right:-7px; margin:0; }   /* il numero sta sull'angolo: il pulsante non si allarga */
+  @media (max-width:1300px){ .rev-az{ gap:3px; } .rev-az .bk-mini{ padding:1px 5px; } }
+  .er-parola{ display:none; }   /* sul computer solo 🩺 (e il numero): la barra resta larga come prima; sul telefono «🩺 Errori» */
+  .er-num{ display:inline-block; min-width:18px; margin-left:4px; padding:0 5px; border-radius:9px; background:#b91c1c; color:#fff; font-size:12.5px; line-height:17px; }
+  .er-num:empty{ display:none; }
+  .er-app{ display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; border-top:1px solid #e5e7eb; padding:6px 0; font-size:14px; }
+  .er-app b{ flex:0 0 190px; }
+  .er-app .er-zero{ color:#15803d; font-weight:700; }
+  .er-app .er-no{ color:#64748b; }
+  .er-app .er-si{ color:#b91c1c; font-weight:800; }
+  .er-tab{ width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px; }
+  .er-tab th{ text-align:left; background:#f1f5f9; color:#334155; padding:4px 6px; border-bottom:2px solid #cbd5e1; font-size:13px; }
+  .er-tab td{ padding:4px 6px; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+  .er-tab td.er-msg{ word-break:break-word; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .er-vuoto{ color:#15803d; font-weight:800; margin:8px 0; }
+  @media (max-width:640px){ .rev-az .bk-mini{ min-height:40px; } .er-parola{ display:inline; } #btn-errori{ padding:4px 12px; } #btn-errori .er-num{ position:static; margin-left:4px; } .er-tab thead{ display:none; } .er-tab tr{ display:block; border-bottom:1px solid #e5e7eb; padding:4px 0; } .er-tab td{ display:inline; border:0; padding:0 6px 0 0; } .er-tab td:first-child{ font-weight:700; } .er-tab td.er-msg{ display:block; padding-top:2px; } .er-app b{ flex-basis:100%; } }
   /* ---- fine aggiunta rev 11 ---- */
 
 </style>
@@ -199,8 +219,11 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 18 · 23dic26</span>
-      <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup di tutto il gestionale: dati del browser e del cloud">&#128230; Backup</button>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 19 · 23dic26</span>
+      <div class="rev-az">
+        <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup di tutto il gestionale: dati del browser e del cloud">&#128230; Backup</button>
+        <button class="bk-mini" id="btn-errori" type="button" onclick="erApri()" title="Errori che le app hanno incontrato in questo browser">&#129658;<span class="er-parola"> Errori</span><span class="er-num" id="er-num"></span></button>
+      </div>
     </div>
     <nav class="pulsanti">
       <!-- rev 17 (20/12/2026, Christian: «Anagrafiche all'inizio») -->
@@ -224,6 +247,21 @@
       </button>
     </nav>
   </header>
+
+  <div class="bk-velo" id="er-velo" onclick="if(event.target===this)erChiudi()">
+    <div class="bk-box" role="dialog" aria-label="Errori">
+      <h2>&#129658; Errori raccolti in questo browser</h2>
+      <p class="bk-nota">Qui si vedono gli errori che le app hanno incontrato su questo computer: una pagina che si blocca, un salvataggio non riuscito. Non ci sono nomi né dati delle persone. Se qualcosa non va, premi «📋 Copia per Claude» e incolla il testo in chat.</p>
+      <div id="er-app"></div>
+      <div id="er-lista"></div>
+      <div id="er-esito" class="bk-esito" aria-live="polite"></div>
+      <div class="bk-azioni">
+        <button class="bk-scar" id="er-copia" type="button" onclick="erCopia()">&#128203; Copia per Claude</button>
+        <button class="bk-scar" id="er-svuota" type="button" onclick="erSvuota()">&#128465;&#65039; Svuota l'elenco</button>
+        <button class="bk-scar" type="button" onclick="erChiudi()">&#8617;&#65039; Chiudi</button>
+      </div>
+    </div>
+  </div>
 
   <div class="bk-velo" id="bk-velo" onclick="if(event.target===this)bkChiudi()">
     <div class="bk-box" role="dialog" aria-label="Backup">
@@ -326,7 +364,7 @@
      rimette col «Ripristina»/«Importa» di quell'app: nessun sistema di ripristino nuovo. Titolari comprende il modello Word (oggi solo nel
      browser) e, se si sceglie, i documenti firmati. In fondo, l'ultimo backup nel Drive e l'elenco dei file nella cartella. Non scrive niente
      né nelle app né nel database (non si esce mai: nessun signOut). */
-  var BK_REV = 'rev18';
+  var BK_REV = 'rev19';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
@@ -655,7 +693,66 @@
       });
     });
   }
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') bkChiudi(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { bkChiudi(); erChiudi(); } });
+
+  /* ---- rev 19 (23/12/2026, Fase 1, P10): «🩺 Errori». Legge in SOLA LETTURA il registro comune «spazioireos_errori» (libreria comune v1,
+     scritto dalle app che la usano) e quello di Fogli ore «fo_errlog» (salvataggi non riusciti, solo ora e se il mese era chiuso).
+     «Svuota l'elenco» toglie solo il registro comune, con conferma: quello di Fogli ore resta all'app. Niente cloud. ---- */
+  var ER_APP = [ ['Anagrafiche','r'], ['Dipendenti','n'], ['Collaboratori','n'], ['Titolari P.IVA','n'], ['Fogli ore (TS)','f'], ['Rendicontazione progetti','n'] ];
+  var ER_TIPO = { pagina:'pagina bloccata', promessa:'operazione non finita', database:'database', salvataggio:'salvataggio non riuscito' };
+  function erComune(){ var a = bkJSON('spazioireos_errori'); return Array.isArray(a) ? a : []; }
+  function erFo(){ var a = bkJSON('fo_errlog'); return Array.isArray(a) ? a : []; }
+  function erTutti(){
+    var r = erComune().map(function(x){ return { t:x.quando, app:x.app || '?', rev:x.rev || '', tipo:ER_TIPO[x.tipo] || x.tipo || '', msg:x.msg || '' }; });
+    erFo().forEach(function(x){ r.push({ t:x.t, app:'Fogli ore (TS)', rev:'', tipo:'salvataggio non riuscito', msg:x.perm ? 'rifiutato dal database: mese chiuso o bloccato' : 'non arrivato al database (linea o permessi)' }); });
+    r.sort(function(a, b){ return String(b.t) < String(a.t) ? -1 : String(b.t) > String(a.t) ? 1 : 0; });
+    return r;
+  }
+  function erRecenti(){ var lim = Date.now() - 7*864e5; return erTutti().filter(function(x){ var d = new Date(x.t).getTime(); return !isNaN(d) && d >= lim; }).length; }
+  function erBadge(){ var n = erRecenti(), el = document.getElementById('er-num'); if (el) el.textContent = n ? String(n) : ''; var b = document.getElementById('btn-errori'); if (b) b.title = n ? n + (n === 1 ? ' errore' : ' errori') + ' negli ultimi 7 giorni in questo browser' : 'Errori che le app hanno incontrato in questo browser'; }
+  function erDisegna(){
+    var tutti = erTutti(), h = '';
+    ER_APP.forEach(function(a){
+      var n = tutti.filter(function(x){ return x.app === a[0] || (a[0] === 'Fogli ore (TS)' && x.app === 'Fogli ore'); }), st;
+      if (a[1] === 'n') st = '<span class="er-no">non raccoglie ancora gli errori</span>';
+      else if (!n.length) st = '<span class="er-zero">✔ nessun errore</span>';
+      else st = '<span class="er-si">' + bkPl(n.length, 'errore', 'errori') + '</span> · l’ultimo il ' + bkEsc(bkData(n[0].t));
+      if (a[1] === 'f') st += ' <span class="er-no">(solo i salvataggi non riusciti)</span>';
+      h += '<div class="er-app"><b>' + bkEsc(a[0]) + '</b><span>' + st + '</span></div>';
+    });
+    document.getElementById('er-app').innerHTML = h;
+    var l = '';
+    if (!tutti.length) l = '<p class="er-vuoto">✔ Nessun errore raccolto in questo browser.</p>';
+    else {
+      l = '<table class="er-tab"><thead><tr><th>Quando</th><th>App</th><th>Che cosa</th><th>Messaggio</th></tr></thead><tbody>';
+      tutti.slice(0, 30).forEach(function(x){ l += '<tr><td>' + bkEsc(bkData(x.t)) + '</td><td>' + bkEsc(x.app + (x.rev ? ' · ' + x.rev : '')) + '</td><td>' + bkEsc(x.tipo) + '</td><td class="er-msg">' + bkEsc(x.msg) + '</td></tr>'; });
+      l += '</tbody></table>' + (tutti.length > 30 ? '<p class="bk-nota">Sono mostrati gli ultimi 30 su ' + tutti.length + '.</p>' : '');
+    }
+    document.getElementById('er-lista').innerHTML = l;
+    document.getElementById('er-copia').disabled = !tutti.length;
+    document.getElementById('er-svuota').disabled = !erComune().length;
+    erBadge();
+  }
+  function erApri(){ document.getElementById('er-esito').innerHTML = ''; erDisegna(); document.getElementById('er-velo').classList.add('aperto'); }
+  function erChiudi(){ var v = document.getElementById('er-velo'); if (v) v.classList.remove('aperto'); }
+  function erTesto(){
+    return 'Errori del gestionale Spazio Ireos in questo browser (pagina integrata rev 19, ' + bkData(new Date().toISOString()) + ')\n' +
+      erTutti().map(function(x){ return '- ' + bkData(x.t) + ' · ' + x.app + (x.rev ? ' ' + x.rev : '') + ' · ' + x.tipo + ' · ' + x.msg; }).join('\n');
+  }
+  function erCopia(){
+    var t = erTesto(), es = document.getElementById('er-esito');
+    function ok(){ es.innerHTML = '<span class="ok">✔ Copiato: incollalo in chat.</span>'; }
+    function ko(){ es.innerHTML = '<span class="ko">Non riesco a copiare da solo: seleziona il testo qui sotto e copialo.</span><textarea readonly style="width:100%;min-height:120px;font-size:13px">' + bkEsc(t) + '</textarea>'; }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ko); else ko(); } catch(e){ ko(); }
+  }
+  function erSvuota(){
+    var n = erComune().length; if (!n) return;
+    if (!confirm('Svuotare l’elenco degli errori di questo browser (' + bkPl(n, 'riga', 'righe') + ')?\nServe solo a ripartire da zero dopo che un problema è stato risolto: i dati delle app non cambiano. Gli errori di Fogli ore restano: li tiene Fogli ore.')) return;
+    try { localStorage.removeItem('spazioireos_errori'); } catch(e){}
+    erDisegna(); document.getElementById('er-esito').innerHTML = '<span class="ok">✔ Elenco svuotato.</span>';
+  }
+  erBadge();
+  window.addEventListener('storage', function(e){ if (!e.key || e.key === 'spazioireos_errori' || e.key === 'fo_errlog') { erBadge(); if (document.getElementById('er-velo').classList.contains('aperto')) erDisegna(); } });
 </script>
 <script>
 /* rev 14 (19/12/2026, Christian: colori dei pulsanti uguali in tutte le app — Excel verde RAL 6037, Word blu RAL 5005, Elimina rosso #960018,

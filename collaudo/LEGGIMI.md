@@ -469,3 +469,7 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 ## Libreria comune v1 (23/12/2026)
 
 `node collaudo/comune-v1.cjs` (senza browser): confronto dei nomi contro Dipendenti, Collaboratori e USOINT (casi a mano e 20.000 casuali), registro degli errori, collegamenti, ES5. **25/0.**
+
+## Pagina integrata rev 19 (23/12/2026)
+
+`int-rev19.cjs` **20/0** («🩺 Errori», confronto con la rev 18 in `/int18/`). ⚠️ Il banco va rifatto con `prepara-comune.sh` (non solo con `localizza.py`): altrimenti i pulsanti della pagina integrata aprono le app pubblicate.

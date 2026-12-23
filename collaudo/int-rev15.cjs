@@ -38,7 +38,7 @@ async function collegaDrive(ctx, D, conGoogle) {
     const page = await ctx.newPage(); page._err = []; page.on('pageerror', e => page._err.push(e.message)); page.on('dialog', d => d.accept());
     await page.goto(BASE + '/' + cart + '/index.html'); await page.waitForTimeout(1000); await page.click('#btn-backup'); await page.waitForTimeout(300); return { ctx, page }; }
   const esito = async p => { await p.waitForFunction(() => { const t = document.getElementById('bk-esito').textContent; return t && t.indexOf('⏳') < 0; }, null, { timeout: 15000 }).catch(() => {}); return p.textContent('#bk-esito'); };
-  const testi = p => p.$$eval('.bk-box button', bs => bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()));
+  const testi = p => p.$$eval('#bk-velo .bk-box button', /* rev 19: solo il riquadro del backup */ bs => bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()));
   // rev 14: niente pulsante
   const V = await apri('integrata14'); const t14 = await testi(V.page); await V.ctx.close();
   c('D00', 'la rev 14 non ha «Backup nel Drive»', t14.join(' | '), !t14.some(t => /Drive/.test(t)));

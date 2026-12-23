@@ -12,7 +12,7 @@ const senzaIcone = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B07\u21A9
     await ctx.addInitScript(s => { try { if (!localStorage.getItem('__s14')) { localStorage.setItem('__s14', '1'); for (const k in s) localStorage.setItem(k, s[k]); } } catch (e) {} }, SEME);
     const page = await ctx.newPage(); page._err = []; page.on('pageerror', e => page._err.push(e.message)); page.on('dialog', d => d.accept());
     await page.goto(BASE + '/' + cart + '/index.html'); await page.waitForTimeout(1200); return { ctx, page }; }
-  const el = p => p.$$eval('button', bs => bs.map(x => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), c: x.getAttribute('data-col') || '', bg: getComputedStyle(x).backgroundColor, fg: getComputedStyle(x).color, h: Math.round(x.getBoundingClientRect().height), id: x.id })));
+  const el = p => p.$$eval('button', bs => bs.filter(x => x.id !== 'btn-errori' && !x.closest('#er-velo')).map(x => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), c: x.getAttribute('data-col') || '', bg: getComputedStyle(x).backgroundColor, fg: getComputedStyle(x).color, h: Math.round(x.getBoundingClientRect().height), id: x.id })));
   const V = await apri('integrata13'); await V.page.click('#btn-backup'); await V.page.waitForTimeout(400); const e13 = await el(V.page);
   const bar13 = await V.page.evaluate(() => Math.round(document.querySelector('.barra').getBoundingClientRect().height));
   c('I00', 'la rev 13 non ha data-col', e13.length, e13.every(x => !x.c));
@@ -30,7 +30,7 @@ const senzaIcone = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B07\u21A9
   c('I06', 'barra alta come prima a 1280px e «📦 Backup» alto come prima', bar13 + '/' + bar14 + ' · ' + hb(e13) + '/' + hb(e14), bar13 === bar14 && hb(e13) === hb(e14));
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }).catch(() => null), page.locator('button', { hasText: /^⬇️ Scarica$/ }).first().click()]);
   c('I07', '«⬇️ Scarica» scarica ancora (nome con rev14)', dl && dl.suggestedFilename(), !!dl && /rev1[4-9]/.test(dl.suggestedFilename())); // dalla rev 15 il nome porta la revisione della pagina
-  await page.locator('button', { hasText: 'Chiudi' }).click(); await page.waitForTimeout(300);
+  await page.locator('#bk-velo button', { hasText: 'Chiudi' }).click(); /* rev 19: pulsante 🩺 e riquadro degli errori esclusi (attesa aggiornata, non aggirata) */ await page.waitForTimeout(300);
   const vis = await page.evaluate(() => { const r = document.getElementById('bk-righe'); return !!(r && r.offsetParent); });
   c('I08', '«↩️ Chiudi» chiude la finestra', vis, !vis);
   await page.click('#btn-anagrafiche'); await page.waitForTimeout(1500);
