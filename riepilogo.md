@@ -132,9 +132,11 @@ Il 23/12/2026 è stato fatto l'audit generale con il progetto di evoluzione (con
 per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 1. documentazione aggiornata (questo riepilogo);
 2. regole di sicurezza: versionare e provare quelle di USOINT, controllare l'e-mail verificata dell'amministratore; — **23/12/2026**: regole di USOINT copiate in `regole-firestore/` di questo repository (sicure per i dati: ogni account vede solo i suoi); mail di spazioireos@gmail.com confermata da Christian; **pubblicate da Christian il 23/12/2026** («ok legge»), dopo la prova sull'emulatore, le `regole-23dic26.rules` di Fogli ore (l'amministrazione chiede anche la mail confermata e il codice dell'account);
-3. libreria comune alle app; — **23/12/2026**: `comune/v1/gestionale.js` in questo repository (vedi `comune/LEGGIMI.md`): solo cose nuove (confronto dei nomi unico, raccolta degli errori nel browser, collegamenti `#persona=…`), nessuna funzione esistente spostata; prima app che la usa: Anagrafiche rev 14 (su `main` dal 23/12/2026);
-4. backup completo anche dei dati Firebase, compreso il modello Word di Titolari;
-5. elenco dei backup presenti nel Drive.
+3. libreria comune alle app; — **23/12/2026**: `comune/v1/gestionale.js` in questo repository (vedi `comune/LEGGIMI.md`): solo cose nuove (confronto dei nomi unico, raccolta degli errori nel browser, collegamenti `#persona=…`), nessuna funzione esistente spostata; prima app che la usa: Anagrafiche rev 14 (su `main` dal 23/12/2026, provata da Christian col Firebase vero: «Fatto»);
+4. backup completo anche dei dati Firebase, compreso il modello Word di Titolari; — **23/12/2026**: pagina integrata rev 18 («📦 Backup di tutto il gestionale»);
+5. elenco dei backup presenti nel Drive. — **23/12/2026**: pagina integrata rev 18 («🗂️ Backup già nel Drive»).
+
+✅ **Fase 0 completata il 23/12/2026.**
 
 Poi, se approvate: Fase 1 (incarichi P.IVA in Anagrafiche, avvisi unici in Collaboratori, ore dei collaboratori in USOINT, legame
 persona ↔ account di Fogli ore, raccolta degli errori), Fase 2 (registro delle modifiche), Fase 3 (centro di controllo: scadenziario,
@@ -147,8 +149,8 @@ titolari P.IVA compilano Fogli ore; dove mettere il centro di controllo; se le s
 
 ## 9. Prompt di ripartenza (per una chat nuova)
 
-> Gestionale integrato Spazio Ireos, organizzazione GitHub `spazioireos`, tutto su GitHub Pages. App: pagina integrata (rev 17),
-> Anagrafiche (rev 13), Dipendenti (ver251), Collaboratori (rev 41), Titolari P.IVA (rev 12), Fogli ore (rev 48), USOINT (ver190).
+> Gestionale integrato Spazio Ireos, organizzazione GitHub `spazioireos`, tutto su GitHub Pages. App: pagina integrata (rev 18),
+> Anagrafiche (rev 14), Dipendenti (ver251), Collaboratori (rev 41), Titolari P.IVA (rev 12), Fogli ore (rev 48), USOINT (ver190).
 > Leggi prima `riepilogo.md` e `master.md` nel repository `rendicontazione-usoint`, poi il `CLAUDE.md` dell'app su cui lavori.
 > Rispetta le regole e le decisioni dei §4-6 di `riepilogo.md`: non riproporre ciò che è respinto, non duplicare ciò che esiste.
-> Siamo nella Fase 0 del progetto di evoluzione (§8). Nulla osta di Christian prima di costruire; `main` solo su suo ordine.
+> La Fase 0 del progetto di evoluzione è finita (§8); la Fase 1 parte solo con l'approvazione di Christian. Libreria comune: `comune/v1/gestionale.js` (non si modifica, le novità vanno in `v2`). Nulla osta di Christian prima di costruire; `main` solo su suo ordine.
