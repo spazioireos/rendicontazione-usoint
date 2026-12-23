@@ -3138,7 +3138,7 @@ aperte sono nel §8 di `riepilogo.md`.
 
 **23/12/2026 — Fase 0, libreria comune (F1)**: `comune/v1/gestionale.js` (questo repository; regole e contenuto in `comune/LEGGIMI.md`), versione fissa (le correzioni vanno in `v2`), ES5, solo cose nuove: `GSI.nomi`, `GSI.errori` (registro `spazioireos_errori` nel browser), `GSI.collegamenti`. Prima app: **Anagrafiche rev 14** (su `main` dal 23/12/2026, «Nu\*»). Prove `collaudo/comune-v1.cjs` 25/0 e `anagrafiche/collaudo/fa-rev14.cjs` 13/0.
 
-**23/12/2026 — Fase 1, P10**: pagina integrata **rev 19** con «🩺 Errori» (elenco degli errori raccolti in questo browser: registro comune `spazioireos_errori` e `fo_errlog` di Fogli ore, sola lettura; «Copia per Claude», «Svuota l'elenco»). Prova `collaudo/int-rev19.cjs` 20/0. Sul ramo.
+**23/12/2026 — Fase 1, P10**: pagina integrata **rev 19** con «🩺 Errori» (elenco degli errori raccolti in questo browser: registro comune `spazioireos_errori` e `fo_errlog` di Fogli ore, sola lettura; «Copia per Claude», «Svuota l'elenco»). Prova `collaudo/int-rev19.cjs` 20/0. Su `main` dal 23/12/2026 («Porta»).
 
 **23/12/2026 — Fase 0, regole (F2)**: copia delle regole di USOINT in `regole-firestore/` di questo repository; mail di spazioireos@gmail.com confermata; in `spazioireos-foglio-ore/regole-firestore/` le `regole-23dic26.rules` (amministrazione = mail confermata e codice dell'account), provate sull'emulatore e **pubblicate da Christian in console il 23/12/2026** («ok legge»; dopo la pubblicazione serve uscire e rientrare una volta).
 
