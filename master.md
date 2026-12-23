@@ -2,7 +2,7 @@
 
 > Riepilogo generale del sistema. **Vive in questo repository** (`rendicontazione-usoint/master.md`)
 > e va aggiornato insieme al codice: vedi §9.
-> **Aggiornato: 2 novembre 2026** · Autore: Christian
+> **Aggiornato: 23 dicembre 2026** · Autore: Christian · Per lo **stato attuale in poche pagine** vedi [`riepilogo.md`](riepilogo.md): questo file è la storia completa, versione per versione.
 
 ---
 
@@ -14,7 +14,7 @@ così i dati non si inseriscono due volte.
 
 ---
 
-## 2. Le quattro app
+## 2. Le app
 
 Organizzazione GitHub: `spazioireos`. Base dei link: `https://spazioireos.github.io/<repo>/`
 
@@ -44,8 +44,8 @@ toccare): leggere quello prima di lavorarci.
 ## 3. L'APP INTEGRATA — attiva
 
 - **Link unico:** `https://spazioireos.github.io/rendicontazione-usoint/integrata/`
-- File `integrata/index.html` in questo repo. **Revisione: `rev 13 · 14dic26` su `main` dal 14/12/2026, «Porta la pagina integrata rev 13 su main» (il pulsante «🧾 Titolari P.IVA» apre `…/titolari-p.iva/`, il nome vero del repository); su `main` la `rev 12 · 14dic26` dal 14/12/2026, «Passa su main» (sesto pulsante «🧾 Titolari P.IVA», che puntava a `titolari-piva`); prima la `rev 11 · 11dic26` dall'11/12/2026, «Nu\*» (pulsante «📦 Backup», F2 dell'audit del 10/12); prima la `rev 10 · 04dic26`. La storia delle revisioni è nella tabella dei numeri qui sotto e nel `CLAUDE.md` di questo repo.** (Corretto l'11/12/2026, P1 dell'audit: qui c'era ancora «rev 8».)
-- **Cinque pulsanti** (dalla rev 9): 👥 Collaboratori · 🧑‍💼 Dipendenti · 📊 Rendicontazione progetti · 📋 Fogli ore · 🪪 Anagrafiche; dalla rev 11 anche «📦 Backup» sotto la targhetta.
+- File `integrata/index.html` in questo repo. **Revisione attuale: `rev 17 · 20dic26`, su `main` dal 20/12/2026** («Nu\*»): all'avvio si apre sempre Dipendenti. La storia delle revisioni è nella tabella dei numeri qui sotto e nel `CLAUDE.md` di questo repo. (Aggiornato il 23/12/2026: qui c'era ancora la rev 13.)
+- **Sei pulsanti** (dalla rev 17, in quest'ordine): 🪪 Anagrafiche · 🧑‍💼 Dipendenti · 👥 Collaboratori · 🧾 Titolari P.IVA · 📋 Fogli ore (TS) · 📊 Rendicontazione progetti; sotto la targhetta «📦 Backup» (rev 11) con «☁️ Backup nel Drive» (rev 15).
 - **Apre i LINK LIVE** delle app, non copie: quando si aggiorna una app, la pagina integrata
   mostra la versione nuova **da sola**. Non va MAI aggiornata per questo motivo.
 - 🔄 **Da rev 5 (05/11/2026) l'app arriva sempre fresca.** Prima l'indirizzo dentro la finestra
@@ -3127,36 +3127,18 @@ codici in `CODICI`/`CODE_SET`). Totale mese = `totOfRec(rec,y,m)`.
 
 ## 13. Prossimi passi
 
-1. **Provare USOINT** (ramo) → al "porta su main" diventa attiva.  ⚠️ *Superato: USOINT è su `main` e online da tempo. Prossimi passi veri: vedi il collaudo integrato del 03/12/2026 in `collaudo/LEGGIMI.md`.*
-2. Eventuale **login unico** su tutte le app (rimandato, §10).
-3. Eventuale verifica delle **regole di sicurezza Firestore** dell'app degli esterni.
+*(Riscritto il 23/12/2026: i punti di prima erano superati.)*
+
+Il 23/12/2026 è stato fatto l'**audit generale con il progetto di evoluzione** (file privato nel Drive «Dati collaudo Spazio Ireos»:
+«Audit e progetto evoluzione gestionale - 23dic26 - ver1 - 08.55.md»). Contabilità, prima nota e fattura elettronica sono **escluse**
+per scelta di Christian. Christian ha approvato l'avvio della **Fase 0**: documentazione (`riepilogo.md`), regole di sicurezza
+(versionare e provare quelle di USOINT, controllare l'e-mail verificata dell'amministratore), libreria comune, backup completo
+anche dei dati Firebase (compreso il modello Word di Titolari), elenco dei backup nel Drive. Le fasi successive e le decisioni
+aperte sono nel §8 di `riepilogo.md`.
 
 ---
 
 ## 14. Prompt di ripartenza (per una chat nuova senza accesso ai repository)
 
-> Gestionale integrato Spazio Ireos, org GitHub `spazioireos`, tutto su GitHub Pages. Quattro app:
-> **Collaboratori** = `ore-e-importi-collaboratori`; **Dipendenti** (Report Ore mensile) =
-> `ore-mensili-dipendenti`; **Rendicontazione USOINT** = `rendicontazione-usoint`; **Fogli ore**
-> (esterni) = `spazioireos-foglio-ore`. I nomi dei repo NON corrispondono in modo intuitivo al
-> contenuto: verificare il `<title>`. In ogni repo c'è un `CLAUDE.md` con le istruzioni di quella
-> app, e in `rendicontazione-usoint` c'è `master.md` (questo documento): leggerli prima di agire.
-> ATTIVO: pagina integrata `integrata/index.html` (link
-> `https://spazioireos.github.io/rendicontazione-usoint/integrata/`, rev 5) con quattro pulsanti che
-> aprono i LINK LIVE; nei Dipendenti la targhetta ORE MESE e l'avviso di confronto con Fogli ore;
-> numero di revisione visibile in tutte le app.
-> DA PROVARE sul ramo `claude/integrated-app-feasibility-8d1wg0`: in USOINT l'import automatico in
-> sola lettura delle ore lavorate dal database dei Dipendenti + la tabella compatta della scheda
-> operatore.
-> REGOLE: le modifiche le fa Claude sul repository; NON generare file da caricare a mano ("Add files
-> via upload" sovrascrive e cancella); Claude non è avvisato dei caricamenti di Christian, che deve
-> dirlo; si lavora su ramo di prova e si va su `main` solo al "porta su main"; ogni modifica
-> aggiorna numero di revisione, `CLAUDE.md` e `master.md`. Preferenze: rispondere in chat, non
-> narrare i passaggi, Nu* prima di costruire.
-> SICUREZZA: le regole Firestore del progetto degli esterni e la loro prova automatica stanno in
-> `regole-firestore/` del repo `spazioireos-foglio-ore`; due falle trovate e corrette il
-> 30/10/2026, da pubblicare in console (lo fa Christian, Claude non ha accesso).
-> COMANDO PERMANENTE del 30/10/2026: sta nel §10 di ogni `CLAUDE.md` (ruolo da ingegnere senior
-> responsabile di qualità e stabilità, modifiche circoscritte, caccia alle regressioni, sicurezza
-> e recuperabilità dei dati, nulla osta con anteprima, divieto di consegnare una versione non
-> verificata).
+*(Riscritto il 23/12/2026.)* Il prompt aggiornato è nel §9 di [`riepilogo.md`](riepilogo.md), con le regole di lavoro (§4-5),
+le decisioni da rispettare e quelle respinte (§6) e lo stato del progetto di evoluzione (§8).
