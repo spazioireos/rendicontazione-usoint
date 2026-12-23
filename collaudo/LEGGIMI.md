@@ -465,3 +465,7 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 | `int-rev16.cjs` | 17/0 |
 | `int-rev17.cjs` (N05: targhetta 17 o successiva) | 10/0 |
 | `interconnessioni/ic-01-b5-integrata.cjs` | 12/0 |
+
+## Libreria comune v1 (23/12/2026)
+
+`node collaudo/comune-v1.cjs` (senza browser): confronto dei nomi contro Dipendenti, Collaboratori e USOINT (casi a mano e 20.000 casuali), registro degli errori, collegamenti, ES5. **25/0.**

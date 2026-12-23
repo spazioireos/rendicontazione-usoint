@@ -21,7 +21,7 @@ Uso amministrativo di Christian; Fogli ore è usata anche dagli operatori estern
 | App | Repository | Versione attuale | Tecnologia | Dati | Accesso |
 |---|---|---|---|---|---|
 | **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 18 · 23dic26 | HTML + JS | nessuno proprio | nessuno |
-| **Anagrafiche** (fonte unica delle persone) | `anagrafiche` | rev 13 · 19dic26 | JS vanilla (`testa.html` + `corpo.js`, `bash build.sh`) | Firebase `spazio-ireos-foglio-ore`, `anagrafiche` | solo amministratore |
+| **Anagrafiche** (fonte unica delle persone) | `anagrafiche` | rev 13 · 19dic26 (su `main`); rev 14 · 23dic26 sul ramo | JS vanilla (`testa.html` + `corpo.js`, `bash build.sh`) | Firebase `spazio-ireos-foglio-ore`, `anagrafiche` | solo amministratore |
 | **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver251 · 22dic26 | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
 | **Collaboratori** (Operatori occasionali) | `ore-e-importi-collaboratori` | rev 41 · 21dic26 | JS vanilla ES5 | **browser** (`spazioireos_opoc*`) + backup su Google Drive | PIN locale; login amministratore Firebase in sola lettura |
 | **Titolari P.IVA** | `titolari-p.iva` | rev 12 · 21dic26 | JS vanilla ES5 (build) | Firebase, `incarichiPiva`, `allegatiPiva` (+ `parti`) | solo amministratore |
@@ -132,7 +132,7 @@ Il 23/12/2026 è stato fatto l'audit generale con il progetto di evoluzione (con
 per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 1. documentazione aggiornata (questo riepilogo);
 2. regole di sicurezza: versionare e provare quelle di USOINT, controllare l'e-mail verificata dell'amministratore; — **23/12/2026**: regole di USOINT copiate in `regole-firestore/` di questo repository (sicure per i dati: ogni account vede solo i suoi); mail di spazioireos@gmail.com confermata da Christian; **pubblicate da Christian il 23/12/2026** («ok legge»), dopo la prova sull'emulatore, le `regole-23dic26.rules` di Fogli ore (l'amministrazione chiede anche la mail confermata e il codice dell'account);
-3. libreria comune alle app;
+3. libreria comune alle app; — **23/12/2026**: `comune/v1/gestionale.js` in questo repository (vedi `comune/LEGGIMI.md`): solo cose nuove (confronto dei nomi unico, raccolta degli errori nel browser, collegamenti `#persona=…`), nessuna funzione esistente spostata; prima app che la usa: Anagrafiche rev 14 (sul ramo, da approvare);
 4. backup completo anche dei dati Firebase, compreso il modello Word di Titolari;
 5. elenco dei backup presenti nel Drive.
 

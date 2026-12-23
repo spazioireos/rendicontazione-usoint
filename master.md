@@ -3136,6 +3136,8 @@ per scelta di Christian. Christian ha approvato l'avvio della **Fase 0**: docume
 anche dei dati Firebase (compreso il modello Word di Titolari), elenco dei backup nel Drive. Le fasi successive e le decisioni
 aperte sono nel §8 di `riepilogo.md`.
 
+**23/12/2026 — Fase 0, libreria comune (F1)**: `comune/v1/gestionale.js` (questo repository; regole e contenuto in `comune/LEGGIMI.md`), versione fissa (le correzioni vanno in `v2`), ES5, solo cose nuove: `GSI.nomi`, `GSI.errori` (registro `spazioireos_errori` nel browser), `GSI.collegamenti`. Prima app: **Anagrafiche rev 14** (sul ramo). Prove `collaudo/comune-v1.cjs` 25/0 e `anagrafiche/collaudo/fa-rev14.cjs` 13/0.
+
 **23/12/2026 — Fase 0, regole (F2)**: copia delle regole di USOINT in `regole-firestore/` di questo repository; mail di spazioireos@gmail.com confermata; in `spazioireos-foglio-ore/regole-firestore/` le `regole-23dic26.rules` (amministrazione = mail confermata e codice dell'account), provate sull'emulatore e **pubblicate da Christian in console il 23/12/2026** («ok legge»; dopo la pubblicazione serve uscire e rientrare una volta).
 
 ---

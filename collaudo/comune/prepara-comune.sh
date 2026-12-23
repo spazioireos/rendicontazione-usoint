@@ -40,6 +40,7 @@ cp "$N/exceljs/dist/exceljs.min.js"                   "$B/lib/exceljs.js"     # 
 cp "$N/jspdf/dist/jspdf.umd.min.js"                   "$B/lib/jspdf.js"
 cp "$N/jspdf-autotable/dist/jspdf.plugin.autotable.min.js" "$B/lib/autotable.js"
 cp "$QUI/fakefb.js"                                   "$B/lib/fakefb.js"
+cp "$USO/comune/v1/gestionale.js"                    "$B/lib/gestionale-v1.js"  # libreria comune v1 (23/12/2026)
 
 echo "fo:";        python3 "$QUI/localizza.py" "$FO/index.html"  "$B/fo/index.html"
 echo "col:";       python3 "$QUI/localizza.py" "$COL/index.html" "$B/col/index.html"

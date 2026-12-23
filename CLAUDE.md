@@ -6,6 +6,7 @@ USOINT sta per **"uso interno"**.
 
 - **Unico file**: `index.html` (~236 KB), **React MINIFICATO + Babel standalone**: quasi tutta
   la logica è su **una sola riga** (la 187 circa). Modifiche chirurgiche, con ancore esatte.
+- 🧩 **In questo repo c'è anche la LIBRERIA COMUNE del gestionale** (23/12/2026, Fase 0, F1): `comune/v1/gestionale.js`, caricata dalle app con `https://spazioireos.github.io/rendicontazione-usoint/comune/v1/gestionale.js`. ⚠️ **Una versione pubblicata su `main` non si modifica più**: le correzioni vanno in `comune/v2/`. Regole e contenuto in `comune/LEGGIMI.md`; prova `collaudo/comune-v1.cjs` (25/0). USOINT stesso non la usa ancora.
 - **In questo repo c'è anche la PAGINA INTEGRATA**: `integrata/index.html`, il link unico
   `https://spazioireos.github.io/rendicontazione-usoint/integrata/` con i quattro pulsanti
   (Collaboratori, Dipendenti, Rendicontazione progetti, Fogli ore). **Apre i LINK LIVE**, non
