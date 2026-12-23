@@ -138,7 +138,7 @@ per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 
 ✅ **Fase 0 completata il 23/12/2026.**
 
-**Fase 1** (Christian, 23/12/2026: «Sì, avvia la Fase 1 con l'anteprima»): P10 elenco degli errori → pagina integrata rev 19 («🩺 Errori», su `main` dal 23/12/2026: «Porta»).
+**Fase 1** (Christian, 23/12/2026: «Sì, avvia la Fase 1 con l'anteprima»): P10 elenco degli errori → pagina integrata rev 19 («🩺 Errori», su `main` dal 23/12/2026: «Porta»); libreria comune in Titolari P.IVA rev 13 e Collaboratori rev 42, pagina integrata rev 20 che le conta (sul ramo, da approvare).
 
 Poi, se approvate: Fase 1 (incarichi P.IVA in Anagrafiche, avvisi unici in Collaboratori, ore dei collaboratori in USOINT, legame
 persona ↔ account di Fogli ore, raccolta degli errori), Fase 2 (registro delle modifiche), Fase 3 (centro di controllo: scadenziario,

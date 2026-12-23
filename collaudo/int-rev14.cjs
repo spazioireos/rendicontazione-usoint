@@ -29,7 +29,7 @@ const senzaIcone = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B07\u21A9
   const hb = x => (x.find(y => y.id === 'btn-backup') || {}).h;
   c('I06', 'barra alta come prima a 1280px e «📦 Backup» alto come prima', bar13 + '/' + bar14 + ' · ' + hb(e13) + '/' + hb(e14), bar13 === bar14 && hb(e13) === hb(e14));
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }).catch(() => null), page.locator('button', { hasText: /^⬇️ Scarica$/ }).first().click()]);
-  c('I07', '«⬇️ Scarica» scarica ancora (nome con rev14)', dl && dl.suggestedFilename(), !!dl && /rev1[4-9]/.test(dl.suggestedFilename())); // dalla rev 15 il nome porta la revisione della pagina
+  c('I07', '«⬇️ Scarica» scarica ancora (nome con rev14)', dl && dl.suggestedFilename(), !!dl && /rev(1[4-9]|[2-9]\d)/.test(dl.suggestedFilename())); // dalla rev 15 il nome porta la revisione della pagina
   await page.locator('#bk-velo button', { hasText: 'Chiudi' }).click(); /* rev 19: pulsante 🩺 e riquadro degli errori esclusi (attesa aggiornata, non aggirata) */ await page.waitForTimeout(300);
   const vis = await page.evaluate(() => { const r = document.getElementById('bk-righe'); return !!(r && r.offsetParent); });
   c('I08', '«↩️ Chiudi» chiude la finestra', vis, !vis);

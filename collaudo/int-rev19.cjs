@@ -33,14 +33,14 @@ const FO = [{ t: new Date(ora - 5 * 36e5).toISOString(), k: 'UIDPROVA__2026_12_0
   c('N03', 'pulsante 🩺 tortora come «📦 Backup»', col, /^alt rgb\(216, 205, 176\)/.test(col));
   await p.click('#btn-errori'); await p.waitForTimeout(400);
   const app = await p.$$eval('.er-app', r => r.map(x => x.innerText.replace(/\s+/g, ' ')));
-  c('N04', 'una riga per app: Anagrafiche 3 errori, Fogli ore 1, le altre «non raccoglie ancora gli errori»', app.join(' | '), app.length === 6 && /Anagrafiche 3 errori/.test(app[0]) && /Fogli ore \(TS\) 1 errore .*solo i salvataggi non riusciti/.test(app[4]) && [1, 2, 3, 5].every(i => /non raccoglie ancora gli errori/.test(app[i])));
+  c('N04', 'una riga per app: Anagrafiche 3 errori, Fogli ore 1, le altre «non raccoglie ancora gli errori»', app.join(' | '), app.length === 6 && /Anagrafiche 3 errori/.test(app[0]) && /Fogli ore \(TS\) 1 errore .*solo i salvataggi non riusciti/.test(app[4]) && [1, 5].every(i => /non raccoglie ancora gli errori/.test(app[i])));
   const righe = await p.$$eval('.er-tab tbody tr', r => r.map(x => x.innerText.replace(/\s+/g, ' ')));
   c('N05', 'elenco dal più recente: database, Fogli ore (mese chiuso), pagina, vecchio', righe.join(' | '), righe.length === 4 && /database/.test(righe[0]) && /Fogli ore.*rifiutato dal database: mese chiuso/.test(righe[1]) && /pagina bloccata/.test(righe[2]) && /errore vecchio/.test(righe[3]));
   c('N06', 'nell\'elenco non compare l\'identificativo del foglio di Fogli ore', String(/UIDPROVA/.test(await p.innerText('#er-velo'))), !/UIDPROVA/.test(await p.innerText('#er-velo')));
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
   await p.click('#er-copia'); await p.waitForTimeout(400);
   const clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => '');
-  c('N07', '«📋 Copia per Claude» copia le 4 righe e dice «Copiato»', clip.split('\n').length + ' righe · ' + (await p.innerText('#er-esito')), clip.split('\n').length === 5 && /pagina integrata rev 19/.test(clip) && /Copiato/.test(await p.innerText('#er-esito')));
+  c('N07', '«📋 Copia per Claude» copia le 4 righe e dice «Copiato»', clip.split('\n').length + ' righe · ' + (await p.innerText('#er-esito')), clip.split('\n').length === 5 && /pagina integrata rev (19|2\d)/.test(clip) && /Copiato/.test(await p.innerText('#er-esito')));
   p.__no = true; const d0 = p.__d.length; await p.click('#er-svuota'); await p.waitForTimeout(300);
   c('N08', '«🗑️ Svuota l\'elenco» chiede conferma; annullando niente cambia', p.__d[d0], p.__d.length === d0 + 1 && /Svuotare/.test(p.__d[d0]) && (await p.evaluate(() => JSON.parse(localStorage.spazioireos_errori).length)) === 3);
   p.__no = false; await p.click('#er-svuota'); await p.waitForTimeout(300);

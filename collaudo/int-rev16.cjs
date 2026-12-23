@@ -23,7 +23,7 @@ const ORDINE = ['btn-dipendenti', 'btn-collaboratori', 'btn-titolari', 'btn-fogl
   c('P04', 'le altre scritte identiche alla rev 15', JSON.stringify(tn), ORDINE.filter(k => k !== 'btn-fogliore').every(k => tn[k] === tv[k]));
   const ov = {}, on = {}; v.r.ids.forEach((id, i) => ov[id] = v.r.onclick[i]); n.r.ids.forEach((id, i) => on[id] = n.r.onclick[i]);
   c('P05', 'ogni pulsante apre la stessa sezione di prima', JSON.stringify(on), ORDINE.every(k => on[k] === ov[k]));
-  c('P06', 'targhetta rev 16', n.r.rev, /^rev 1[6-9] · \d{2}[a-z]{3}\d{2}$/.test(n.r.rev)); // dalla rev 17 la targhetta va avanti
+  c('P06', 'targhetta rev 16', n.r.rev, /^rev (1[6-9]|[2-9]\d) · \d{2}[a-z]{3}\d{2}$/.test(n.r.rev)); // dalla rev 17 la targhetta va avanti
   for (const w of [1280, 1440, 1700]) { const x = await leggi('/integrata/', w); c('G' + w, 'a ' + w + 'px: barra 62px su una riga, la fila non scorre, pulsanti alti 48px, pagina non più larga', JSON.stringify({ barra: x.r.barra, scorre: x.r.scorre, sw: x.r.sw, h: x.r.h, fs: x.r.fs }), x.r.barra === 62 && !x.r.scorre && x.r.sw <= w && x.r.h.every(h => h >= 48)); await x.p.close(); }
   const t = await leggi('/integrata/', 390); c('G390', 'a 390px la pagina non scorre di lato', JSON.stringify({ sw: t.r.sw }), t.r.sw <= 390); await t.p.close();
   // ogni pulsante apre la sua app

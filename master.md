@@ -3140,6 +3140,8 @@ aperte sono nel §8 di `riepilogo.md`.
 
 **23/12/2026 — Fase 1, P10**: pagina integrata **rev 19** con «🩺 Errori» (elenco degli errori raccolti in questo browser: registro comune `spazioireos_errori` e `fo_errlog` di Fogli ore, sola lettura; «Copia per Claude», «Svuota l'elenco»). Prova `collaudo/int-rev19.cjs` 20/0. Su `main` dal 23/12/2026 («Porta»).
 
+**23/12/2026 — Fase 1, libreria comune nelle app** (Christian: «Porta e poi vai avanti»): **Titolari P.IVA rev 13** e **Collaboratori rev 42** usano la libreria comune v1 e scrivono nel registro degli errori del browser (database, salvataggio, pagina; niente dati delle persone; senza libreria funzionano come prima); **pagina integrata rev 20** le conta nella finestra «🩺». Prove `tp-rev13` 14/0, `col-rev42` 17/0, `int-rev20` 11/0, batterie a zero falliti. Sul ramo, da approvare (vanno su `main` insieme).
+
 **23/12/2026 — Fase 0, regole (F2)**: copia delle regole di USOINT in `regole-firestore/` di questo repository; mail di spazioireos@gmail.com confermata; in `spazioireos-foglio-ore/regole-firestore/` le `regole-23dic26.rules` (amministrazione = mail confermata e codice dell'account), provate sull'emulatore e **pubblicate da Christian in console il 23/12/2026** («ok legge»; dopo la pubblicazione serve uscire e rientrare una volta).
 
 ---
