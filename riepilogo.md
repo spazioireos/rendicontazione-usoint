@@ -20,13 +20,13 @@ Uso amministrativo di Christian; Fogli ore è usata anche dagli operatori estern
 
 | App | Repository | Versione attuale | Tecnologia | Dati | Accesso |
 |---|---|---|---|---|---|
-| **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 21 · 24dic26 (su `main` la rev 20) | HTML + JS | nessuno proprio | nessuno |
+| **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 21 · 24dic26 | HTML + JS | nessuno proprio | nessuno |
 | **Anagrafiche** (fonte unica delle persone) | `anagrafiche` | rev 14 · 23dic26 | JS vanilla (`testa.html` + `corpo.js`, `bash build.sh`) | Firebase `spazio-ireos-foglio-ore`, `anagrafiche` | solo amministratore |
-| **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver252 · 24dic26 (su `main` la ver251) | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
+| **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver252 · 24dic26 | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
 | **Collaboratori** (Operatori occasionali) | `ore-e-importi-collaboratori` | rev 42 · 23dic26 | JS vanilla ES5 | **browser** (`spazioireos_opoc*`) + backup su Google Drive | PIN locale; login amministratore Firebase in sola lettura |
 | **Titolari P.IVA** | `titolari-p.iva` | rev 13 · 23dic26 | JS vanilla ES5 (build) | Firebase, `incarichiPiva`, `allegatiPiva` (+ `parti`) | solo amministratore |
 | **Fogli ore** (gli esterni compilano) | `spazioireos-foglio-ore` | rev 48 · 19dic26 | JS con template string | Firebase, `users`, `timesheets`, `lightsheets`, `svccaps`, `caps`, `locks`, `residui` | registrazione aperta, ruoli admin/worker/editor/viewer/disabled |
-| **Rendicontazione progetti (USOINT)** | `rendicontazione-usoint` | ver191 · 24dic26 (su `main` la ver190) | React minificato + Babel | Firebase `rendicontazione-usoint`, `users/{uid}/kv/*` | e-mail e password |
+| **Rendicontazione progetti (USOINT)** | `rendicontazione-usoint` | ver191 · 24dic26 | React minificato + Babel | Firebase `rendicontazione-usoint`, `users/{uid}/kv/*` | e-mail e password |
 
 ⚠️ I nomi dei repository non corrispondono in modo intuitivo al contenuto. Ogni versione è visibile nella targhetta dell'app.
 
@@ -101,6 +101,7 @@ Non esiste un server: le app sono pagine statiche che leggono Firebase direttame
 - Togliere la scrittura del mese vuoto in Fogli ore.
 - Maggiorazione delle supplementari prima di ottobre 2026.
 - Ore dei collaboratori portate in USOINT, abbinate col codice operatore (24/12/2026: «non lo voglio»).
+- Frase più lunga sulle ferie «solo per arrivare alle ore del contratto» nella chiusura del mese di Fogli ore (24/12/2026: «Lascia come prima»).
 
 **Proposte l'11/12/2026 e non scelte** (né approvate né respinte)
 - Riportare le ore di Fogli ore in Collaboratori.
@@ -139,7 +140,7 @@ per scelta di Christian). Christian ha approvato l'avvio della **Fase 0**:
 
 ✅ **Fase 0 completata il 23/12/2026.**
 
-**Fase 1** (Christian, 23/12/2026: «Sì, avvia la Fase 1 con l'anteprima»): P10 elenco degli errori → pagina integrata rev 19 («🩺 Errori», su `main` dal 23/12/2026: «Porta»); libreria comune in Titolari P.IVA rev 13 e Collaboratori rev 42, pagina integrata rev 20 che le conta (tutte e tre su `main` dal 23/12/2026: «Main»); libreria comune in Dipendenti ver252 e USOINT ver191, pagina integrata rev 21 (24/12/2026, sul ramo di lavoro: ora tutte le app raccolgono gli errori).
+**Fase 1** (Christian, 23/12/2026: «Sì, avvia la Fase 1 con l'anteprima»): P10 elenco degli errori → pagina integrata rev 19 («🩺 Errori», su `main` dal 23/12/2026: «Porta»); libreria comune in Titolari P.IVA rev 13 e Collaboratori rev 42, pagina integrata rev 20 che le conta (tutte e tre su `main` dal 23/12/2026: «Main»); libreria comune in Dipendenti ver252 e USOINT ver191, pagina integrata rev 21 (tutte e tre su `main` dal 24/12/2026: «Main per tutte e tre»; ora tutte le app raccolgono gli errori).
 
 Poi, se approvate: resto della Fase 1 (incarichi P.IVA in Anagrafiche, avvisi unici in Collaboratori, legame
 persona ↔ account di Fogli ore; le ore dei collaboratori in USOINT sono tolte: «non lo voglio», 24/12/2026), Fase 2 (registro delle modifiche), Fase 3 (centro di controllo: scadenziario,
