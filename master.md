@@ -3144,7 +3144,7 @@ aperte sono nel §8 di `riepilogo.md`.
 
 **24/12/2026 — Fase 1, libreria comune in Dipendenti e USOINT** (Christian: «Prosegui con la Fase 1»): **Dipendenti ver252** e **USOINT ver191** usano la libreria comune v1 e scrivono nel registro degli errori del browser (salvataggio, database, pagina; niente dati delle persone; senza libreria funzionano come prima); **pagina integrata rev 21** le conta: nel «🩺» tutte le app raccolgono gli errori (Fogli ore con il suo registro). Prova `collaudo/int-rev21.cjs` 24/0. Tutte e tre su `main` dal 24/12/2026 («Main per tutte e tre»). Christian ha respinto lo stesso giorno la frase più lunga sulle ferie nella chiusura del mese di Fogli ore («Lascia come prima»). **Decisione di Christian** dello stesso giorno: le ore dei collaboratori portate in USOINT (progetto 16) **non le vuole** («non lo voglio»): tolte dalla Fase 1.
 
-**24/12/2026 — Fase 1: Collaboratori rev 44** (Christian: «Ok»): il «TS» si prende dall'account di Fogli ore collegato in Anagrafiche (`legami.fo`) invece che dal nome; senza collegamento come prima. Prova `col-rev44.cjs` 12/0. Sul ramo di lavoro, da approvare.
+**24/12/2026 — Fase 1: Collaboratori rev 44** (Christian: «Ok»): il «TS» si prende dall'account di Fogli ore collegato in Anagrafiche (`legami.fo`) invece che dal nome; senza collegamento come prima. Prova `col-rev44.cjs` 12/0. Su `main` dal 24/12/2026 («Nu\*»).
 
 **24/12/2026 — Fase 1, C2: Anagrafiche rev 16** (Christian: «Nu\*»): ogni persona si collega al suo account di Fogli ore (`legami.fo` = uid), con proposta da Dipendenti o per nome e il pulsante «🔗 Collega gli account di Fogli ore»; account letti in sola lettura da `users`. Le app non lo usano ancora. Prova `fa-rev16.cjs` 30/0. Su `main` dal 24/12/2026 («Main»).
 
