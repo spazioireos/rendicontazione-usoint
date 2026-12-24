@@ -33,7 +33,7 @@ const FO = [{ t: new Date(ora - 5 * 36e5).toISOString(), k: 'UIDPROVA__2026_12_0
   c('N03', 'pulsante 🩺 tortora come «📦 Backup»', col, /^alt rgb\(216, 205, 176\)/.test(col));
   await p.click('#btn-errori'); await p.waitForTimeout(400);
   const app = await p.$$eval('.er-app', r => r.map(x => x.innerText.replace(/\s+/g, ' ')));
-  c('N04', 'una riga per app: Anagrafiche 3 errori, Fogli ore 1, le altre «non raccoglie ancora gli errori»', app.join(' | '), app.length === 6 && /Anagrafiche 3 errori/.test(app[0]) && /Fogli ore \(TS\) 1 errore .*solo i salvataggi non riusciti/.test(app[4]) && [1, 5].every(i => /non raccoglie ancora gli errori/.test(app[i])));
+  c('N04', 'una riga per app: Anagrafiche 3 errori, Fogli ore 1, le altre «non raccoglie ancora gli errori»', app.join(' | '), app.length === 6 && /Anagrafiche 3 errori/.test(app[0]) && /Fogli ore \(TS\) 1 errore .*solo i salvataggi non riusciti/.test(app[4]) && [1, 5].every(i => /non raccoglie ancora gli errori|nessun errore/.test(app[i])));   /* dalla rev 21 Dipendenti e Rendicontazione progetti raccolgono gli errori: «nessun errore» (attesa aggiornata, non aggirata) */
   const righe = await p.$$eval('.er-tab tbody tr', r => r.map(x => x.innerText.replace(/\s+/g, ' ')));
   c('N05', 'elenco dal più recente: database, Fogli ore (mese chiuso), pagina, vecchio', righe.join(' | '), righe.length === 4 && /database/.test(righe[0]) && /Fogli ore.*rifiutato dal database: mese chiuso/.test(righe[1]) && /pagina bloccata/.test(righe[2]) && /errore vecchio/.test(righe[3]));
   c('N06', 'nell\'elenco non compare l\'identificativo del foglio di Fogli ore', String(/UIDPROVA/.test(await p.innerText('#er-velo'))), !/UIDPROVA/.test(await p.innerText('#er-velo')));

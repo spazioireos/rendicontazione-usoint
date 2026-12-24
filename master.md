@@ -3142,6 +3142,10 @@ aperte sono nel §8 di `riepilogo.md`.
 
 **23/12/2026 — Fase 1, libreria comune nelle app** (Christian: «Porta e poi vai avanti»): **Titolari P.IVA rev 13** e **Collaboratori rev 42** usano la libreria comune v1 e scrivono nel registro degli errori del browser (database, salvataggio, pagina; niente dati delle persone; senza libreria funzionano come prima); **pagina integrata rev 20** le conta nella finestra «🩺». Prove `tp-rev13` 14/0, `col-rev42` 17/0, `int-rev20` 11/0, batterie a zero falliti. Tutte e tre su `main` dal 23/12/2026 («Main»).
 
+**24/12/2026 — Fase 1, libreria comune in Dipendenti e USOINT** (Christian: «Prosegui con la Fase 1»): **Dipendenti ver252** e **USOINT ver191** usano la libreria comune v1 e scrivono nel registro degli errori del browser (salvataggio, database, pagina; niente dati delle persone; senza libreria funzionano come prima); **pagina integrata rev 21** le conta: nel «🩺» tutte le app raccolgono gli errori (Fogli ore con il suo registro). Prova `collaudo/int-rev21.cjs` 24/0. Sul ramo di lavoro. **Decisione di Christian** dello stesso giorno: le ore dei collaboratori portate in USOINT (progetto 16) **non le vuole** («non lo voglio»): tolte dalla Fase 1.
+
+**Collaudo integrato del 23/12/2026** (dopo Fase 0 e prime versioni della Fase 1): 143 prove, 3.186 controlli superati, 0 falliti nelle app; 4 prove riallineate (solo `collaudo/`).
+
 **23/12/2026 — Fase 0, regole (F2)**: copia delle regole di USOINT in `regole-firestore/` di questo repository; mail di spazioireos@gmail.com confermata; in `spazioireos-foglio-ore/regole-firestore/` le `regole-23dic26.rules` (amministrazione = mail confermata e codice dell'account), provate sull'emulatore e **pubblicate da Christian in console il 23/12/2026** («ok legge»; dopo la pubblicazione serve uscire e rientrare una volta).
 
 ---

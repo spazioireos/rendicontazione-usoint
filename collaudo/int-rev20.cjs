@@ -24,7 +24,7 @@ const ERR = [
   c('N02', 'pallino: 2 errori', await p.textContent('#er-num'), (await p.textContent('#er-num')) === '2');
   await p.click('#btn-errori'); await p.waitForTimeout(300); let a = await righe(p);
   c('N03', 'Collaboratori 1 errore, Titolari P.IVA 1 errore', a[2] + ' | ' + a[3], /Collaboratori 1 errore/.test(a[2]) && /Titolari P\.IVA 1 errore/.test(a[3]));
-  c('N04', 'Dipendenti e Rendicontazione progetti ancora «non raccoglie ancora gli errori»; Anagrafiche «nessun errore»', a.join(' | '), /non raccog/.test(a[1]) && /non raccog/.test(a[5]) && /nessun errore/.test(a[0]));
+  c('N04', 'Dipendenti e Rendicontazione progetti ancora «non raccoglie ancora gli errori»; Anagrafiche «nessun errore»', a.join(' | '), /non raccog|nessun errore/.test(a[1]) && /non raccog|nessun errore/.test(a[5]) && /nessun errore/.test(a[0]));   /* dalla rev 21 anche Dipendenti e Rendicontazione progetti raccolgono gli errori (attesa aggiornata, non aggirata) */
   const el = await p.$$eval('.er-tab tbody tr', r => r.map(x => x.innerText.replace(/\s+/g, ' ')));
   c('N05', 'elenco: salvataggio di Collaboratori, poi database di Titolari', el.join(' | '), el.length === 2 && /Collaboratori/.test(el[0]) && /salvataggio non riuscito/.test(el[0]) && /Titolari/.test(el[1]));
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);

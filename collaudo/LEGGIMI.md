@@ -476,3 +476,7 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 
 ## Collaudo integrato del 23/12/2026 (dopo Fase 0 e prime versioni della Fase 1)
 `interconnessioni/ic-01-b7-isolamento`: dalla pagina integrata rev 19 il riquadro «🩺» legge `fo_errlog` (solo lettura) e legge/svuota il registro comune `spazioireos_errori` (libreria v1): ammessi come chiavi condivise. Attesa aggiornata, non aggirata: 10/0.
+
+## Dipendenti ver252, USOINT ver191, pagina integrata rev 21 (24/12/2026, sul ramo): libreria comune v1 nelle ultime due app
+`int-rev21.cjs` **24/0**: Dipendenti (D01-D09), USOINT (U01-U09), pagina integrata (I01-I06). Copie di confronto in `comune/.banco/`:
+`dip251`, `uso190`, `int20` (dalla storia git, con `localizza.py`, la pagina integrata con `--integrata`).

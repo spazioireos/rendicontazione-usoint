@@ -219,7 +219,7 @@
   <header class="barra">
     <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 20 · 23dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 21 · 24dic26</span>
       <div class="rev-az">
         <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup di tutto il gestionale: dati del browser e del cloud">&#128230; Backup</button>
         <button class="bk-mini" id="btn-errori" type="button" onclick="erApri()" title="Errori che le app hanno incontrato in questo browser">&#129658;<span class="er-parola"> Errori</span><span class="er-num" id="er-num"></span></button>
@@ -364,7 +364,7 @@
      rimette col «Ripristina»/«Importa» di quell'app: nessun sistema di ripristino nuovo. Titolari comprende il modello Word (oggi solo nel
      browser) e, se si sceglie, i documenti firmati. In fondo, l'ultimo backup nel Drive e l'elenco dei file nella cartella. Non scrive niente
      né nelle app né nel database (non si esce mai: nessun signOut). */
-  var BK_REV = 'rev20';
+  var BK_REV = 'rev21';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
@@ -699,7 +699,8 @@
      scritto dalle app che la usano) e quello di Fogli ore «fo_errlog» (salvataggi non riusciti, solo ora e se il mese era chiuso).
      «Svuota l'elenco» toglie solo il registro comune, con conferma: quello di Fogli ore resta all'app. Niente cloud. ---- */
   /* rev 20 (23/12/2026, Fase 1): anche Collaboratori (rev 42) e Titolari P.IVA (rev 13) scrivono nel registro comune. */
-  var ER_APP = [ ['Anagrafiche','r'], ['Dipendenti','n'], ['Collaboratori','r'], ['Titolari P.IVA','r'], ['Fogli ore (TS)','f'], ['Rendicontazione progetti','n'] ];
+  /* rev 21 (24/12/2026, Fase 1): anche Dipendenti (ver252) e Rendicontazione progetti (ver191) scrivono nel registro comune. */
+  var ER_APP = [ ['Anagrafiche','r'], ['Dipendenti','r'], ['Collaboratori','r'], ['Titolari P.IVA','r'], ['Fogli ore (TS)','f'], ['Rendicontazione progetti','r'] ];
   var ER_TIPO = { pagina:'pagina bloccata', promessa:'operazione non finita', database:'database', salvataggio:'salvataggio non riuscito' };
   function erComune(){ var a = bkJSON('spazioireos_errori'); return Array.isArray(a) ? a : []; }
   function erFo(){ var a = bkJSON('fo_errlog'); return Array.isArray(a) ? a : []; }
@@ -737,7 +738,7 @@
   function erApri(){ document.getElementById('er-esito').innerHTML = ''; erDisegna(); document.getElementById('er-velo').classList.add('aperto'); }
   function erChiudi(){ var v = document.getElementById('er-velo'); if (v) v.classList.remove('aperto'); }
   function erTesto(){
-    return 'Errori del gestionale Spazio Ireos in questo browser (pagina integrata rev 20, ' + bkData(new Date().toISOString()) + ')\n' +
+    return 'Errori del gestionale Spazio Ireos in questo browser (pagina integrata rev 21, ' + bkData(new Date().toISOString()) + ')\n' +
       erTutti().map(function(x){ return '- ' + bkData(x.t) + ' · ' + x.app + (x.rev ? ' ' + x.rev : '') + ' · ' + x.tipo + ' · ' + x.msg; }).join('\n');
   }
   function erCopia(){
