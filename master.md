@@ -3144,7 +3144,7 @@ aperte sono nel §8 di `riepilogo.md`.
 
 **24/12/2026 — Fase 1, libreria comune in Dipendenti e USOINT** (Christian: «Prosegui con la Fase 1»): **Dipendenti ver252** e **USOINT ver191** usano la libreria comune v1 e scrivono nel registro degli errori del browser (salvataggio, database, pagina; niente dati delle persone; senza libreria funzionano come prima); **pagina integrata rev 21** le conta: nel «🩺» tutte le app raccolgono gli errori (Fogli ore con il suo registro). Prova `collaudo/int-rev21.cjs` 24/0. Tutte e tre su `main` dal 24/12/2026 («Main per tutte e tre»). Christian ha respinto lo stesso giorno la frase più lunga sulle ferie nella chiusura del mese di Fogli ore («Lascia come prima»). **Decisione di Christian** dello stesso giorno: le ore dei collaboratori portate in USOINT (progetto 16) **non le vuole** («non lo voglio»): tolte dalla Fase 1.
 
-**24/12/2026 — Fase 1, P8a: Collaboratori rev 43** (Christian: «Ok»): riquadro unico degli avvisi delle schede nella copertina (gli stessi della scheda, più «A DEBITO»), solo lettura. Prova `col-rev43.cjs` 17/0. Sul ramo di lavoro, da approvare.
+**24/12/2026 — Fase 1, P8a: Collaboratori rev 43** (Christian: «Ok»): riquadro unico degli avvisi delle schede nella copertina (gli stessi della scheda, più «A DEBITO»), solo lettura. Prova `col-rev43.cjs` 17/0. Su `main` dal 24/12/2026 («Nu\*» sull'anteprima).
 
 **24/12/2026 — Fase 1, P6a: Anagrafiche rev 15** (Christian: «Ok»): nel riquadro «📄 Contratti» di ogni scheda anche gli incarichi di Titolari P.IVA (sola lettura della collection `incarichiPiva`), con due avvisi sullo stato della scheda. Prova `fa-rev15.cjs` 17/0. Su `main` dal 24/12/2026 («porta»).
 
