@@ -126,7 +126,7 @@ Non esiste un server: le app sono pagine statiche che leggono Firebase direttame
 | Storia completa del sistema | `master.md` (questo repository) |
 | Regole Firebase del progetto degli esterni e loro prove | `spazioireos-foglio-ore/regole-firestore/` |
 | Dati veri (backup, cedolini, LUL) | **solo** nella cartella privata di Google Drive «Dati collaudo Spazio Ireos» |
-| Copie delle app online | Drive, sottocartella «Copie delle app» |
+| Copie delle app online | Drive, sottocartella «Copie delle app»; dal 25/12/2026 nel Drive di christianmnop@gmail.com (cartella nuova con lo stesso nome; la vecchia, coi backup veri, resta in spazioireos e Claude non la vede) |
 | Backup di Collaboratori e della pagina integrata | Drive, cartella «Gestionale Spazio Ireos» |
 | Audit e progetto di evoluzione (23/12/2026) | Drive, «Dati collaudo Spazio Ireos», file «Audit e progetto evoluzione gestionale - 23dic26 - ver1 - 08.55.md» |
 
