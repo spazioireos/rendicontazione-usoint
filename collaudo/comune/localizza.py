@@ -24,6 +24,7 @@ MAP = [  # (pezzo dell'url, file locale)  — il primo che combacia vince
     ('jspdf', 'jspdf.js'),
     ('jszip', 'jszip.js'),
     ('rendicontazione-usoint/comune/v1/gestionale.js', 'gestionale-v1.js'),  # libreria comune del gestionale (23/12/2026)
+    ('rendicontazione-usoint/comune/v2/gestionale.js', 'gestionale-v2.js'),  # libreria comune v2, registro delle modifiche (25/12/2026)
 ]
 TOGLI = ['accounts.google.com/gsi/client']
 STRINGHE = {'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js': '../lib/exceljs.js'}

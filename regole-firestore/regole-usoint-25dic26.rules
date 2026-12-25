@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Dati di USOINT (specchio del browser, users/<uid>/kv): come prima, solo il proprietario.
+    // Prima della Fase 2 la regola era una sola, users/{userId}/{document=**}: USOINT e la pagina integrata usano solo «kv».
+    match /users/{userId}/kv/{chiave} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // 25/12/2026 (Fase 2, P1; Christian: «Si»): registro delle modifiche di USOINT — SOLO AGGIUNTA, legge solo il proprietario.
+    match /users/{userId}/registro/{rigaId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasOnly(["quando", "uid", "chi", "app", "rev", "azione", "oggetto", "campi", "nCampi", "nota"]) &&
+        request.resource.data.quando == request.time &&
+        request.resource.data.uid == request.auth.uid &&
+        (!("campi" in request.resource.data) || (request.resource.data.campi is list && request.resource.data.campi.size() <= 200));
+      allow update, delete: if false;
+    }
+  }
+}
