@@ -209,6 +209,40 @@
   @media (max-width:640px){ .rev-az .bk-mini{ min-height:40px; } .er-parola{ display:inline; } #btn-errori{ padding:4px 12px; } #btn-errori .er-num{ position:static; margin-left:4px; } .er-tab thead{ display:none; } .er-tab tr{ display:block; border-bottom:1px solid #e5e7eb; padding:4px 0; } .er-tab td{ display:inline; border:0; padding:0 6px 0 0; } .er-tab td:first-child{ font-weight:700; } .er-tab td.er-msg{ display:block; padding-top:2px; } .er-app b{ flex-basis:100%; } }
   /* ---- fine aggiunta rev 11 ---- */
 
+  /* ---- rev 22 (25/12/2026, Fase 2, P1; Christian: «Si. Si. Browser. Per intero. Si»): «📜 Registro delle modifiche» (sola lettura) ---- */
+  .rg-box{ max-width:1180px; }
+  .rg-filtri{ display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; padding:6px 0 8px; }
+  .rg-filtri label{ display:flex; flex-direction:column; font-size:13px; font-weight:700; color:#475569; }
+  .rg-filtri input, .rg-filtri select{ font:inherit; font-size:14.5px; min-height:36px; padding:4px 8px; border:2px solid #f59e0b; background:#fffde7; border-radius:6px; }
+  .rg-filtri input.rg-data{ width:96px; } .rg-filtri .rg-cerca{ min-width:220px; }
+  .rg-info{ font-size:13.5px; color:#475569; margin:2px 0 6px; }
+  .rg-att{ font-size:13.5px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:4px 8px; margin:4px 0; }
+  .rg-scorri{ max-height:58vh; overflow:auto; border:1px solid #e5e7eb; border-radius:6px; }
+  .rg-tab{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .rg-tab th{ position:sticky; top:0; z-index:1; text-align:left; background:#f1f5f9; color:#334155; padding:5px 6px; border-bottom:2px solid #cbd5e1; font-size:13px; }
+  .rg-tab td{ padding:5px 6px; border-bottom:1px solid #e5e7eb; vertical-align:top; }
+  .rg-app{ display:inline-block; padding:1px 7px; border-radius:999px; font-weight:800; font-size:12.5px; background:#eef2ff; color:#3730a3; white-space:nowrap; }
+  .rg-app.ana{ background:#fef3c7; color:#78350f; } .rg-app.dip{ background:#e0f2fe; color:#075985; } .rg-app.fo{ background:#dcfce7; color:#166534; }
+  .rg-app.uso{ background:#fae8ff; color:#701a75; } .rg-app.tit{ background:#ffe4e6; color:#9f1239; } .rg-app.col{ background:#ede9fe; color:#4c1d95; }
+  .rg-rev, .rg-ogg span{ font-size:12.5px; color:#64748b; display:block; }
+  .rg-ogg b{ display:block; }
+  .rg-cambi div{ margin:1px 0; word-break:break-word; }
+  .rg-p{ background:#fde8e8; color:#7f1d1d; padding:0 4px; border-radius:4px; text-decoration:line-through; }
+  .rg-d{ background:#dcfce7; color:#14532d; padding:0 4px; border-radius:4px; font-weight:700; }
+  .rg-vuoto-v{ color:#94a3b8; }
+  .rg-nota{ font-size:12.5px; color:#64748b; font-style:italic; }
+  .rg-altri{ appearance:none; border:0; background:none; color:#1d4ed8; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:0; min-height:0; }
+  .rg-acc{ display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; padding:6px 0; }
+  .rg-acc label{ display:flex; flex-direction:column; font-size:13px; font-weight:700; color:#475569; }
+  .rg-acc input{ font:inherit; font-size:15px; min-height:36px; padding:4px 8px; border:2px solid #f59e0b; background:#fffde7; border-radius:6px; }
+  .rg-ko{ color:#b91c1c; font-weight:800; }
+  @media (max-width:640px){ .rg-tab thead{ display:none; } .rg-tab tr{ display:block; border-bottom:2px solid #cbd5e1; padding:6px 0; } .rg-tab td{ display:block; border:0; padding:1px 0; } .rg-scorri{ max-height:none; } }
+  /* rev 22: la targhetta sta sotto il titolo e i tre pulsanti piccoli in due righe (📦 Backup sopra, 📜 e 🩺 sotto): così il pulsante 📜 non toglie larghezza ai sei pulsanti */
+  .tit-col{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; flex:0 0 auto; min-width:0; }
+  @media (min-width:641px){ .rev-az{ display:grid; grid-template-columns:auto auto; gap:2px 3px; } .rev-az #btn-backup{ grid-column:1 / -1; } }
+  @media (max-width:640px){ .tit-col{ flex:1 1 100%; } }
+  /* ---- fine aggiunta rev 22 ---- */
+
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -217,11 +251,14 @@
 </head>
 <body>
   <header class="barra">
-    <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
+    <div class="tit-col">
+      <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 22 · 25dic26</span>
+    </div>
     <div class="rev-col">
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 21 · 24dic26</span>
       <div class="rev-az">
         <button class="bk-mini" id="btn-backup" type="button" onclick="bkApri()" title="Scarica i backup di tutto il gestionale: dati del browser e del cloud">&#128230; Backup</button>
+        <button class="bk-mini" id="btn-registro" type="button" onclick="rgApri()" title="Registro delle modifiche: chi ha cambiato che cosa, e quando, in tutte le app">&#128220;<span class="er-parola"> Registro</span></button>
         <button class="bk-mini" id="btn-errori" type="button" onclick="erApri()" title="Errori che le app hanno incontrato in questo browser">&#129658;<span class="er-parola"> Errori</span><span class="er-num" id="er-num"></span></button>
       </div>
     </div>
@@ -259,6 +296,19 @@
         <button class="bk-scar" id="er-copia" type="button" onclick="erCopia()">&#128203; Copia per Claude</button>
         <button class="bk-scar" id="er-svuota" type="button" onclick="erSvuota()">&#128465;&#65039; Svuota l'elenco</button>
         <button class="bk-scar" type="button" onclick="erChiudi()">&#8617;&#65039; Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bk-velo" id="rg-velo" onclick="if(event.target===this)rgChiudi()">
+    <div class="bk-box rg-box" role="dialog" aria-label="Registro delle modifiche">
+      <h2>&#128220; Registro delle modifiche</h2>
+      <p class="bk-nota">Chi ha cambiato che cosa, e quando, in tutte le app. <b>Solo lettura</b>: le righe non si possono modificare né cancellare.</p>
+      <div id="rg-corpo"></div>
+      <div id="rg-esito" class="bk-esito" aria-live="polite"></div>
+      <div class="bk-azioni">
+        <button class="bk-scar" id="rg-excel" type="button" onclick="rgExcel()">&#128202; Scarica Excel</button>
+        <button class="bk-scar" type="button" onclick="rgChiudi()">&#8617;&#65039; Chiudi</button>
       </div>
     </div>
   </div>
@@ -364,7 +414,7 @@
      rimette col «Ripristina»/«Importa» di quell'app: nessun sistema di ripristino nuovo. Titolari comprende il modello Word (oggi solo nel
      browser) e, se si sceglie, i documenti firmati. In fondo, l'ultimo backup nel Drive e l'elenco dei file nella cartella. Non scrive niente
      né nelle app né nel database (non si esce mai: nessun signOut). */
-  var BK_REV = 'rev21';
+  var BK_REV = 'rev22';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
@@ -426,7 +476,7 @@
       try {
         if (p === 'A'){ try { f.app = firebase.app(); } catch(e){ f.app = firebase.initializeApp(BK_CFG.A); } }
         else { try { f.app = firebase.app('usointegr'); } catch(e){ f.app = firebase.initializeApp(BK_CFG.B, 'usointegr'); } }
-        f.app.auth().onAuthStateChanged(function(u){ f.user = u || null; f.pronto = true; if (!u) f.lett = null; bkLeggiProg(p); bkDisegna(); });
+        f.app.auth().onAuthStateChanged(function(u){ f.user = u || null; f.pronto = true; if (!u) f.lett = null; if (bkAperto()) bkLeggiProg(p); bkDisegna(); rgSuAccesso(p); });   /* rev 22: i backup si leggono solo col riquadro del backup aperto (bkApri li legge comunque) */
       } catch(e){ f.app = null; f.err = 'Firebase non si avvia: ' + ((e && e.message) || e); }
     });
     return true;
@@ -606,6 +656,7 @@
     bkDisegna();
   }
   function bkChiudi(){ document.getElementById('bk-velo').classList.remove('aperto'); }
+  function bkAperto(){ var v = document.getElementById('bk-velo'); return !!(v && v.classList.contains('aperto')); }
   /* ===== rev 15 (20/12/2026, Christian: «Entrambi», cioè pulsante che carica i backup nel Drive + controllo del lunedì) =====
      «☁️ Backup nel Drive»: accesso Google col permesso drive.file (lo stesso client di Collaboratori, quindi vede la stessa cartella
      «Gestionale Spazio Ireos» creata dal backup su Drive di Collaboratori, e la crea se non c'è). Carica un file NUOVO per app (gli
@@ -693,7 +744,7 @@
       });
     });
   }
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { bkChiudi(); erChiudi(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { bkChiudi(); erChiudi(); rgChiudi(); } });
 
   /* ---- rev 19 (23/12/2026, Fase 1, P10): «🩺 Errori». Legge in SOLA LETTURA il registro comune «spazioireos_errori» (libreria comune v1,
      scritto dalle app che la usano) e quello di Fogli ore «fo_errlog» (salvataggi non riusciti, solo ora e se il mese era chiuso).
@@ -738,7 +789,7 @@
   function erApri(){ document.getElementById('er-esito').innerHTML = ''; erDisegna(); document.getElementById('er-velo').classList.add('aperto'); }
   function erChiudi(){ var v = document.getElementById('er-velo'); if (v) v.classList.remove('aperto'); }
   function erTesto(){
-    return 'Errori del gestionale Spazio Ireos in questo browser (pagina integrata rev 21, ' + bkData(new Date().toISOString()) + ')\n' +
+    return 'Errori del gestionale Spazio Ireos in questo browser (pagina integrata ' + BK_REV.replace('rev', 'rev ') + ', ' + bkData(new Date().toISOString()) + ')\n' +
       erTutti().map(function(x){ return '- ' + bkData(x.t) + ' · ' + x.app + (x.rev ? ' ' + x.rev : '') + ' · ' + x.tipo + ' · ' + x.msg; }).join('\n');
   }
   function erCopia(){
@@ -753,6 +804,227 @@
     try { localStorage.removeItem('spazioireos_errori'); } catch(e){}
     erDisegna(); document.getElementById('er-esito').innerHTML = '<span class="ok">✔ Elenco svuotato.</span>';
   }
+
+  /* ---- rev 22 (25/12/2026, Fase 2, P1; Christian: «Si. Si. Browser. Per intero. Si»): «📜 Registro delle modifiche».
+     Legge in SOLA LETTURA la collection «registro» del progetto degli esterni (serve l'accesso dell'amministratore, lo stesso del backup)
+     e, se Rendicontazione progetti è collegata, «users/<uid>/registro» di quel progetto. Le righe le scrivono le app (libreria comune v2)
+     e non si possono modificare né cancellare. Filtri: periodo, app, azione, persona o oggetto. Excel A4 (ExcelJS solo al clic). ---- */
+  var RG = { righe:[], caricato:false, stato:'', err:'', errB:'', aperte:{}, dal:'', al:'', app:'', azione:'', cerca:'', da:null, a:null };
+  var RG_APP = ['Anagrafiche', 'Dipendenti', 'Collaboratori', 'Titolari P.IVA', 'Fogli ore', 'Rendicontazione progetti'];
+  var RG_CLS = { 'Anagrafiche':'ana', 'Dipendenti':'dip', 'Collaboratori':'col', 'Titolari P.IVA':'tit', 'Fogli ore':'fo', 'Rendicontazione progetti':'uso', 'USOINT':'uso' };
+  var RG_MAX = 2000, RG_VEDI = 500, RG_PRIMI = 3;
+  function rgTxtD(d){ return bkDue(d.getDate()) + '/' + bkDue(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2); }
+  function rgLeggiD(s){
+    var m = String(s || '').replace(/\s/g, '').match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/); if (!m) return null;
+    var g = +m[1], me = +m[2], a = +m[3]; if (a < 100) a += 2000;
+    var d = new Date(a, me - 1, g); return (d.getFullYear() === a && d.getMonth() === me - 1 && d.getDate() === g) ? d : null;
+  }
+  function rgMs(q){ if (!q) return 0; if (typeof q.toMillis === 'function') return q.toMillis(); if (typeof q.seconds === 'number') return q.seconds * 1000; var n = Date.parse(q); return isNaN(n) ? 0 : n; }
+  function rgQuando(q){ var ms = rgMs(q); if (!ms) return ''; var d = new Date(ms); return rgTxtD(d) + ' ' + bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()); }
+  function rgAttesa(){ var a = bkJSON('spazioireos_registro_attesa'); return Array.isArray(a) ? a.length : 0; }
+  function rgApri(){
+    if (!RG.dal){ var oggi = new Date(), da = new Date(oggi.getTime() - 30 * 864e5); RG.dal = rgTxtD(da); RG.al = rgTxtD(oggi); }
+    document.getElementById('rg-esito').innerHTML = '';
+    document.getElementById('rg-velo').classList.add('aperto');
+    bkFbInit(); rgDisegna();
+    if (bkCollegato('A') && !RG.caricato && RG.stato !== 'leggo') rgCarica();
+  }
+  function rgChiudi(){ var v = document.getElementById('rg-velo'); if (v) v.classList.remove('aperto'); }
+  function rgAperto(){ var v = document.getElementById('rg-velo'); return !!(v && v.classList.contains('aperto')); }
+  function rgSuAccesso(p){ if (!rgAperto()) return; if (RG.stato === 'leggo') return; if (bkCollegato('A') && (!RG.caricato || (p === 'B' && RG.conB !== bkCollegato('B')))) rgCarica(); else rgDisegna(); }
+  function rgLeggiFiltri(){
+    var g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
+    if (document.getElementById('rg-dal')){ RG.dal = g('rg-dal'); RG.al = g('rg-al'); RG.app = g('rg-app'); RG.azione = g('rg-az'); RG.cerca = g('rg-cerca'); }
+  }
+  function rgCarica(){
+    rgLeggiFiltri();
+    var da = rgLeggiD(RG.dal), a = rgLeggiD(RG.al);
+    if (!da || !a){ RG.err = 'Scrivi le due date come gg/mm/aa (per esempio 01/12/26).'; rgDisegna(); return; }
+    if (a < da){ RG.err = 'La data «Al» viene prima di «Dal».'; rgDisegna(); return; }
+    if (!bkCollegato('A')){ rgDisegna(); return; }
+    var fino = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1), TS = firebase.firestore.Timestamp;
+    RG.err = ''; RG.errB = ''; RG.stato = 'leggo'; RG.da = da; RG.a = a; rgDisegna();
+    var q = function(ref){ return ref.where('quando', '>=', TS.fromDate(da)).where('quando', '<', TS.fromDate(fino)).orderBy('quando', 'desc').limit(RG_MAX).get(); };
+    var righe = [];
+    var pA = q(bkFb.A.app.firestore().collection('registro')).then(function(s){ s.forEach(function(d){ var x = d.data() || {}; x.__id = d.id; righe.push(x); }); });
+    RG.colB = bkCollegato('B'); var pB = RG.colB ? q(bkFb.B.app.firestore().collection('users').doc(bkFb.B.user.uid).collection('registro')).then(function(s){ s.forEach(function(d){ var x = d.data() || {}; x.__id = 'B' + d.id; if (!x.app || x.app === 'USOINT') x.app = 'Rendicontazione progetti'; righe.push(x); }); }, function(e){ RG.errB = bkErr(e); }) : Promise.resolve();
+    pA.then(function(){ return pB; }).then(function(){
+      righe.sort(function(x, y){ return rgMs(y.quando) - rgMs(x.quando); });
+      RG.righe = righe; RG.caricato = true; RG.stato = ''; RG.aperte = {}; RG.conB = !!RG.colB; RG.rifai = false; rgDisegna(); if (RG.conB !== bkCollegato('B')) rgCarica();
+    }, function(e){ RG.stato = ''; RG.caricato = false; RG.err = 'Non riesco a leggere il registro: ' + bkErr(e) + '. (Le regole del registro sono pubblicate in console?)'; rgDisegna(); });
+  }
+  function rgTestoRiga(x){
+    var o = x.oggetto || {}, t = [x.app, x.azione, x.chi, x.nota, o.nome, o.codice, o.documento, o.incarico, o.mese];
+    (x.campi || []).forEach(function(c){ t.push(c.c, c.p, c.d); });
+    return t.join(' ').toLowerCase();
+  }
+  function rgFiltrate(){
+    var c = String(RG.cerca || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return RG.righe.filter(function(x){
+      if (RG.app && x.app !== RG.app) return false;
+      if (RG.azione && x.azione !== RG.azione) return false;
+      if (c && rgTestoRiga(x).indexOf(c) < 0) return false;
+      return true;
+    });
+  }
+  function rgCambio(c){
+    var p = c.p === '' ? '<span class="rg-vuoto-v">(vuoto)</span>' : '<span class="rg-p">' + bkEsc(c.p) + '</span>';
+    var d = c.d === '' ? '<span class="rg-vuoto-v">(vuoto)</span>' : '<span class="rg-d">' + bkEsc(c.d) + '</span>';
+    return '<div>' + bkEsc(c.c) + ': ' + p + ' → ' + d + '</div>';
+  }
+  function rgOggetto(o){
+    o = o || {}; var sotto = [];
+    if (o.codice) sotto.push(o.codice); if (o.incarico) sotto.push(o.incarico); if (o.documento) sotto.push(o.documento); if (o.mese) sotto.push(o.mese);
+    if (o.tipo && !sotto.length) sotto.push(o.tipo);
+    return '<b>' + bkEsc(o.nome || '—') + '</b>' + (sotto.length ? '<span>' + bkEsc(sotto.join(' · ')) + '</span>' : '');
+  }
+  function rgDisegna(){
+    var el = document.getElementById('rg-corpo'); if (!el) return;
+    var h = '', f = bkFb.A;
+    if (!bkCollegato('A')){
+      h += '<p>Per leggere il registro serve l’accesso dell’<b>amministratore</b> (' + bkEsc(BK_ADMIN) + '), lo stesso del «📦 Backup».' + (f.user ? ' Adesso in questo browser c’è un altro account.' : '') + '</p>';
+      h += '<div class="rg-acc"><label>Password dell’amministratore<input id="rg-pw" type="password" autocomplete="current-password"></label><button class="bk-scar" id="rg-ok" type="button" onclick="rgAccedi()">&#128273; Collega</button></div>';
+      if (f.err) h += '<p class="rg-ko">' + bkEsc(f.err) + '</p>';
+      el.innerHTML = h; document.getElementById('rg-excel').disabled = true; return;
+    }
+    var az = {}; RG.righe.forEach(function(x){ if (x.azione) az[x.azione] = 1; });
+    h += '<div class="rg-filtri">' +
+      '<label>Dal<input class="rg-data" id="rg-dal" value="' + bkEsc(RG.dal) + '" placeholder="gg/mm/aa"></label>' +
+      '<label>Al<input class="rg-data" id="rg-al" value="' + bkEsc(RG.al) + '" placeholder="gg/mm/aa"></label>' +
+      '<label>App<select id="rg-app" onchange="rgLeggiFiltri();rgDisegna()"><option value="">Tutte le app</option>' + RG_APP.map(function(a){ return '<option' + (RG.app === a ? ' selected' : '') + '>' + bkEsc(a) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Azione<select id="rg-az" onchange="rgLeggiFiltri();rgDisegna()"><option value="">Tutte le azioni</option>' + Object.keys(az).sort().map(function(a){ return '<option' + (RG.azione === a ? ' selected' : '') + '>' + bkEsc(a) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Persona o oggetto<input class="rg-cerca" id="rg-cerca" value="' + bkEsc(RG.cerca) + '" placeholder="cognome, codice o progetto" oninput="rgCercaOra()"></label>' +
+      '<button class="bk-scar" id="rg-carica" type="button" onclick="rgCarica()">&#128260; Carica</button></div>';
+    if (RG.err) h += '<p class="rg-ko">' + bkEsc(RG.err) + '</p>';
+    var n = rgAttesa(); if (n) h += '<div class="rg-att">⚠️ In questo browser ' + (n === 1 ? 'c’è 1 riga' : 'ci sono ' + n + ' righe') + ' del registro non ancora scritte: partono da sole al prossimo salvataggio dell’app.</div>';
+    if (RG.stato === 'leggo') h += '<p class="rg-info">Leggo il registro…</p>';
+    else if (RG.caricato){
+      var L = rgFiltrate();
+      h += '<div class="rg-info">' + bkPl(L.length, 'riga', 'righe') + (L.length !== RG.righe.length ? ' su ' + RG.righe.length : '') + ' dal ' + rgTxtD(RG.da) + ' al ' + rgTxtD(RG.a) + ' · progetto degli esterni' + (bkCollegato('B') ? ' e Rendicontazione progetti' : ' (Rendicontazione progetti non collegata: collegala dal «📦 Backup»)') +
+        (RG.righe.length >= RG_MAX ? ' · ⚠️ lette le ultime ' + RG_MAX + ': stringi il periodo' : '') + (L.length > RG_VEDI ? ' · si vedono le prime ' + RG_VEDI + ' (l’Excel le ha tutte)' : '') + '</div>';
+      if (RG.errB) h += '<p class="rg-ko">Rendicontazione progetti: ' + bkEsc(RG.errB) + '</p>';
+      if (!L.length) h += '<p class="er-vuoto">Nessuna modifica in questo periodo' + (RG.app || RG.azione || RG.cerca ? ' con questi filtri' : '') + '.</p>';
+      else {
+        h += '<div class="rg-scorri"><table class="rg-tab"><thead><tr><th>Quando</th><th>App</th><th>Chi</th><th>Che cosa</th><th>Azione</th><th>Cambiamenti (prima → dopo)</th></tr></thead><tbody>';
+        L.slice(0, RG_VEDI).forEach(function(x){
+          var c = x.campi || [], tutti = RG.aperte[x.__id], vis = tutti ? c : c.slice(0, RG_PRIMI), resto = c.length - vis.length, oltre = c.length >= 200 ? (x.nCampi || 0) - c.length : 0;
+          var cl = RG_CLS[x.app] || '';
+          h += '<tr><td>' + bkEsc(rgQuando(x.quando)) + '</td><td><span class="rg-app ' + cl + '">' + bkEsc(x.app || '?') + '</span><span class="rg-rev">' + bkEsc(x.rev || '') + '</span></td>' +
+            '<td>' + bkEsc(x.chi === BK_ADMIN ? 'amministrazione' : (x.chi || x.uid || '')) + '</td><td class="rg-ogg">' + rgOggetto(x.oggetto) + '</td><td>' + bkEsc(x.azione || '') + '</td><td class="rg-cambi">' +
+            vis.map(rgCambio).join('') +
+            (resto > 0 ? '<button class="rg-altri" data-col-tieni type="button" onclick="rgAltri(\'' + bkEsc(x.__id) + '\')">▾ altri ' + bkPl(resto, 'cambiamento', 'cambiamenti') + '</button>' : (tutti && c.length > RG_PRIMI ? '<button class="rg-altri" data-col-tieni type="button" onclick="rgAltri(\'' + bkEsc(x.__id) + '\')">▴ meno</button>' : '')) +
+            (oltre > 0 ? '<div class="rg-nota">… e altri ' + oltre + ' non scritti nel registro (più di 200 in un salvataggio)</div>' : '') +
+            (x.nota ? '<div class="rg-nota">' + bkEsc(x.nota) + '</div>' : '') + '</td></tr>';
+        });
+        h += '</tbody></table></div>';
+      }
+    }
+    el.innerHTML = h;
+    document.getElementById('rg-excel').disabled = !(RG.caricato && rgFiltrate().length);
+  }
+  var _rgT = null;
+  function rgCercaOra(){ clearTimeout(_rgT); _rgT = setTimeout(function(){ var e = document.getElementById('rg-cerca'), pos = e ? e.selectionStart : 0; rgLeggiFiltri(); rgDisegna(); var e2 = document.getElementById('rg-cerca'); if (e2){ e2.focus(); try { e2.setSelectionRange(pos, pos); } catch(x){} } }, 250); }
+  function rgAltri(id){ rgLeggiFiltri(); RG.aperte[id] = !RG.aperte[id]; rgDisegna(); }
+  function rgAccedi(){
+    var f = bkFb.A, pw = document.getElementById('rg-pw');
+    if (!f.app){ f.err = 'Firebase non caricato: controlla la linea e riapri il riquadro'; rgDisegna(); return; }
+    f.err = ''; var b = document.getElementById('rg-ok'); if (b) b.disabled = true;
+    f.app.auth().signInWithEmailAndPassword(BK_ADMIN, String(pw && pw.value || '')).then(function(){ f.lett = null; }, function(e){ f.err = 'Accesso non riuscito: ' + bkErr(e); rgDisegna(); });
+  }
+  function rgExcel(){
+    var L = rgFiltrate(); if (!L.length) return;
+    var es = document.getElementById('rg-esito'), righe = [];
+    L.forEach(function(x){
+      var ms = rgMs(x.quando), d = ms ? new Date(ms) : null, o = x.oggetto || {};
+      var base = [d ? new Date(d.getFullYear(), d.getMonth(), d.getDate()) : null, d ? bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()) : '', x.app || '', x.rev || '', x.chi === BK_ADMIN ? 'amministrazione' : (x.chi || x.uid || ''),
+        [o.nome, o.codice, o.incarico, o.documento, o.mese].filter(Boolean).join(' · '), x.azione || ''];
+      var c = x.campi || [];
+      if (!c.length) righe.push({ c: base.concat(['', '', '', x.nota || '']) });
+      c.forEach(function(k, i){ righe.push({ c: (i ? [null, '', '', '', '', '', ''] : base).concat([k.c, k.p, k.d, i ? '' : (x.nota || '') + ((x.nCampi || 0) > c.length && c.length >= 200 ? ' (registrati ' + c.length + ' cambiamenti su ' + x.nCampi + ')' : '')]) }); });
+    });
+    var nome = 'Registro delle modifiche - ' + (function(){ var n = new Date(); return bkDue(n.getDate()) + BK_MESI[n.getMonth()] + String(n.getFullYear()).slice(2) + ' - ' + BK_REV + ' - ' + bkDue(n.getHours()) + '.' + bkDue(n.getMinutes()); })() + '.xlsx';
+    es.innerHTML = 'Preparo l’Excel…';
+    xa4Report({ file:nome, titolo:'REGISTRO DELLE MODIFICHE', soggetto:'Registro delle modifiche', rif:'Dal ' + rgTxtD(RG.da) + ' al ' + rgTxtD(RG.a),
+      fogli:[{ nome:'Registro', orient:'landscape', sottotitolo:'Chi ha cambiato che cosa, e quando, nelle app del gestionale' + (RG.app ? ' · app: ' + RG.app : '') + (RG.azione ? ' · azione: ' + RG.azione : '') + (RG.cerca ? ' · ricerca: «' + RG.cerca + '»' : ''),
+        colonne:[{ tit:'Data', larg:9, tipo:'data', al:'center' }, { tit:'Ora', larg:6, al:'center' }, { tit:'App', larg:14 }, { tit:'Rev.', larg:7 }, { tit:'Chi', larg:14 }, { tit:'Che cosa', larg:24 }, { tit:'Azione', larg:16 },
+          { tit:'Campo', larg:20 }, { tit:'Prima', larg:22 }, { tit:'Dopo', larg:22 }, { tit:'Nota', larg:18 }],
+        righe:righe, note:['Una riga per ogni campo cambiato; la data e l’ora sono quelle del server di Google al momento del salvataggio. Le righe del registro non si possono modificare né cancellare.'] }] })
+    .then(function(){ es.innerHTML = '<span class="ok">✔ Excel scaricato: ' + bkEsc(nome) + '</span>'; }, function(e){ es.innerHTML = '<span class="ko">Excel non riuscito: ' + bkEsc((e && e.message) || e) + '</span>'; });
+  }
+
+  /* ===== Report Excel A4 (standard di Christian del 12/12/2026, §10.9): stesso modulo di Collaboratori rev 33 / Fogli ore rev 38, ES5, ExcelJS solo al clic ===== */
+  var XA4_URL="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
+  var _xa4P=null;
+  function xa4Carica(){
+    if(window.ExcelJS)return Promise.resolve(window.ExcelJS);
+    if(_xa4P)return _xa4P;
+    _xa4P=new Promise(function(ok,ko){var s=document.createElement("script");s.src=XA4_URL;s.onload=function(){window.ExcelJS?ok(window.ExcelJS):ko(new Error("ExcelJS non caricata"))};s.onerror=function(){_xa4P=null;ko(new Error("Non riesco a scaricare la libreria Excel: controlla la linea e riprova."))};document.head.appendChild(s)});
+    return _xa4P;
+  }
+  var XA4_FMT={testo:"@",ore:"#,##0.00",euro:"€ #,##0.00",perc:"0.00%",intero:"#,##0",data:"dd/mm/yy",dec3:"#,##0.000"};
+  var XA4_COL={blu:"FF1F4E82",bluChiaro:"FFEAF1F9",alt:"FFF5F8FC",gruppo:"FFDCE7F5",subtot:"FFEEF3FA",tot:"FFFFF2C2",bordo:"FFB5C9E3",bordoTot:"FF1F4E82",tit:"FF0E3460",grigio:"FF475569"};
+  /* opz: {file, titolo (F.titolo lo sostituisce nel suo foglio), sottotitolo, rif (data di riferimento), soggetto, fogli:[{nome, orient ("auto"|"portrait"|"landscape"), colonne:[{tit, larg, tipo, al}], righe:[{c:[...], t:"dato"|"gruppo"|"subtot"|"totale"|"nota"}], note:[testi]}]} */
+  function xa4Report(opz){
+    return xa4Carica().then(function(EJ){
+      var wb=new EJ.Workbook();wb.creator="Christian";wb.lastModifiedBy="Christian";wb.company="Spazio Ireos Soc. Coop. Sociale";wb.title=opz.titolo||"";wb.subject=opz.soggetto||"";wb.created=new Date();wb.modified=new Date();
+      (opz.fogli||[]).forEach(function(F){xa4Foglio(wb,opz,F)});
+      return wb.xlsx.writeBuffer();
+    }).then(function(buf){
+      var blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=opz.file;document.body.appendChild(a);a.click();
+      setTimeout(function(){try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},1500);
+      return true;
+    });
+  }
+  function xa4Nome(n){n=String(n||"Foglio").replace(/[\\\/\?\*\[\]:]/g," ").trim();return n.slice(0,31)||"Foglio"}
+  function xa4Foglio(wb,opz,F){
+    var cols=F.colonne||[];var nc=Math.max(1,cols.length);
+    var largTot=0;cols.forEach(function(c){largTot+=(c.larg||12)});
+    var orient=F.orient&&F.orient!=="auto"?F.orient:(largTot>110?"landscape":"portrait");
+    var ws=wb.addWorksheet(xa4Nome(F.nome),{properties:{defaultRowHeight:16},views:[{state:"frozen",ySplit:0,showGridLines:false}]});
+    ws.pageSetup={paperSize:9,orientation:orient,fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.4,right:0.4,top:0.55,bottom:0.6,header:0.25,footer:0.3}};
+    ws.headerFooter={oddFooter:"&L&8Spazio Ireos Soc. Coop. Sociale — "+String(opz.titolo||"").replace(/&/g,"&&")+"&R&8Pagina &P di &N",evenFooter:"&L&8Spazio Ireos Soc. Coop. Sociale&R&8Pagina &P di &N"};
+    cols.forEach(function(c,i){ws.getColumn(i+1).width=c.larg||12});
+    var r=1;
+    var tit=ws.getRow(r);tit.getCell(1).value=F.titolo||opz.titolo||"";   /* titolo proprio del foglio, se c'è */tit.getCell(1).font={name:"Calibri",size:15,bold:true,color:{argb:XA4_COL.tit}};tit.height=22;ws.mergeCells(r,1,r,nc);r++;
+    if(F.sottotitolo||opz.sottotitolo){var st=ws.getRow(r);st.getCell(1).value=F.sottotitolo||opz.sottotitolo;st.getCell(1).font={name:"Calibri",size:11,bold:true,color:{argb:XA4_COL.blu}};st.getCell(1).alignment={wrapText:true,vertical:"top"};st.height=Math.max(16,15*Math.ceil(String(F.sottotitolo||opz.sottotitolo).length/Math.max(40,largTot*1.05)));ws.mergeCells(r,1,r,nc);r++}
+    var info=ws.getRow(r);info.getCell(1).value=(opz.rif?opz.rif+" · ":"")+"Spazio Ireos Soc. Coop. Sociale · creato il "+xa4Oggi();info.getCell(1).font={name:"Calibri",size:9,italic:true,color:{argb:XA4_COL.grigio}};ws.mergeCells(r,1,r,nc);r++;
+    r++;
+    var hr=r;var hrow=ws.getRow(r);
+    cols.forEach(function(c,i){var cell=hrow.getCell(i+1);cell.value=c.tit;cell.font={name:"Calibri",size:10,bold:true,color:{argb:"FFFFFFFF"}};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:XA4_COL.blu}};cell.alignment={horizontal:"center",vertical:"middle",wrapText:true};cell.border=xa4Bordi(XA4_COL.blu)});
+    hrow.height=Math.max(20,14*xa4Righe(cols));
+    ws.views=[{state:"frozen",ySplit:hr,showGridLines:false}];
+    ws.pageSetup.printTitlesRow=hr+":"+hr;
+    r++;var alt=0;
+    (F.righe||[]).forEach(function(R){
+      var row=ws.getRow(r);var t=R.t||"dato";
+      if(R.salto&&r>hr+1){try{ws.getRow(r-1).addPageBreak()}catch(e){}}   /* rev 38: nuova pagina prima di questa riga */
+      var fill=null;if(t==="dato"){fill=R.fondo||((alt%2)?XA4_COL.alt:null);alt++}else if(t==="gruppo")fill=XA4_COL.gruppo;else if(t==="subtot")fill=XA4_COL.subtot;else if(t==="totale")fill=XA4_COL.tot;else alt=0;
+      if(t==="gruppo"||t==="totale"||t==="subtot")alt=0;
+      for(var i=0;i<nc;i++){var c=cols[i]||{};var v=R.c[i];var cell=row.getCell(i+1);
+        if(v===undefined||v===null||v==="")cell.value=null;else cell.value=v;
+        var tipo=c.tipo||"testo";
+        if((typeof v==="number"||v instanceof Date)&&XA4_FMT[tipo])cell.numFmt=XA4_FMT[tipo];   /* le date vere prendono gg/mm/aa */
+        cell.font={name:"Calibri",size:(F.compatta?9:10),bold:(t!=="dato"&&t!=="nota"),italic:(t==="nota"),color:{argb:t==="totale"?"FF3A2E00":(t==="nota"?XA4_COL.grigio:"FF111111")}};
+        cell.alignment=(t!=="dato"&&!R.unisciDa&&typeof v==="string")?{vertical:"middle",wrapText:false,horizontal:"left"}:{vertical:"top",wrapText:(tipo==="testo"),horizontal:c.al||((tipo==="testo")?"left":"right")};   /* rev 38: le scritte di gruppi e totali a sinistra, su una riga */
+        if(fill)cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:fill}};
+        cell.border=(t==="totale")?{top:{style:"medium",color:{argb:XA4_COL.bordoTot}},bottom:{style:"medium",color:{argb:XA4_COL.bordoTot}},left:{style:"thin",color:{argb:XA4_COL.bordo}},right:{style:"thin",color:{argb:XA4_COL.bordo}}}:xa4Bordi(XA4_COL.bordo);
+      }
+      if((t==="gruppo"||t==="subtot")&&R.unisci){ws.mergeCells(r,1,r,nc)}
+      if(F.compatta&&t==="dato")row.height=13;
+      if(R.unisciDa&&R.unisciDa<nc){var lw=0;for(var u=R.unisciDa-1;u<nc;u++)lw+=(cols[u]&&cols[u].larg)||12;ws.mergeCells(r,R.unisciDa,r,nc);row.getCell(R.unisciDa).alignment={vertical:"top",wrapText:true,horizontal:"left"};row.height=Math.max(15,13.5*Math.ceil(String(R.c[R.unisciDa-1]||"").length/Math.max(20,lw*1.05)))}   /* testo lungo su più colonne (Collaboratori rev 33) */   /* rev 38: righe basse per i fogli lunghi (Backup) */
+      r++;
+    });
+    if(F.note&&F.note.length){r++;F.note.forEach(function(n){var nr=ws.getRow(r);nr.getCell(1).value=n;nr.getCell(1).font={name:"Calibri",size:9,italic:true,color:{argb:XA4_COL.grigio}};nr.getCell(1).alignment={wrapText:true,vertical:"top"};ws.mergeCells(r,1,r,nc);nr.height=Math.max(14,13*Math.ceil(String(n).length/Math.max(40,largTot*1.1)));r++})}
+    ws.pageSetup.printArea="A1:"+xa4Lettera(nc)+(r-1);
+    return ws;
+  }
+  function xa4Righe(cols){var m=1;cols.forEach(function(c){var w=Math.max(4,(c.larg||12)-1);var n=Math.ceil(String(c.tit||"").length/w);if(n>m)m=n});return Math.min(m,4)}
+  function xa4Bordi(col){var b={style:"thin",color:{argb:col}};return {top:b,left:b,bottom:b,right:b}}
+  function xa4Lettera(n){var s="";while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+  function xa4Oggi(){var d=new Date();function p(n){return (n<10?"0":"")+n}return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+String(d.getFullYear()).slice(-2)}   /* gg/mm/aa: kng di Christian, punto 8 */
+  /* ===== fine Report Excel A4 ===== */
+  
   erBadge();
   window.addEventListener('storage', function(e){ if (!e.key || e.key === 'spazioireos_errori' || e.key === 'fo_errlog') { erBadge(); if (document.getElementById('er-velo').classList.contains('aperto')) erDisegna(); } });
 </script>

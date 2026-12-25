@@ -12,7 +12,7 @@ const senzaIcone = t => t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B07\u21A9
     await ctx.addInitScript(s => { try { if (!localStorage.getItem('__s14')) { localStorage.setItem('__s14', '1'); for (const k in s) localStorage.setItem(k, s[k]); } } catch (e) {} }, SEME);
     const page = await ctx.newPage(); page._err = []; page.on('pageerror', e => page._err.push(e.message)); page.on('dialog', d => d.accept());
     await page.goto(BASE + '/' + cart + '/index.html'); await page.waitForTimeout(1200); return { ctx, page }; }
-  const el = p => p.$$eval('button', bs => bs.filter(x => x.id !== 'btn-errori' && !x.closest('#er-velo')).map(x => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), c: x.getAttribute('data-col') || '', bg: getComputedStyle(x).backgroundColor, fg: getComputedStyle(x).color, h: Math.round(x.getBoundingClientRect().height), id: x.id })));
+  const el = p => p.$$eval('button', bs => bs.filter(x => x.id !== 'btn-errori' && x.id !== 'btn-registro' && !x.closest('#er-velo') && !x.closest('#rg-velo'))  /* rev 22: anche 📜 e il riquadro del registro esclusi */.map(x => ({ t: x.innerText.replace(/\s+/g, ' ').trim(), c: x.getAttribute('data-col') || '', bg: getComputedStyle(x).backgroundColor, fg: getComputedStyle(x).color, h: Math.round(x.getBoundingClientRect().height), id: x.id })));
   const V = await apri('integrata13'); await V.page.click('#btn-backup'); await V.page.waitForTimeout(400); const e13 = await el(V.page);
   const bar13 = await V.page.evaluate(() => Math.round(document.querySelector('.barra').getBoundingClientRect().height));
   c('I00', 'la rev 13 non ha data-col', e13.length, e13.every(x => !x.c));

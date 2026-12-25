@@ -480,3 +480,6 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 ## Dipendenti ver252, USOINT ver191, pagina integrata rev 21 (24/12/2026, sul ramo): libreria comune v1 nelle ultime due app
 `int-rev21.cjs` **24/0**: Dipendenti (D01-D09), USOINT (U01-U09), pagina integrata (I01-I06). Copie di confronto in `comune/.banco/`:
 `dip251`, `uso190`, `int20` (dalla storia git, con `localizza.py`, la pagina integrata con `--integrata`).
+
+## Fase 2a (25/12/2026, sul ramo)
+`comune-v2.cjs` 31/0 (libreria v2, senza browser). `int-rev22.cjs` 30/0 (pagina integrata rev 22, visore «📜 Registro»; serve la copia della rev 21 in `comune/.banco/int21` fatta con `git show <rev 21>:integrata/index.html` + `localizza.py --integrata`). `int-rev11` I02 e `int-rev14` aggiornati alla barra nuova.

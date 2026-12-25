@@ -27,3 +27,20 @@ Le app stanno tutte su `spazioireos.github.io`, quindi caricano tutte lo stesso 
 **Chi la usa**: Anagrafiche dalla rev 14. **Prove**: `collaudo/comune-v1.cjs` (25/0, senza browser) e `anagrafiche/collaudo/fa-rev14.cjs`.
 Al banco comune la libreria è servita in `lib/gestionale-v1.js` (`prepara-comune.sh`, `localizza.py`).
 ⚠️ Il registro degli errori non si vede ancora a video: la schermata che lo mostra arriverà (P10, Fase 1) con l'anteprima.
+
+## v2 (25/12/2026, Fase 2, P1: registro delle modifiche)
+
+`comune/v2/gestionale.js` = la v1 **identica** (`versione: "v2"`) più `GSI.registro`. Christian, 25/12/2026: «Si. Si. Browser. Per intero. Si».
+
+| Parte | Che cosa fa |
+|---|---|
+| `GSI.registro.differenze(prima, dopo, {etichette, ignora})` | i campi cambiati fra due oggetti, `[{c, p, d}]` (etichetta, prima, dopo), valori **per intero** (al più 200 caratteri l'uno); sì/no per i vero/falso, virgola nei numeri. |
+| `GSI.registro.scrivi(coll, dest, riga, utente)` | aggiunge una riga `{quando: ora del server, uid, chi, app, rev, azione, oggetto, campi (al più 200), nCampi, nota}`. Se non si scrive entro 10 s resta in attesa nel browser (`spazioireos_registro_attesa`, al più 300) e va nel registro degli errori. Non lancia mai errori. |
+| `GSI.registro.riprova(coll, dest, utente)` | rimanda le righe in attesa dello stesso account, con la nota «scritta in ritardo: salvataggio del …». |
+| `GSI.registro.inAttesa(dest)` | quante righe aspettano in questo browser. |
+
+Destinazioni: «esterni» (collection `registro` del progetto `spazio-ireos-foglio-ore`) e «usoint» (`users/<uid>/registro` del progetto `rendicontazione-usoint`).
+Le righe non si modificano e non si cancellano (regole `regole-25dic26.rules` di Fogli ore e `regole-usoint-25dic26.rules` di questo repository, **da pubblicare da Christian**).
+**Chi la usa (sul ramo di lavoro)**: Anagrafiche rev 17, Titolari P.IVA rev 14; le legge la pagina integrata rev 22 («📜 Registro»).
+**Prove**: `collaudo/comune-v2.cjs` 31/0 (dentro anche la prova della v1 rifatta sulla v2: 25/0). Al banco: `lib/gestionale-v2.js`.
+
