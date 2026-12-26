@@ -46,12 +46,15 @@ const SPIA = () => {
     'integrata (pagina esterna)': k => k === 'spazioireos_integrato_tab' || k === 'spazioireos_errori' /* rev 19: registro comune degli errori (libreria v1), letto e svuotato dal riquadro «🩺» */
   };
   /* rev 19: la pagina integrata LEGGE (solo get) il registro di Fogli ore fo_errlog; attesa aggiornata, non aggirata */
-  const soloLettura = { 'integrata (pagina esterna)': x => x === 'get fo_errlog' };
-  const condivise = { spazioireos_errori: 'registro comune degli errori (libreria v1)', fo_errlog: 'scritto da Fogli ore, letto dalla pagina integrata' };
+  const soloLettura = { 'integrata (pagina esterna)': x => x === 'get fo_errlog' || x === 'get spazioireos_opoc_registro' /* rev 23 */ };
+  const condivise = { spazioireos_errori: 'registro comune degli errori (libreria v1)', fo_errlog: 'scritto da Fogli ore, letto dalla pagina integrata',
+    spazioireos_registro_attesa: 'righe del registro in attesa (libreria v2, Fase 2: ogni app vede solo le sue)', spazioireos_opoc_registro: 'registro di Collaboratori (rev 46), letto dalla pagina integrata (rev 23)' };
+  /* Fase 2 (libreria v2): la coda comune delle righe del registro è una chiave della libreria, non dell'app (attesa aggiornata, non aggirata) */
+  const comuni = k => k === 'spazioireos_registro_attesa' || k === 'spazioireos_errori';
   const tutte = {};
   for (const app in chiavi) {
     const usate = [...new Set(chiavi[app].filter(x => x[0] !== 'key').map(x => x[0] + ' ' + x[1]))];
-    const estranee = usate.filter(x => { const k = x.slice(4); return x[0] !== 'C' && !propri[app](k) && !(soloLettura[app] && soloLettura[app](x)) && k !== 'debug'; });
+    const estranee = usate.filter(x => { const k = x.slice(4); return x[0] !== 'C' && !propri[app](k) && !comuni(k) && !(soloLettura[app] && soloLettura[app](x)) && k !== 'debug'; });
     const lib = usate.filter(x => x.slice(4) === 'debug');
     const clear = chiavi[app].some(x => x[0] === 'CLEAR');
     const nKey = chiavi[app].filter(x => x[0] === 'key').length;

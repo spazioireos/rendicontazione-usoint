@@ -253,7 +253,7 @@
   <header class="barra">
     <div class="tit-col">
       <div class="titolo"><span class="pallino"></span>SPAZIO IREOS · Gestionale integrato</div>
-      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 22 · 25dic26</span>
+      <span class="rev" title="Revisione di questa pagina: serve a capire a colpo d'occhio se stai vedendo la versione aggiornata">rev 23 · 26dic26</span>
     </div>
     <div class="rev-col">
       <div class="rev-az">
@@ -414,7 +414,7 @@
      rimette col «Ripristina»/«Importa» di quell'app: nessun sistema di ripristino nuovo. Titolari comprende il modello Word (oggi solo nel
      browser) e, se si sceglie, i documenti firmati. In fondo, l'ultimo backup nel Drive e l'elenco dei file nella cartella. Non scrive niente
      né nelle app né nel database (non si esce mai: nessun signOut). */
-  var BK_REV = 'rev22';
+  var BK_REV = 'rev23';
   var BK_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
   function bkDue(n){ return (n < 10 ? '0' : '') + n; }
   function bkNomeFile(app){
@@ -433,7 +433,8 @@
     var mod = bkJSON('spazioireos_opoc_modello'); if (!mod || !mod.b64) mod = null;
     var li = bkJSON('spazioireos_opoc_listino'); if (!li || !li.length) li = [];
     var be = bkJSON('spazioireos_opoc_belfiore'); if (!be || typeof be !== 'object') be = {};
-    return { dati:{ formato:'opoc-3', versione:3, creato:new Date().toISOString(), operatori:op, modello:mod, listino:li, belfiore:be },
+    var rg = bkJSON('spazioireos_opoc_registro'); if (!Array.isArray(rg)) rg = [];   /* rev 23: anche il registro delle modifiche di Collaboratori, come pacchetto() della rev 46 */
+    return { dati:{ formato:'opoc-3', versione:3, creato:new Date().toISOString(), operatori:op, modello:mod, listino:li, belfiore:be, registro:rg },
              info: bkPl(op.length, 'scheda', 'schede') + ' — i dati dell’app (stanno solo in questo browser)' };
   }
   function bkLocUso(){
@@ -822,16 +823,25 @@
   function rgMs(q){ if (!q) return 0; if (typeof q.toMillis === 'function') return q.toMillis(); if (typeof q.seconds === 'number') return q.seconds * 1000; var n = Date.parse(q); return isNaN(n) ? 0 : n; }
   function rgQuando(q){ var ms = rgMs(q); if (!ms) return ''; var d = new Date(ms); return rgTxtD(d) + ' ' + bkDue(d.getHours()) + '.' + bkDue(d.getMinutes()); }
   function rgAttesa(){ var a = bkJSON('spazioireos_registro_attesa'); return Array.isArray(a) ? a.length : 0; }
+  /* rev 23 (26/12/2026, Fase 2c; Christian: «Prepara il passo 2c»): il registro di Collaboratori sta nel browser (rev 46, chiave «spazioireos_opoc_registro»):
+     qui si legge anche quello, senza bisogno dell'accesso, e si mescola alle righe del cloud. */
+  function rgLocTutte(){ var a = bkJSON('spazioireos_opoc_registro'); return Array.isArray(a) ? a : []; }
+  function rgLocali(da, fino){
+    var t0 = da.getTime(), t1 = fino.getTime(), out = [];
+    rgLocTutte().forEach(function(r, i){ if (!r || typeof r !== 'object') return; var ms = rgMs(r.quando); if (!ms || ms < t0 || ms >= t1) return;
+      var x = {}; for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) x[k] = r[k]; x.__id = 'L' + (r.id || i); x.__loc = true; if (!x.app) x.app = 'Collaboratori'; out.push(x); });
+    return out;
+  }
   function rgApri(){
     if (!RG.dal){ var oggi = new Date(), da = new Date(oggi.getTime() - 30 * 864e5); RG.dal = rgTxtD(da); RG.al = rgTxtD(oggi); }
     document.getElementById('rg-esito').innerHTML = '';
     document.getElementById('rg-velo').classList.add('aperto');
     bkFbInit(); rgDisegna();
-    if (bkCollegato('A') && !RG.caricato && RG.stato !== 'leggo') rgCarica();
+    if ((bkCollegato('A') || rgLocTutte().length) && !RG.caricato && RG.stato !== 'leggo') rgCarica();
   }
   function rgChiudi(){ var v = document.getElementById('rg-velo'); if (v) v.classList.remove('aperto'); }
   function rgAperto(){ var v = document.getElementById('rg-velo'); return !!(v && v.classList.contains('aperto')); }
-  function rgSuAccesso(p){ if (!rgAperto()) return; if (RG.stato === 'leggo') return; if (bkCollegato('A') && (!RG.caricato || (p === 'B' && RG.conB !== bkCollegato('B')))) rgCarica(); else rgDisegna(); }
+  function rgSuAccesso(p){ if (!rgAperto()) return; if (RG.stato === 'leggo') return; if (bkCollegato('A') && (!RG.caricato || RG.soloLoc || (p === 'B' && RG.conB !== bkCollegato('B')))) rgCarica(); else rgDisegna(); }
   function rgLeggiFiltri(){
     var g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
     if (document.getElementById('rg-dal')){ RG.dal = g('rg-dal'); RG.al = g('rg-al'); RG.app = g('rg-app'); RG.azione = g('rg-az'); RG.cerca = g('rg-cerca'); }
@@ -841,14 +851,20 @@
     var da = rgLeggiD(RG.dal), a = rgLeggiD(RG.al);
     if (!da || !a){ RG.err = 'Scrivi le due date come gg/mm/aa (per esempio 01/12/26).'; rgDisegna(); return; }
     if (a < da){ RG.err = 'La data «Al» viene prima di «Dal».'; rgDisegna(); return; }
-    if (!bkCollegato('A')){ rgDisegna(); return; }
-    var fino = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1), TS = firebase.firestore.Timestamp;
+    var fino = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1);
+    if (!bkCollegato('A')){   /* rev 23: senza accesso, solo il registro di Collaboratori di questo browser */
+      if (!rgLocTutte().length){ rgDisegna(); return; }
+      var loc = rgLocali(da, fino); loc.sort(function(x, y){ return rgMs(y.quando) - rgMs(x.quando); });
+      RG.err = ''; RG.errB = ''; RG.da = da; RG.a = a; RG.righe = loc; RG.nLoc = loc.length; RG.caricato = true; RG.soloLoc = true; RG.stato = ''; RG.aperte = {}; RG.conB = false; rgDisegna(); return;
+    }
+    var TS = firebase.firestore.Timestamp;
     RG.err = ''; RG.errB = ''; RG.stato = 'leggo'; RG.da = da; RG.a = a; rgDisegna();
     var q = function(ref){ return ref.where('quando', '>=', TS.fromDate(da)).where('quando', '<', TS.fromDate(fino)).orderBy('quando', 'desc').limit(RG_MAX).get(); };
     var righe = [];
     var pA = q(bkFb.A.app.firestore().collection('registro')).then(function(s){ s.forEach(function(d){ var x = d.data() || {}; x.__id = d.id; righe.push(x); }); });
     RG.colB = bkCollegato('B'); var pB = RG.colB ? q(bkFb.B.app.firestore().collection('users').doc(bkFb.B.user.uid).collection('registro')).then(function(s){ s.forEach(function(d){ var x = d.data() || {}; x.__id = 'B' + d.id; if (!x.app || x.app === 'USOINT') x.app = 'Rendicontazione progetti'; righe.push(x); }); }, function(e){ RG.errB = bkErr(e); }) : Promise.resolve();
     pA.then(function(){ return pB; }).then(function(){
+      var loc = rgLocali(da, fino); RG.nLoc = loc.length; righe = righe.concat(loc); RG.soloLoc = false;   /* rev 23 */
       righe.sort(function(x, y){ return rgMs(y.quando) - rgMs(x.quando); });
       RG.righe = righe; RG.caricato = true; RG.stato = ''; RG.aperte = {}; RG.conB = !!RG.colB; RG.rifai = false; rgDisegna(); if (RG.conB !== bkCollegato('B')) rgCarica();
     }, function(e){ RG.stato = ''; RG.caricato = false; RG.err = 'Non riesco a leggere il registro: ' + bkErr(e) + '. (Le regole del registro sono pubblicate in console?)'; rgDisegna(); });
@@ -885,7 +901,8 @@
       h += '<p>Per leggere il registro serve l’accesso dell’<b>amministratore</b> (' + bkEsc(BK_ADMIN) + '), lo stesso del «📦 Backup».' + (f.user ? ' Adesso in questo browser c’è un altro account.' : '') + '</p>';
       h += '<div class="rg-acc"><label>Password dell’amministratore<input id="rg-pw" type="password" autocomplete="current-password"></label><button class="bk-scar" id="rg-ok" type="button" onclick="rgAccedi()">&#128273; Collega</button></div>';
       if (f.err) h += '<p class="rg-ko">' + bkEsc(f.err) + '</p>';
-      el.innerHTML = h; document.getElementById('rg-excel').disabled = true; return;
+      if (!rgLocTutte().length){ el.innerHTML = h; document.getElementById('rg-excel').disabled = true; return; }
+      h += '<p class="rg-info">Intanto qui sotto c’è il registro di <b>Collaboratori</b>, che sta in questo browser e si legge senza accesso.</p>';   /* rev 23 */
     }
     var az = {}; RG.righe.forEach(function(x){ if (x.azione) az[x.azione] = 1; });
     h += '<div class="rg-filtri">' +
@@ -900,7 +917,7 @@
     if (RG.stato === 'leggo') h += '<p class="rg-info">Leggo il registro…</p>';
     else if (RG.caricato){
       var L = rgFiltrate();
-      h += '<div class="rg-info">' + bkPl(L.length, 'riga', 'righe') + (L.length !== RG.righe.length ? ' su ' + RG.righe.length : '') + ' dal ' + rgTxtD(RG.da) + ' al ' + rgTxtD(RG.a) + ' · progetto degli esterni' + (bkCollegato('B') ? ' e Rendicontazione progetti' : ' (Rendicontazione progetti non collegata: collegala dal «📦 Backup»)') +
+      h += '<div class="rg-info">' + bkPl(L.length, 'riga', 'righe') + (L.length !== RG.righe.length ? ' su ' + RG.righe.length : '') + ' dal ' + rgTxtD(RG.da) + ' al ' + rgTxtD(RG.a) + (RG.soloLoc ? ' · solo Collaboratori (registro di questo browser)' : ' · progetto degli esterni' + (bkCollegato('B') ? ' e Rendicontazione progetti' : ' (Rendicontazione progetti non collegata: collegala dal «📦 Backup»)') + (RG.nLoc ? ' · Collaboratori di questo browser: ' + bkPl(RG.nLoc, 'riga', 'righe') : '')) +
         (RG.righe.length >= RG_MAX ? ' · ⚠️ lette le ultime ' + RG_MAX + ': stringi il periodo' : '') + (L.length > RG_VEDI ? ' · si vedono le prime ' + RG_VEDI + ' (l’Excel le ha tutte)' : '') + '</div>';
       if (RG.errB) h += '<p class="rg-ko">Rendicontazione progetti: ' + bkEsc(RG.errB) + '</p>';
       if (!L.length) h += '<p class="er-vuoto">Nessuna modifica in questo periodo' + (RG.app || RG.azione || RG.cerca ? ' con questi filtri' : '') + '.</p>';

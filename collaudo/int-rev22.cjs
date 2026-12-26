@@ -36,7 +36,7 @@ function seme(conB, sessA) {
   const V = await apri('int21'); const b21 = await barra(V.page); const bt21 = await V.page.$$eval('nav.pulsanti button', bs => bs.map(x => x.innerText.trim()).join('|')); await V.ctx.close();
   let { ctx, page } = await apri('integrata');
   const b22 = await barra(page); const bt22 = await page.$$eval('nav.pulsanti button', bs => bs.map(x => x.innerText.trim()).join('|'));
-  c('G01', 'targhetta rev 22 e pulsante 📜 nella barra (sul computer solo il simbolo)', await page.textContent('.rev') + ' · ' + await page.innerText('#btn-registro'), /^rev 22 · 25dic26/.test(await page.textContent('.rev')) && (await page.innerText('#btn-registro')).trim() === '📜');
+  c('G01', 'targhetta rev 22 e pulsante 📜 nella barra (sul computer solo il simbolo)', await page.textContent('.rev') + ' · ' + await page.innerText('#btn-registro'), /^rev (2[2-9]|[3-9]\d) · /.test(await page.textContent('.rev'))   /* rev 22 o successiva */ && (await page.innerText('#btn-registro')).trim() === '📜');
   c('G02', 'barra alta come la rev 21, sei pulsanti uguali, fila che non scorre (1280)', JSON.stringify([b21, b22]), Math.abs(b21.h - b22.h) < 1 && !b22.sw && bt21 === bt22);
   const larghe = []; for (const w of [1300, 1380, 1440, 1700, 1920]) { await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(150); const x = await barra(page); larghe.push(w + ':' + x.h + (x.sw ? ' scorre' : '')); }
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -73,7 +73,7 @@ function seme(conB, sessA) {
   await page.fill('#rg-dal', '01/01/20'); await page.click('#rg-carica'); await aspetta(page);
   // Excel
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#rg-excel')]); const f = await dl.path(); const nome = dl.suggestedFilename();
-  c('E01', 'Excel: nome «Registro delle modifiche - ggmmmaa - rev22 - HH.MM.xlsx»', nome, /^Registro delle modifiche - \d{2}[a-z]{3}\d{2} - rev22 - \d{2}\.\d{2}\.xlsx$/.test(nome));
+  c('E01', 'Excel: nome «Registro delle modifiche - ggmmmaa - rev22 - HH.MM.xlsx»', nome, /^Registro delle modifiche - \d{2}[a-z]{3}\d{2} - rev(2[2-9]|[3-9]\d) - \d{2}\.\d{2}\.xlsx$/.test(nome));   /* rev 22 o successiva */
   c('E02', 'Excel scaricato', fs.statSync(f).size, fs.statSync(f).size > 4000);
   const scritt = await page.evaluate(() => (window.__fakefb && __fakefb.log || []).filter(o => /set|update|delete|batch|add/i.test(o.op)).length);
   c('S01', 'nessuna scrittura nel database', scritt, scritt === 0);
