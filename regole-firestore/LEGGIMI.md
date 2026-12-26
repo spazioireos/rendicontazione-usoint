@@ -8,7 +8,7 @@ la console non è un archivio. Le regole del progetto delle altre app (`spazio-i
 | File | Che cos'è |
 |---|---|
 | `regole-in-vigore-23dic26.rules` | Il testo **in vigore il 23/12/2026**, incollato in chat da Christian dalla console (copiato qui da Claude, identico). |
-| `regole-usoint-25dic26.rules` | **Da pubblicare** (Fase 2, registro delle modifiche): come prima `users/<uid>/kv` letto e scritto solo dal proprietario; in più `users/<uid>/registro` che il proprietario legge e a cui **aggiunge** righe (ora del server, il suo codice, campi controllati), senza poterle cambiare o cancellare. Provate sull'emulatore: `test-registro.mjs` con `USO=1` (repository di Fogli ore) **11/0**. |
+| `regole-usoint-25dic26.rules` | ✅ **Pubblicate** dal 26/12/2026 (Christian: «pubblicate»; il testo in console non è stato riletto da Claude). (Fase 2, registro delle modifiche): come prima `users/<uid>/kv` letto e scritto solo dal proprietario; in più `users/<uid>/registro` che il proprietario legge e a cui **aggiunge** righe (ora del server, il suo codice, campi controllati), senza poterle cambiare o cancellare. Provate sull'emulatore: `test-registro.mjs` con `USO=1` (repository di Fogli ore) **11/0**. |
 
 ## Che cosa dicono
 

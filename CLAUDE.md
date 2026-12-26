@@ -20,7 +20,7 @@ USOINT sta per **"uso interno"**.
   `rgDisegna`, `rgExcel`, `rgAccedi`, classi `rg-*`. Barra: la targhetta passa **sotto il titolo** e i pulsanti piccoli stanno in due righe (📦 Backup sopra, 📜 e 🩺 sotto;
   classe `tit-col`, griglia in `.rev-az`), così la fila dei sei pulsanti non scorre a 1280 · 1300 · 1380 · 1440 · 1700 · 1920px (barra 62px come prima; prima scorreva anche fra 1301
   e 1439px); sul telefono la barra è 25px più alta (targhetta sotto il titolo). I backup si leggono ora solo col riquadro del backup aperto (`bkAperto`). `BK_REV` rev22.
-  ⚠️ Diciture nuove, scritte da Claude: titolo, riga di spiegazione, etichette dei filtri, testi e avvisi del riquadro. ⚠️ Servono le regole `regole-25dic26.rules` pubblicate.
+  ⚠️ Diciture nuove, scritte da Claude: titolo, riga di spiegazione, etichette dei filtri, testi e avvisi del riquadro. Regole `regole-25dic26.rules` ✅ pubblicate da Christian in console il 26/12/2026 («pubblicate»; testo non riletto da Claude).
   **Provato**: `collaudo/int-rev22.cjs` **30/0** (confronto con la rev 21 in `/int21/`; finta Firebase). Batteria: `int-a01` 22 · `rev11` 17 · `rev14` 12 · `rev15` 19 · `rev16` 17 ·
   `rev17` 10 · `rev18` 37 · `rev19` 20 · `rev20` 11 · `ic-01-b5` 12 (attese aggiornate, non aggirate: `int-rev11` I02 «📦 Backup» a destra della targhetta, `int-rev14` 📜 escluso).
   🩺 **rev 21 (24/12/2026, Fase 1; Christian: «Prosegui con la Fase 1»)**: nella finestra «🩺 Errori» anche **Dipendenti** e **Rendicontazione progetti** passano da «non raccoglie
