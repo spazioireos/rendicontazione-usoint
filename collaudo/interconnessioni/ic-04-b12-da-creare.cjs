@@ -81,22 +81,18 @@ async function apriDip(ctx, cart) {
   const c = await apriCol(ctx, 'col');
   const box = c.locator('.ana-crea-box'); const tb = await box.innerText().catch(() => '');
   chk('B12-06', 'Anagrafiche', 'Collaboratori (copertina)', 'persone da creare', 'GIALLI SARA e VIOLA ELSA; NERI PIA no (c\'è già e si collega); ARCHIVIO no', tb.replace(/\s+/g, ' '),
-    /2<\/?b?>? ?persone|ci sono 2 persone/.test(tb.replace(/\s+/g, ' ')) && /Crea scheda GIALLI SARA/.test(tb) && /Crea scheda VIOLA ELSA/.test(tb) && !/NERI/.test(tb) && !/ARCHIVIO/.test(tb));
+    /Create da sole, da Anagrafiche, le schede di GIALLI SARA, VIOLA ELSA/.test(tb.replace(/\s+/g, ' ')) && (await c.locator('button.ana-crea').count()) === 0 && !/NERI/.test(tb) && !/ARCHIVIO/.test(tb));   /* rev 45: create da sole (Christian, 26/12/2026) */
   const neri = await c.evaluate(() => { const o = A.d.find(x => x.name === 'NERI PIA'); return o ? [o.anaId, o.anag.email].join(' · ') : ''; });
   chk('B12-07', 'Anagrafiche', 'Collaboratori', 'NERI PIA (già presente) collegata col nome', 'anaId A4 · email di Anagrafiche', neri, neri === 'A4 · pia.nuova@esempio.it');
-  await c.locator('button.ana-crea', { hasText: 'GIALLI SARA' }).click(); await K.attesa(300);
-  const nN = c.locator('#nN');
-  chk('B12-08', 'Collaboratori', 'Nuovo Operatore', 'modulo aperto dal pulsante', 'nome GIALLI SARA, bloccato; anno di oggi', [await nN.inputValue(), await nN.getAttribute('readonly'), await c.locator('#nYr').inputValue()].join(' · '),
-    (await nN.inputValue()) === 'GIALLI SARA' && (await nN.getAttribute('readonly')) !== null && (await c.locator('#nYr').inputValue()) === String(new Date().getFullYear()));
-  await c.fill('#nR', '22,50'); await c.locator('button', { hasText: /^Crea$/ }).click(); await K.attesa(800);
-  const gi = await c.evaluate(() => { const o = A.d.find(x => x.name === 'GIALLI SARA'); return o ? { anaId: o.anaId, cf: o.anag && o.anag.cf, email: o.anag && o.anag.email, rate: o.years[String(new Date().getFullYear())].default_rate, v: A.v } : null; });
-  chk('B12-09', 'Collaboratori (+ Crea scheda)', 'scheda', 'nuova scheda collegata', 'anaId A3, CF ed email di Anagrafiche, tariffa 22,5, scheda aperta', JSON.stringify(gi), gi && gi.anaId === 'A3' && gi.cf === 'GLLSRA90A41F205K' && gi.email === 'sara@esempio.it' && gi.rate === 22.5 && gi.v === 'sheet');
+  const gi = await c.evaluate(() => { const o = A.d.find(x => x.name === 'GIALLI SARA'); const y = String(new Date().getFullYear()); return o ? { anaId: o.anaId, cf: o.anag && o.anag.cf, email: o.anag && o.anag.email, rate: o.years[y] && o.years[y].default_rate } : null; });
+  chk('B12-08', 'Collaboratori (rev 45)', 'scheda', 'scheda di GIALLI SARA creata da sola', 'anno di oggi, tariffa di riserva 18', JSON.stringify(gi), gi && gi.rate === 18);
+  chk('B12-09', 'Collaboratori (rev 45)', 'scheda', 'nuova scheda collegata', 'anaId A3, CF ed email di Anagrafiche', JSON.stringify(gi), gi && gi.anaId === 'A3' && gi.cf === 'GLLSRA90A41F205K' && gi.email === 'sara@esempio.it');
   await c.evaluate(() => { sv(); }); await K.attesa(800);
   const lsC = await c.evaluate(() => JSON.parse(localStorage.getItem('spazioireos_opoc') || '[]').map(o => o.name + ':' + (o.anaId || '')).join(','));
-  chk('B12-10', 'Collaboratori (✔ Salva)', 'archivio del browser', 'scheda salvata', 'GIALLI SARA:A3 presente', lsC, /GIALLI SARA:A3/.test(lsC) && /NERI PIA:A4/.test(lsC));
+  chk('B12-10', 'Collaboratori (✔ Salva)', 'archivio del browser', 'schede salvate', 'GIALLI SARA:A3 e VIOLA ELSA presenti', lsC, /GIALLI SARA:A3/.test(lsC) && /VIOLA ELSA:/.test(lsC) && /NERI PIA:A4/.test(lsC));
   await c.evaluate(() => { A.v = 'cover'; render(); }); await K.attesa(300);
   const tb2 = await c.locator('.ana-crea-box').innerText().catch(() => '');
-  chk('B12-11', 'Collaboratori', 'copertina', 'dopo la creazione', 'resta solo VIOLA ELSA', tb2.replace(/\s+/g, ' '), /VIOLA ELSA/.test(tb2) && !/GIALLI/.test(tb2));
+  chk('B12-11', 'Collaboratori', 'copertina', 'dopo la creazione', 'nessun «+ Crea scheda»', tb2.replace(/\s+/g, ' '), (await c.locator('button.ana-crea').count()) === 0);
   /* nome sbloccato col pulsante normale: modulo come prima */
   await c.evaluate(() => { A.modal = 'newop'; render(); }); await K.attesa(200);
   chk('B12-12', 'Collaboratori', 'Nuovo Operatore', 'pulsante normale', 'nome vuoto e scrivibile come prima', [await c.locator('#nN').inputValue(), await c.locator('#nN').getAttribute('readonly')].join(' · '), (await c.locator('#nN').inputValue()) === '' && (await c.locator('#nN').getAttribute('readonly')) === null);
@@ -106,12 +102,12 @@ async function apriDip(ctx, cart) {
   const dp = await apriDip(ctx, 'dip');
   const db = await dp.locator('.ana-crea-box').innerText().catch(() => '');
   chk('B12-14', 'Anagrafiche', 'Dipendenti (Anagrafica)', 'persone da creare', 'VERDI LUCA da creare; BIANCHI ANNA «c\'è già» (stesso CF); ROSSI no; ARCHIVIO no', db.replace(/\s+/g, ' '),
-    /Crea scheda VERDI LUCA/.test(db) && /BIANCHI ANNA: c’è già «BIANCHI ANNA»/.test(db) && !/ROSSI/.test(db) && !/ARCHIVIO/.test(db) && (await dp.locator('button.ana-crea').count()) === 1);
-  await dp.locator('button.ana-crea', { hasText: 'VERDI LUCA' }).click(); await K.attesa(1200);
+    /Creata da sola, da Anagrafiche, la scheda di VERDI LUCA/.test(db) && /BIANCHI ANNA: c’è già «BIANCHI ANNA»/.test(db) && !/ROSSI/.test(db) && !/ARCHIVIO/.test(db) && (await dp.locator('button.ana-crea').count()) === 0);   /* ver254: creata da sola */
+  await dp.locator('.ana-wrap button', { hasText: 'VERDI LUCA' }).first().click(); await K.attesa(1200);
   await K.dipSalva(dp); await K.attesa(1000);
   const doc = (await K.dump(dp, FO))['report-ore-mensile/' + ADMIN_UID] || {};
   const ve = (doc.dipendenti || []).find(x => x.nome === 'VERDI LUCA') || {};
-  chk('B12-15', 'Dipendenti (+ Crea scheda, 💾)', 'documento', 'dipendente nuovo collegato', 'id A2, anaId A2, sigla VER1, CF ed email di Anagrafiche', [ve.id, ve.anaId, ve.sigla, (ve.ana || {}).cf, (ve.ana || {}).email].join(' · '),
+  chk('B12-15', 'Dipendenti (creata da sola, 💾)', 'documento', 'dipendente nuovo collegato', 'id A2, anaId A2, sigla VER1, CF ed email di Anagrafiche', [ve.id, ve.anaId, ve.sigla, (ve.ana || {}).cf, (ve.ana || {}).email].join(' · '),
     ve.id === 'A2' && ve.anaId === 'A2' && ve.sigla === 'VER1' && (ve.ana || {}).cf === 'VRDLCU85A01F205Q' && (ve.ana || {}).email === 'luca@esempio.it');
   const tSch = await K.testo(dp);
   chk('B12-16', 'Dipendenti', 'Anagrafica', 'scheda aperta con i dati grigi da Anagrafiche', 'riquadro «arrivano da Anagrafiche» di VERDI LUCA', /arrivano da Anagrafiche/.test(tSch) && /VERDI LUCA/.test(tSch), /arrivano da Anagrafiche/.test(tSch) && /VERDI LUCA/.test(tSch));
