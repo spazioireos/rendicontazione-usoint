@@ -41,6 +41,6 @@ Al banco comune la libreria è servita in `lib/gestionale-v1.js` (`prepara-comun
 
 Destinazioni: «esterni» (collection `registro` del progetto `spazio-ireos-foglio-ore`) e «usoint» (`users/<uid>/registro` del progetto `rendicontazione-usoint`).
 Le righe non si modificano e non si cancellano (regole `regole-25dic26.rules` di Fogli ore e `regole-usoint-25dic26.rules` di questo repository, pubblicate da Christian il 26/12/2026).
-**Chi la usa**: Anagrafiche rev 17, Titolari P.IVA rev 14 (su `main` dal 25/12/2026); sul ramo di lavoro Dipendenti ver254 e USOINT ver192; le legge la pagina integrata rev 22 («📜 Registro»).
+**Chi la usa**: Anagrafiche rev 17, Titolari P.IVA rev 14 (su `main` dal 25/12/2026); Dipendenti ver254 e USOINT ver192 (su `main` dal 26/12/2026); le legge la pagina integrata rev 22 («📜 Registro»).
 **Prove**: `collaudo/comune-v2.cjs` 31/0 (dentro anche la prova della v1 rifatta sulla v2: 25/0). Al banco: `lib/gestionale-v2.js`.
 

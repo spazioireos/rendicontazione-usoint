@@ -484,5 +484,6 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 ## Fase 2a (25/12/2026, sul ramo)
 `comune-v2.cjs` 31/0 (libreria v2, senza browser). `int-rev22.cjs` 30/0 (pagina integrata rev 22, visore «📜 Registro»; serve la copia della rev 21 in `comune/.banco/int21` fatta con `git show <rev 21>:integrata/index.html` + `localizza.py --integrata`). `int-rev11` I02 e `int-rev14` aggiornati alla barra nuova.
 
-## Fase 2b (26/12/2026, sul ramo)
+## Fase 2b (26/12/2026, su `main`)
 `uso-ver192.cjs` 10/0 (registro di USOINT; serve la copia della ver191 in `comune/.banco/uso191`). Batteria sulla ver192: `uso-a01-base` 36 · `budget` 41 · `riep` 48 · `dati` 33 · `graf` 50 · `uso-ver184` 21 · `ver186` 31 · `ver188` 16 · `ver189` 37 (resto: vedi esito sotto). Interconnessioni `ic-04-b12-da-creare.cjs` 25/0 con le attese della ver254 / rev 45 (schede create da sole). ⚠️ Gli script del banco comune vanno lanciati con l'uscita in un file e chiudendo il browser alla fine (`L.chiudi()`), altrimenti l'uscita su un tubo si perde.
+`int-rev21.cjs`: D01, D06, D09, U01, U03, U06, U09, I02 cercano la ver252 / ver191 / rev 21 scritte a mano e ora falliscono di proposito (le app sono ver254, ver192, rev 22 e usano la libreria v2); resta come storia.
