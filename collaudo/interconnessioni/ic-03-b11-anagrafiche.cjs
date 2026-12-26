@@ -91,8 +91,10 @@ const perNome = (o, n) => Object.values(o).filter(a => (a.cognome + ' ' + a.nome
   /* le scritture «batch» portano i percorsi dentro data: si aprono */
   const percorsi = K.scritture(opsAn).flatMap(o => o.op === 'batch' && Array.isArray(o.data) ? o.data.map(x => x.path) : [o.path]);
   const scrAnag = percorsi.filter(p => /^anagrafiche\//.test(p || ''));
-  const scrAltre = percorsi.filter(p => !/^anagrafiche\//.test(p || ''));
-  chk('B11-10', 'Anagrafiche', 'Dipendenti / Fogli ore (Firestore)', 'durante i due trasferimenti nessuna scrittura fuori da «anagrafiche»', '0 altrove, >0 in anagrafiche', 'altrove ' + scrAltre.length + ' · anagrafiche ' + scrAnag.length + ' ' + JSON.stringify(scrAltre.slice(0, 3)), scrAnag.length > 0 && scrAltre.length === 0);
+  // dalla Fase 2a (Anagrafiche rev 17) ogni salvataggio aggiunge righe nel registro delle modifiche: ammesse, contate a parte
+  const scrReg = percorsi.filter(p => /^registro\//.test(p || ''));
+  const scrAltre = percorsi.filter(p => !/^(anagrafiche|registro)\//.test(p || ''));
+  chk('B11-10', 'Anagrafiche', 'Dipendenti / Fogli ore (Firestore)', 'durante i due trasferimenti nessuna scrittura fuori da «anagrafiche»', '0 altrove, >0 in anagrafiche', 'altrove ' + scrAltre.length + ' · anagrafiche ' + scrAnag.length + ' · registro ' + scrReg.length + ' ' + JSON.stringify(scrAltre.slice(0, 3)), scrAnag.length > 0 && scrAltre.length === 0);
   const colDopo = await col.evaluate(() => localStorage.getItem('spazioireos_opoc'));
   chk('B11-11', 'Anagrafiche', 'Collaboratori (localStorage)', 'archivio di Collaboratori intatto', 'identico', colPrima === colDopo ? 'identico' : 'CAMBIATO', colPrima === colDopo);
 

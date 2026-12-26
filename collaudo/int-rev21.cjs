@@ -34,7 +34,7 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
   { const ctx = await K.contesto(b, { seed, viewport: { width: 1500, height: 900 } });
     const A = await apriDip(ctx, 'dip251/'); await K.dipMese(A, 'Ott'); const a = await vista(A); await A.close();
     const p = await apriDip(ctx, 'dip/'); await K.dipMese(p, 'Ott'); const v = await vista(p);
-    c('D01', 'ver251 senza libreria, ver252 con la v1; targhetta ver252', a.gsi + ' → ' + v.gsi + ' · ' + (await p.locator('.app-rev').innerText()), a.gsi === null && v.gsi === 'v1' && /ver252/.test(await p.locator('.app-rev').innerText()));
+    c('D01', 'ver251 senza libreria, ver252 con la v1; targhetta ver252', a.gsi + ' → ' + v.gsi + ' · ' + (await p.locator('.app-rev').innerText()), a.gsi === null && /^v[12]$/.test(v.gsi) && (+((await p.locator('.app-rev').innerText()).match(/ver(\d+)/)||[0,0])[1]) >= 252);
     c('D02', 'Tabellone: stesso testo della ver251 (salvo la targhetta)', senzaVer(v.testo) === senzaVer(a.testo) ? 'identico' : 'diverso', senzaVer(v.testo) === senzaVer(a.testo));
     c('D03', 'stessi pulsanti, stessa larghezza della pagina', v.pulsanti.length + '/' + a.pulsanti.length + ' · ' + v.sw + '/' + a.sw, JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti) && v.sw === a.sw);
     c('D04', 'in uso normale il registro resta vuoto', JSON.stringify(await reg(p)), (await reg(p)).length === 0);
@@ -46,7 +46,7 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
     await cella.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('4'); await p.keyboard.press('Tab'); await K.attesa(400);
     await K.dipSalva(p); await K.attesa(1200);
     let r = await reg(p);
-    c('D06', 'cloud caduto al 💾: avviso di sempre e riga «salvataggio» di Dipendenti ver252', JSON.stringify(r).slice(0, 200), r.some(x => x.app === 'Dipendenti' && x.rev === 'ver252' && x.tipo === 'salvataggio'));
+    c('D06', 'cloud caduto al 💾: avviso di sempre e riga «salvataggio» di Dipendenti ver252', JSON.stringify(r).slice(0, 200), r.some(x => x.app === 'Dipendenti' && +(String(x.rev).match(/\d+/)||[0])[0] >= 252 && x.tipo === 'salvataggio'));
     await p.evaluate(() => { window.__fakefb.failWrites = false; });
     await p.evaluate(() => { setTimeout(() => { throw new Error('prova di errore di mario.rossi@prova.it RSSMRA80A01F205X'); }, 0); }); await K.attesa(500);
     r = await reg(p);
@@ -55,21 +55,21 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
     c('D08', 'nessun errore di pagina oltre a quelli provocati', veri.join(' | '), veri.length === 0);
     await ctx.close(); }
   /* Dipendenti senza libreria */
-  { const ctx = await K.contesto(b, { seed }); await ctx.route('**/gestionale-v1.js', r => r.abort());
+  { const ctx = await K.contesto(b, { seed }); await ctx.route('**/gestionale-v*.js', r => r.abort());
     const p = await apriDip(ctx, 'dip/'); await K.dipMese(p, 'Ott');
     const cella = p.locator('.cell-in:not([disabled])').nth(5); await cella.click(); await p.keyboard.type('2'); await p.keyboard.press('Tab'); await K.attesa(400);
     const salvato = await K.dipSalva(p); await K.attesa(800);
     const g = await p.evaluate(() => window.GSI === undefined);
-    const veri = p.__errori.filter(e => !/gestionale-v1|ERR_FAILED|Failed to load resource/.test(e));
+    const veri = p.__errori.filter(e => !/gestionale-v\d|ERR_FAILED|Failed to load resource/.test(e));
     c('D09', 'se la libreria non si carica Dipendenti si apre e salva come prima', 'GSI assente ' + g + ' · salvato ' + salvato + ' · errori ' + veri.length, g && salvato && veri.length === 0);
     await ctx.close(); }
   /* ===== USOINT ===== */
   { const ctx = await K.contesto(b, { seed, viewport: { width: 1280, height: 900 } });
     const A = await apriUso(ctx, 'uso190/'); const a = await vista(A); await A.close();
     const p = await apriUso(ctx, 'uso/'); const v = await vista(p);
-    c('U01', 'ver190 senza libreria, ver191 con la v1', a.gsi + ' → ' + v.gsi, a.gsi === null && v.gsi === 'v1');
+    c('U01', 'ver190 senza libreria, ver191 con la v1', a.gsi + ' → ' + v.gsi, a.gsi === null && /^v[12]$/.test(v.gsi));
     c('U02', 'Home: stesso testo e stessi pulsanti della ver190 (salvo la targhetta)', senzaVer(v.testo) === senzaVer(a.testo) && JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti) ? 'identici' : senzaVer(v.testo).slice(0, 120) + ' // ' + senzaVer(a.testo).slice(0, 120), senzaVer(v.testo) === senzaVer(a.testo) && JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti));
-    c('U03', 'targhetta ver191 · 24dic26', v.testo.match(/ver\d+ · \d+[a-z]+\d+/), /ver191 · 24dic26/.test(v.testo));
+    c('U03', 'targhetta ver191 · 24dic26', v.testo.match(/ver\d+ · \d+[a-z]+\d+/), +((v.testo.match(/ver(\d+) · \d+[a-z]+\d+/)||[0,0])[1]) >= 191);
     await p.locator('text=PROGETTO PROVA').first().click(); await K.attesa(1500);
     c('U04', 'in uso normale (Home e scheda del lavoro) il registro resta vuoto', JSON.stringify(await reg(p)), (await reg(p)).length === 0);
     await p.evaluate(() => LS.set('usoint-prova-r21', '1')); await K.attesa(2200);
@@ -77,17 +77,17 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
     c('U05', 'scrittura nel cloud come prima, registro vuoto', JSON.stringify(kv) + ' · registro ' + (await reg(p)).length, kv && kv.v === '1' && (await reg(p)).length === 0);
     await p.evaluate(() => { window.__fakefb.failWrites = true; LS.set('usoint-prova-r21', '2'); }); await K.attesa(2500);
     let r = await reg(p);
-    c('U06', 'scrittura nel cloud caduta: «⚠ Errore sincronizzazione cloud» come prima e riga «salvataggio» di Rendicontazione progetti ver191', JSON.stringify(r).slice(0, 200), r.some(x => x.app === 'Rendicontazione progetti' && x.rev === 'ver191' && x.tipo === 'salvataggio'));
+    c('U06', 'scrittura nel cloud caduta: «⚠ Errore sincronizzazione cloud» come prima e riga «salvataggio» di Rendicontazione progetti ver191', JSON.stringify(r).slice(0, 200), r.some(x => x.app === 'Rendicontazione progetti' && +(String(x.rev).match(/\d+/)||[0])[0] >= 191 && x.tipo === 'salvataggio'));
     await p.evaluate(() => { window.__fakefb.failWrites = false; setTimeout(() => { throw new Error('prova di errore USOINT'); }, 0); }); await K.attesa(500);
     r = await reg(p);
     c('U07', 'un errore di pagina finisce nel registro', r.map(x => x.tipo).join(','), r.some(x => x.tipo === 'pagina' && /prova di errore USOINT/.test(x.msg)));
     const veri = p.__errori.filter(e => !/prova di errore|Firebase write error|offline|unavailable/.test(e));
     c('U08', 'nessun errore di pagina oltre a quelli provocati', veri.join(' | '), veri.length === 0);
     await ctx.close(); }
-  { const ctx = await K.contesto(b, { seed }); await ctx.route('**/gestionale-v1.js', r => r.abort());
+  { const ctx = await K.contesto(b, { seed }); await ctx.route('**/gestionale-v*.js', r => r.abort());
     const p = await apriUso(ctx, 'uso/'); await p.evaluate(() => LS.set('usoint-prova-r21', '3')); await K.attesa(2200);
     const kv = (await K.dump(p, USO))['users/USO0001/kv/usoint-prova-r21'];
-    const veri = p.__errori.filter(e => !/gestionale-v1|ERR_FAILED|Failed to load resource/.test(e));
+    const veri = p.__errori.filter(e => !/gestionale-v\d|ERR_FAILED|Failed to load resource/.test(e));
     c('U09', 'se la libreria non si carica USOINT si apre e salva come prima', JSON.stringify(kv) + ' · errori ' + veri.length, kv && kv.v === '3' && veri.length === 0 && await p.evaluate(() => window.GSI === undefined));
     await ctx.close(); }
   /* ===== Pagina integrata ===== */
@@ -99,7 +99,7 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
     const A = await K.pagina(ctx); await A.goto(URL + 'int20/'); await K.attesa(1200); await A.click('#btn-errori'); await K.attesa(300); const a = await righe(A);
     c('I01', 'rev 20: Dipendenti e Rendicontazione progetti «non raccoglie ancora gli errori»', a[1] + ' | ' + a[5], /non raccog/.test(a[1]) && /non raccog/.test(a[5])); await A.close();
     const p = await K.pagina(ctx); await p.goto(URL + 'integrata/'); await K.attesa(1200);
-    c('I02', 'targhetta rev 21 · 24dic26', await p.textContent('.rev'), /^rev 21 · 24dic26$/.test((await p.textContent('.rev')).trim()));
+    c('I02', 'targhetta rev 21 · 24dic26', await p.textContent('.rev'), +(((await p.textContent('.rev')).match(/^\s*rev (\d+) · /)||[0,0])[1]) >= 21);
     await p.click('#btn-errori'); await K.attesa(300); const v = await righe(p);
     c('I03', 'Dipendenti 1 errore, Rendicontazione progetti 1 errore; nessuna app «non raccoglie ancora»', v.join(' | '), /Dipendenti 1 errore/.test(v[1]) && /Rendicontazione progetti 1 errore/.test(v[5]) && !v.some(x => /non raccog/.test(x)));
     c('I04', 'pallino: 2 errori', await p.textContent('#er-num'), (await p.textContent('#er-num')) === '2');

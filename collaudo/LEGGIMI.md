@@ -492,3 +492,14 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
 - `int-rev23.cjs` **13/0** (confronto con la rev 22 in `/int22/`).
 - Batteria pagina integrata a zero falliti: `int-a01` 22 · `rev11` 17 · `rev14` 12 · `rev15` 19 · `rev16` 17 · `rev17` 10 · `rev18` 37 · `rev19` 20 · `rev20` 11 · `rev22` 30; interconnessioni `ic-01-b5` 12 · `ic-04-b12` 25 · `ic-01-b7` 10.
   ⚠️ Attese aggiornate, non aggirate: `int-rev20` N06 (libreria v1 o v2), `int-rev22` G01/E01 (revisione 22 o successiva), `ic-01-b7` (la coda `spazioireos_registro_attesa` della libreria v2 è comune a Dipendenti e USOINT dalla Fase 2b: era già rossa prima di questa versione; la pagina integrata legge `spazioireos_opoc_registro`).
+
+## Collaudo integrato del 26/12/2026 (dopo la Fase 2), banco comune 8340 + Dipendenti 8300 + emulatore Firestore
+- Nuovo `interconnessioni/ic-05-b13-registro.cjs` **11/0** (tre cicli indipendenti, 11/0 ciascuno): Fogli ore rev 49 (la lavoratrice chiude
+  novembre, l'amministratore blocca il mese) → Dipendenti ver254 (💾 con una cella cambiata; un 💾 senza modifiche non aggiunge righe) →
+  Collaboratori rev 46 (✔ Salva, registro nel browser) → pagina integrata rev 23 «📜»: le quattro righe una volta ciascuna, con nomi e prima → dopo,
+  la riga d'informazione con le righe di Collaboratori, il filtro «App», nessuna riga in attesa, 0 errori di pagina.
+- Attese aggiornate, non aggirate: `int-rev21.cjs` (D01, D06, D09, U01, U03, U06, U09, I02: versione 252/191/21 o successiva, libreria v1 o v2,
+  si blocca `gestionale-v*.js`) ora **24/0**; `ic-03-b11-anagrafiche.cjs` B11-10 (dalla Fase 2a ogni salvataggio di Anagrafiche aggiunge righe in
+  `registro/`: ammesse e contate a parte; fuori da `anagrafiche/` e `registro/` ancora 0) ora **18/0**.
+- Regole (`regole-25dic26.rules`, emulatore): `test-regole` 60/60 · `test-23dic26` 21/0 · `test-anagrafiche` 30/0 · `test-registro` 22/0;
+  `regole-usoint-25dic26.rules` con `USO=1` 11/0.
