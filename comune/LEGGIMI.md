@@ -53,6 +53,6 @@ Con la v2, due riprova partite insieme sulla stessa coda (due schede che rientra
 quelle prese da meno di 60 s; alla fine rilegge la coda e toglie **solo** le righe arrivate (le righe aggiunte nel frattempo, anche da altre app, restano);
 alle non arrivate toglie il segno. Se la pagina si chiude a metà, dopo 60 s la riga si rimanda (meglio una riga in più che una persa). Le righe scritte
 dalla v2 (senza `k`) ricevono il segno alla prima riprova: v2 e v3 possono convivere nello stesso browser (ogni app ha la sua destinazione).
-**Chi la usa**: Dipendenti ver255 (sul ramo di lavoro dal 27/12/2026, non ancora su `main`). Le altre app restano sulla v2 finché non passano una alla volta:
+**Chi la usa**: Dipendenti ver255 (su `main` dal 27/12/2026, insieme alla v3: «Nu\*»). Le altre app restano sulla v2 finché non passano una alla volta:
 prima la v3 su `main`, poi ogni app. ⚠️ Finché un'app resta sulla v2 il doppio invio resta possibile per quell'app (Fogli ore: misurato).
 **Prove**: `collaudo/comune-v3.cjs` 17/0 (dentro anche la prova della v2, e quindi della v1, rifatta sulla v3: 31/0). Al banco: `lib/gestionale-v3.js`.
