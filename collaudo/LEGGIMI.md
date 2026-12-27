@@ -528,7 +528,7 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
   `comune/.banco/dip254`. Attesa aggiornata, non aggirata: `int-rev21` D01/U01 (libreria v1, v2 o v3). Esiti delle prove sulla ver255 in
   `ore-mensili-dipendenti/collaudo/LEGGIMI.md`.
 
-## USOINT ver193 (27/12/2026, sul ramo di lavoro): libreria comune v3
+## USOINT ver193 (27/12/2026, su `main`): libreria comune v3
 
 Unica modifica: Rendicontazione progetti carica `comune/v3/gestionale.js` al posto della v2 (riprova senza doppioni, B14-C7).
 Banco comune 8340, copia congelata della ver192 in `comune/.banco/uso192` (`localizza.py`).
