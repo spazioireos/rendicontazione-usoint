@@ -148,7 +148,7 @@ async function ciclo(browser, n) {
   for (let n = 1; n <= 3; n++) await ciclo(browser, n);
 
   /* C7 — due «riprova» insieme sulla stessa coda (due schede che rientrano nello stesso momento). Si prova in Dipendenti (dalla ver255 usa la
-     libreria comune v3); in Fogli ore (ancora v2 finché non passa alla v3) si stampa solo, come informazione. */
+     libreria comune v3); in Fogli ore si controlla dalla rev 50 (v3); con la v2 si stampa solo, come informazione. */
   const { seed, ls } = semina(9);
   const ctx = await K.contesto(browser, { seed, ls });
   const prova = async (pag) => pag.evaluate(async () => {
@@ -166,7 +166,10 @@ async function ciclo(browser, n) {
   chk('B14-C7', 'Dipendenti · libreria comune (GSI.registro.riprova)', 'registro (cloud)', 'due riprova contemporanee della stessa coda di 2 righe: ognuna arriva una volta', '2 righe nel cloud · coda 0',
     JSON.stringify(esito), esito.nel_cloud === 2 && esito.coda === 0);
   const pf = await K.pagina(ctx); await K.loginFO(pf, ADMIN); await K.attesa(1200);
-  console.log('   INFO B14-C7-FO (Fogli ore, libreria ' + await pf.evaluate(() => GSI.versione) + '): ' + JSON.stringify(await prova(pf)));
+  const libFO = await pf.evaluate(() => GSI.versione), esFO = await prova(pf);
+  if (libFO === 'v2') console.log('   INFO B14-C7-FO (Fogli ore, libreria v2): ' + JSON.stringify(esFO));
+  else chk('B14-C7-FO', 'Fogli ore · libreria comune (GSI.registro.riprova)', 'registro (cloud)', 'due riprova contemporanee della stessa coda di 2 righe: ognuna arriva una volta (dalla rev 50, libreria v3)', '2 righe nel cloud · coda 0',
+    JSON.stringify(esFO), esFO.nel_cloud === 2 && esFO.coda === 0);
   await ctx.close(); await browser.close();
   K.riepilogo('ic-06-b14-contratti');
 })().catch(e => { console.error(e); process.exit(1); });
