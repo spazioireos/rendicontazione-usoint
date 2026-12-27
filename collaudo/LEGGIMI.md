@@ -503,3 +503,22 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
   `registro/`: ammesse e contate a parte; fuori da `anagrafiche/` e `registro/` ancora 0) ora **18/0**.
 - Regole (`regole-25dic26.rules`, emulatore): `test-regole` 60/60 · `test-23dic26` 21/0 · `test-anagrafiche` 30/0 · `test-registro` 22/0;
   `regole-usoint-25dic26.rules` con `USO=1` 11/0.
+
+## Collaudo integrato del 27/12/2026 (stesse versioni del 26/12, Skill di collaudo con le sezioni 4.1-4.11 e 7A)
+- Codice delle app identico al 26/12 (cambiati solo i CLAUDE.md, §10.10). Batteria rieseguita: 118 script, **2.690 superati, 4 falliti** (tutti in
+  `ic-06-b14`, qui sotto). `fo-rev47` si è fermato una volta a fine prova («dialog.accept: Target page … has been closed», con P01-P13 tutti OK):
+  rilanciato da solo **21/0** (difetto dello script sotto carico, non dell'app).
+- Flussi critici ripetuti tre volte (cicli indipendenti): `ic-01-b10-chiusura` 26/0, `ic-01-b2-residui` 16/0 (+1 non verificato come sempre),
+  `ic-01-b3-dip-uso` 22/0, `ic-04-b12-da-creare` 25/0, `ic-05-b13-registro` 11/0, uguali in tutti e tre i cicli.
+- Nuovo `interconnessioni/ic-06-b14-contratti.cjs` (tre cicli + una prova a parte): contratto delle righe del registro (solo i campi ammessi dalle
+  regole, dei tipi giusti, niente segreti; in Collaboratori id unici e data ISO), doppio clic su «Autorizzo e chiudo» di Fogli ore (UNA riga),
+  ✔ Salva ×2 di Collaboratori (UNA riga), registro rifiutato in Dipendenti (dati salvati, riga in attesa, avviso, poi UNA riga «scritta in ritardo»),
+  «📜» che conta cloud + browser senza doppioni: **24 superati**. **4 falliti, ripetibili**:
+  - B14-n-C2 (×3): doppio clic sul 💾 di Dipendenti → il dato si salva bene ma il registro riceve **due** righe «modifica Tabellone» uguali
+    (misurato anche con `dblclick()` di Playwright: 2 righe; con 120 ms fra i due clic: 1 riga). Dipendenti non ha un segno «salvataggio in corso»
+    (Anagrafiche e Titolari sì; Rendicontazione progetti con doppio clic: 1 riga).
+  - B14-C7: due `GSI.registro.riprova` contemporanee sulla stessa coda (libreria v2) scrivono **due volte** ogni riga in attesa (4 invece di 2).
+- Tempi di apertura al banco (3 prove, mediana, con la batteria in corso): Fogli ore 0,14 s · Collaboratori 0,14 s · Anagrafiche 0,08 s ·
+  Titolari 0,07 s · Dipendenti 3,5 s · Rendicontazione progetti 4,1 s · pagina integrata 3,8 s (apre Dipendenti). Le due app React pagano la
+  compilazione di Babel nel browser.
+- Regole (emulatore): `test-regole` 60/60 · `test-23dic26` 21/0 · `test-anagrafiche` 30/0 · `test-registro` 22/0 · USOINT 11/0.
