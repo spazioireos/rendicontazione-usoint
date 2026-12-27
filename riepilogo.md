@@ -26,7 +26,7 @@ Uso amministrativo di Christian; Fogli ore è usata anche dagli operatori estern
 | **Collaboratori** (Operatori occasionali) | `ore-e-importi-collaboratori` | rev 46 · 26dic26 | JS vanilla ES5 | **browser** (`spazioireos_opoc*`) + backup su Google Drive | PIN locale; login amministratore Firebase in sola lettura |
 | **Titolari P.IVA** | `titolari-p.iva` | rev 14 · 25dic26 | JS vanilla ES5 (build) | Firebase, `incarichiPiva`, `allegatiPiva` (+ `parti`, `registro`) | solo amministratore |
 | **Fogli ore** (gli esterni compilano) | `spazioireos-foglio-ore` | rev 50 · 27dic26 | JS con template string | Firebase, `users`, `timesheets`, `lightsheets`, `svccaps`, `caps`, `locks`, `residui` | registrazione aperta, ruoli admin/worker/editor/viewer/disabled |
-| **Rendicontazione progetti (USOINT)** | `rendicontazione-usoint` | ver192 · 26dic26 | React minificato + Babel | Firebase `rendicontazione-usoint`, `users/{uid}/kv/*` | e-mail e password |
+| **Rendicontazione progetti (USOINT)** | `rendicontazione-usoint` | ver193 · 27dic26 sul ramo di lavoro (su `main` la ver192) | React minificato + Babel | Firebase `rendicontazione-usoint`, `users/{uid}/kv/*` | e-mail e password |
 
 ⚠️ I nomi dei repository non corrispondono in modo intuitivo al contenuto. Ogni versione è visibile nella targhetta dell'app.
 

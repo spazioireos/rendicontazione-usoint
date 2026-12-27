@@ -527,3 +527,17 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
   si stampa come informazione e dà ancora 4 righe. Al banco: `lib/gestionale-v3.js` (`prepara-comune.sh`, `localizza.py`), copia congelata della ver254 in
   `comune/.banco/dip254`. Attesa aggiornata, non aggirata: `int-rev21` D01/U01 (libreria v1, v2 o v3). Esiti delle prove sulla ver255 in
   `ore-mensili-dipendenti/collaudo/LEGGIMI.md`.
+
+## USOINT ver193 (27/12/2026, sul ramo di lavoro): libreria comune v3
+
+Unica modifica: Rendicontazione progetti carica `comune/v3/gestionale.js` al posto della v2 (riprova senza doppioni, B14-C7).
+Banco comune 8340, copia congelata della ver192 in `comune/.banco/uso192` (`localizza.py`).
+
+| Script | Esito |
+|---|---|
+| `uso-ver193` | **14/0** (ver192: due riprova insieme → 4 righe; ver193: 2 in tre cicli; ordine dei lavori e 💾 con una riga e rev ver193; registro rifiutato → in attesa → una riga sola; riga della v2; senza libreria; 1280 e 390px identici; 0 errori) |
+| `uso-a01-base` · `budget` · `riep` · `dati` · `graf` | 36 · 41 · 48 · 33 · 50, zero falliti |
+| `uso-cess` · `uso-ver186` · `187` · `188` · `189` · `190` · `192` | 16 · 31 · 22 · 16 · 37 · 27 · 10, zero falliti |
+| `int-a01-integrata` · `int-rev23` | 22 · 13, zero falliti |
+
+⚠️ Attesa aggiornata, non aggirata: `uso-ver192` blocca `gestionale-v*.js` (prima solo la v2). ⚠️ Non verificato con Firebase vero.

@@ -10,7 +10,7 @@ function kv() {
 }
 async function apri(app, opz) {
   const { ctx } = await L.contesto(Object.assign({ kv: kv() }, opz || {})); const T = await L.pagina(ctx);
-  if (opz && opz.senzaLib) await ctx.route('**/lib/gestionale-v2.js', r => r.abort());
+  if (opz && opz.senzaLib) await ctx.route('**/lib/gestionale-v*.js', r => r.abort());
   await T.page.setViewportSize({ width: 1280, height: 900 });
   await T.page.goto(L.BASE + app + '/index.html'); await T.page.waitForFunction(() => /I tuoi Progetti/.test(document.body.innerText), null, { timeout: 30000 });
   await L.aspetta(T, 400); return { ctx, T };
