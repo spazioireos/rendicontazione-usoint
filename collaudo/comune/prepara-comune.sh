@@ -42,6 +42,7 @@ cp "$N/jspdf-autotable/dist/jspdf.plugin.autotable.min.js" "$B/lib/autotable.js"
 cp "$QUI/fakefb.js"                                   "$B/lib/fakefb.js"
 cp "$USO/comune/v1/gestionale.js"                    "$B/lib/gestionale-v1.js"  # libreria comune v1 (23/12/2026)
 cp "$USO/comune/v2/gestionale.js"                    "$B/lib/gestionale-v2.js"  # libreria comune v2, registro (25/12/2026)
+cp "$USO/comune/v3/gestionale.js"                    "$B/lib/gestionale-v3.js"  # libreria comune v3, riprova senza doppioni (27/12/2026)
 
 echo "fo:";        python3 "$QUI/localizza.py" "$FO/index.html"  "$B/fo/index.html"
 echo "col:";       python3 "$QUI/localizza.py" "$COL/index.html" "$B/col/index.html"

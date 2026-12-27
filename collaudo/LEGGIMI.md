@@ -522,3 +522,8 @@ Riquadro «📦 Backup» con i dati del cloud (finta Firebase, due progetti), il
   Titolari 0,07 s · Dipendenti 3,5 s · Rendicontazione progetti 4,1 s · pagina integrata 3,8 s (apre Dipendenti). Le due app React pagano la
   compilazione di Babel nel browser.
 - Regole (emulatore): `test-regole` 60/60 · `test-23dic26` 21/0 · `test-anagrafiche` 30/0 · `test-registro` 22/0 · USOINT 11/0.
+- **Correzioni A e B (stesso giorno, Christian: «Nu\*»)**: libreria comune **v3** (`comune/v3/gestionale.js`, `comune-v3.cjs` 17/0) e Dipendenti
+  **ver255** (`ver255.cjs` 10/0). `ic-06-b14` ora **28/0**: B14-C2 una riga in tre cicli; B14-C7 si prova in Dipendenti (v3: 2 righe); in Fogli ore (ancora v2)
+  si stampa come informazione e dà ancora 4 righe. Al banco: `lib/gestionale-v3.js` (`prepara-comune.sh`, `localizza.py`), copia congelata della ver254 in
+  `comune/.banco/dip254`. Attesa aggiornata, non aggirata: `int-rev21` D01/U01 (libreria v1, v2 o v3). Esiti delle prove sulla ver255 in
+  `ore-mensili-dipendenti/collaudo/LEGGIMI.md`.

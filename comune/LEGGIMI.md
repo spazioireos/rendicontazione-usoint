@@ -44,3 +44,15 @@ Le righe non si modificano e non si cancellano (regole `regole-25dic26.rules` di
 **Chi la usa**: Anagrafiche rev 17, Titolari P.IVA rev 14 (su `main` dal 25/12/2026); Dipendenti ver254 e USOINT ver192 (su `main` dal 26/12/2026); Fogli ore rev 49 e Collaboratori rev 46 (su `main` dal 26/12/2026; Collaboratori usa solo `differenze`: il suo registro sta nel browser); le legge la pagina integrata rev 22 («📜 Registro»).
 **Prove**: `collaudo/comune-v2.cjs` 31/0 (dentro anche la prova della v1 rifatta sulla v2: 25/0). Al banco: `lib/gestionale-v2.js`.
 
+
+## v3 (27/12/2026: riprova senza doppioni; collaudo del 27/12, B14-C7; Christian: «Nu*»)
+
+`comune/v3/gestionale.js` = la v2 **identica** (`versione: "v3"`) salvo `GSI.registro.riprova` e il segno `k` sulle righe in attesa.
+Con la v2, due riprova partite insieme sulla stessa coda (due schede che rientrano nello stesso momento, oppure due salvataggi di fila) mandavano
+**due volte** ogni riga in attesa (misurato: 4 righe invece di 2). La v3 segna ogni riga «presa» (ora in millisecondi) **prima** di spedirla e salta
+quelle prese da meno di 60 s; alla fine rilegge la coda e toglie **solo** le righe arrivate (le righe aggiunte nel frattempo, anche da altre app, restano);
+alle non arrivate toglie il segno. Se la pagina si chiude a metà, dopo 60 s la riga si rimanda (meglio una riga in più che una persa). Le righe scritte
+dalla v2 (senza `k`) ricevono il segno alla prima riprova: v2 e v3 possono convivere nello stesso browser (ogni app ha la sua destinazione).
+**Chi la usa**: Dipendenti ver255 (sul ramo di lavoro dal 27/12/2026, non ancora su `main`). Le altre app restano sulla v2 finché non passano una alla volta:
+prima la v3 su `main`, poi ogni app. ⚠️ Finché un'app resta sulla v2 il doppio invio resta possibile per quell'app (Fogli ore: misurato).
+**Prove**: `collaudo/comune-v3.cjs` 17/0 (dentro anche la prova della v2, e quindi della v1, rifatta sulla v3: 31/0). Al banco: `lib/gestionale-v3.js`.

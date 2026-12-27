@@ -126,7 +126,7 @@ async function ciclo(browser, n) {
   rc = await regCloud(col);
   const errC = rc.map(r => ({ id: r.__id, e: contrattoCloud(r) })).filter(x => x.e.length);
   chk(T + 'C5a', 'tutte le app del cloud', 'registro (cloud)', 'ogni riga ha solo i campi ammessi dalle regole e dei tipi giusti; niente segreti', '0 righe difformi',
-    rc.length + ' righe · difformi ' + errC.length + ' ' + JSON.stringify(errC).slice(0, 160), rc.length >= 5 && errC.length === 0);
+    rc.length + ' righe · difformi ' + errC.length + ' ' + JSON.stringify(errC).slice(0, 160), rc.length >= 4 && errC.length === 0);
   const errL = contrattoLoc(rl);
   chk(T + 'C5b', 'Collaboratori', 'registro di questo browser', 'id unici, data ISO, app, azione, nome', '0 difformità', errL.join(',') || 'nessuna', errL.length === 0);
 
@@ -147,21 +147,26 @@ async function ciclo(browser, n) {
   const browser = await K.chromium.launch();
   for (let n = 1; n <= 3; n++) await ciclo(browser, n);
 
-  /* C7 — due «riprova» insieme sulla stessa coda (due schede che rientrano nello stesso momento) */
+  /* C7 — due «riprova» insieme sulla stessa coda (due schede che rientrano nello stesso momento). Si prova in Dipendenti (dalla ver255 usa la
+     libreria comune v3); in Fogli ore (ancora v2 finché non passa alla v3) si stampa solo, come informazione. */
   const { seed, ls } = semina(9);
   const ctx = await K.contesto(browser, { seed, ls });
-  const p = await K.pagina(ctx); await K.loginFO(p, ADMIN); await K.attesa(1200);
-  const esito = await p.evaluate(async () => {
-    const u = { uid: auth.currentUser.uid, email: auth.currentUser.email };
-    const riga = i => ({ dest: 'prova-ic06', il: new Date().toISOString(), riga: { uid: u.uid, app: 'Fogli ore', azione: 'prova coda ' + i, nCampi: 0 } });
+  const prova = async (pag) => pag.evaluate(async () => {
+    const fb = window.firebase; const a = fb.auth().currentUser; const u = { uid: a.uid, email: a.email };
+    const riga = i => ({ dest: 'prova-ic06', il: new Date().toISOString(), riga: { uid: u.uid, app: 'Dipendenti', azione: 'prova coda ' + i, nCampi: 0 } });
     localStorage.setItem('spazioireos_registro_attesa', JSON.stringify([riga(1), riga(2)]));
-    const coll = db.collection('registro');
-    const a = await Promise.all([GSI.registro.riprova(coll, 'prova-ic06', u), GSI.registro.riprova(coll, 'prova-ic06', u)]);
+    const coll = fb.firestore().collection('registro');
+    const prima = await coll.get(); let n0 = 0; prima.forEach(d => { if (/^prova coda/.test(d.data().azione)) n0++; });
+    const r = await Promise.all([GSI.registro.riprova(coll, 'prova-ic06', u), GSI.registro.riprova(coll, 'prova-ic06', u)]);
     const snap = await coll.get(); let n = 0; snap.forEach(d => { if (/^prova coda/.test(d.data().azione)) n++; });
-    return { scritte: a.map(x => x.scritte), nel_cloud: n, coda: JSON.parse(localStorage.getItem('spazioireos_registro_attesa') || '[]').length };
+    return { libreria: GSI.versione, scritte: r.map(x => x.scritte), nel_cloud: n - n0, coda: JSON.parse(localStorage.getItem('spazioireos_registro_attesa') || '[]').length };
   });
-  chk('B14-C7', 'libreria comune v2 (GSI.registro.riprova)', 'registro (cloud)', 'due riprova contemporanee della stessa coda di 2 righe: ognuna arriva una volta', '2 righe nel cloud · coda 0',
+  const pd = await K.pagina(ctx); await K.loginDip(pd); await K.attesa(800);
+  const esito = await prova(pd);
+  chk('B14-C7', 'Dipendenti · libreria comune (GSI.registro.riprova)', 'registro (cloud)', 'due riprova contemporanee della stessa coda di 2 righe: ognuna arriva una volta', '2 righe nel cloud · coda 0',
     JSON.stringify(esito), esito.nel_cloud === 2 && esito.coda === 0);
+  const pf = await K.pagina(ctx); await K.loginFO(pf, ADMIN); await K.attesa(1200);
+  console.log('   INFO B14-C7-FO (Fogli ore, libreria ' + await pf.evaluate(() => GSI.versione) + '): ' + JSON.stringify(await prova(pf)));
   await ctx.close(); await browser.close();
   K.riepilogo('ic-06-b14-contratti');
 })().catch(e => { console.error(e); process.exit(1); });

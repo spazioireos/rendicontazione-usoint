@@ -34,7 +34,7 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
   { const ctx = await K.contesto(b, { seed, viewport: { width: 1500, height: 900 } });
     const A = await apriDip(ctx, 'dip251/'); await K.dipMese(A, 'Ott'); const a = await vista(A); await A.close();
     const p = await apriDip(ctx, 'dip/'); await K.dipMese(p, 'Ott'); const v = await vista(p);
-    c('D01', 'ver251 senza libreria, ver252 con la v1; targhetta ver252', a.gsi + ' → ' + v.gsi + ' · ' + (await p.locator('.app-rev').innerText()), a.gsi === null && /^v[12]$/.test(v.gsi) && (+((await p.locator('.app-rev').innerText()).match(/ver(\d+)/)||[0,0])[1]) >= 252);
+    c('D01', 'ver251 senza libreria, ver252 con la v1; targhetta ver252', a.gsi + ' → ' + v.gsi + ' · ' + (await p.locator('.app-rev').innerText()), a.gsi === null && /^v[123]$/.test(v.gsi) && (+((await p.locator('.app-rev').innerText()).match(/ver(\d+)/)||[0,0])[1]) >= 252);
     c('D02', 'Tabellone: stesso testo della ver251 (salvo la targhetta)', senzaVer(v.testo) === senzaVer(a.testo) ? 'identico' : 'diverso', senzaVer(v.testo) === senzaVer(a.testo));
     c('D03', 'stessi pulsanti, stessa larghezza della pagina', v.pulsanti.length + '/' + a.pulsanti.length + ' · ' + v.sw + '/' + a.sw, JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti) && v.sw === a.sw);
     c('D04', 'in uso normale il registro resta vuoto', JSON.stringify(await reg(p)), (await reg(p)).length === 0);
@@ -67,7 +67,7 @@ const vista = p => p.evaluate(() => ({ testo: document.body.innerText, pulsanti:
   { const ctx = await K.contesto(b, { seed, viewport: { width: 1280, height: 900 } });
     const A = await apriUso(ctx, 'uso190/'); const a = await vista(A); await A.close();
     const p = await apriUso(ctx, 'uso/'); const v = await vista(p);
-    c('U01', 'ver190 senza libreria, ver191 con la v1', a.gsi + ' → ' + v.gsi, a.gsi === null && /^v[12]$/.test(v.gsi));
+    c('U01', 'ver190 senza libreria, ver191 con la v1', a.gsi + ' → ' + v.gsi, a.gsi === null && /^v[123]$/.test(v.gsi));
     c('U02', 'Home: stesso testo e stessi pulsanti della ver190 (salvo la targhetta)', senzaVer(v.testo) === senzaVer(a.testo) && JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti) ? 'identici' : senzaVer(v.testo).slice(0, 120) + ' // ' + senzaVer(a.testo).slice(0, 120), senzaVer(v.testo) === senzaVer(a.testo) && JSON.stringify(v.pulsanti) === JSON.stringify(a.pulsanti));
     c('U03', 'targhetta ver191 · 24dic26', v.testo.match(/ver\d+ · \d+[a-z]+\d+/), +((v.testo.match(/ver(\d+) · \d+[a-z]+\d+/)||[0,0])[1]) >= 191);
     await p.locator('text=PROGETTO PROVA').first().click(); await K.attesa(1500);
