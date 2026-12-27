@@ -2956,6 +2956,15 @@ Strumento: **ExcelJS 4.4.0** caricata solo al clic, modulo comune `xa4Report`/`x
 scrivono le impostazioni di stampa). Testo completo nel §10.9 dei `CLAUDE.md`. Primo report: Fogli ore rev 37; gli altri
 Excel delle app si adeguano uno per uno («tutto»).
 
+**Verifica d'impatto e tracciabilità dei flussi** (Christian, 27/12/2026: «Sì, anche nei CLAUDE.md»): prima di ogni modifica Claude
+compila una scheda d'impatto su **tutti** i repository (chi usa l'elemento, dipendenze anche indirette, processi che possono cambiare,
+verifiche da ripetere, compatibilità con dati salvati, backup e versioni in uso); impatto trasversale solo con nulla osta; ogni flusso fra
+app si ricostruisce dall'origine alla destinazione (scritto → trasmesso → ricevuto → abbinato → elaborato → salvato → mostrato) per dire
+dove si è interrotto. Testo completo nel §10.10 dei `CLAUDE.md` (in Anagrafiche e Titolari P.IVA un rimando). Stesse regole nella
+sezione 16 della Skill **`collauda-gestionale-integrato` versione 2** (27/12/2026): le 15 sezioni di prima intatte, controlli d'impatto
+richiamati dentro di esse, nome uniformato su `collauda-gestionale-integrato` (scelta di Christian: «Voglio "collauda"»). Collaudo
+integrato del 26/12/2026 dopo la Fase 2: 2.471 controlli superati, 0 falliti (dettaglio in `collaudo/LEGGIMI.md`).
+
 ---
 
 ## 8. `CLAUDE.md`: le istruzioni dentro ogni app
