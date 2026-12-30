@@ -33,7 +33,7 @@ const ERR = [
   const fr = p.frames().find(f => /\/col\//.test(f.url()));
   if (fr) { const pin = await fr.$('#pinInput'); if (pin) { await pin.fill('123456'); await fr.click('.pin-btn'); await fr.waitForTimeout(300); } }
   const gsi = fr ? await fr.evaluate(() => window.GSI && GSI.versione) : null;
-  c('N06', 'Collaboratori nel riquadro ha la libreria v1 (dalla rev 46 la v2)', String(gsi), gsi === 'v1' || gsi === 'v2');   /* attesa aggiornata, non aggirata */
+  c('N06', 'Collaboratori nel riquadro ha la libreria comune (v1; dalla rev 46 la v2; dalla rev 47 la v3)', String(gsi), gsi === 'v1' || gsi === 'v2' || gsi === 'v3');   /* attesa aggiornata, non aggirata (30/12/2026: Collaboratori rev 47 usa la v3) */
   if (fr) await fr.evaluate(() => { setTimeout(() => { throw new Error('errore di prova dal riquadro'); }, 0); });
   await p.waitForTimeout(800);
   c('N07', 'errore nato in Collaboratori dentro la pagina: il pallino passa da 2 a 3', await p.textContent('#er-num'), (await p.textContent('#er-num')) === '3');

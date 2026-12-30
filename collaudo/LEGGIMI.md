@@ -541,3 +541,23 @@ Banco comune 8340, copia congelata della ver192 in `comune/.banco/uso192` (`loca
 | `int-a01-integrata` · `int-rev23` | 22 · 13, zero falliti |
 
 ⚠️ Attesa aggiornata, non aggirata: `uso-ver192` blocca `gestionale-v*.js` (prima solo la v2). ⚠️ Non verificato con Firebase vero.
+
+## Collaudo integrato del 30/12/2026 (Fogli ore rev 50 · Collaboratori rev 47 · Dipendenti ver259 · USOINT ver193 · Anagrafiche rev 18 · Titolari P.IVA rev 15 · pagina integrata rev 23 · tutte con la libreria comune v3)
+- Banchi: `bash collaudo/comune/prepara-comune.sh 8340` e, in Dipendenti, `python3 collaudo/rigenera.py` (porta 8300). Online = `main` per tutte e sei le app,
+  la pagina integrata e `comune/v3/gestionale.js` (controllato scaricando le pagine pubblicate).
+- Batteria: 115 script (più i cicli), **2.814 controlli superati, 0 falliti, 5 parziali, 4 non verificati**, gli stessi di sempre: `ic-01-b1` B1-10 e
+  `ic-01-b4` B4-09 (le letture si rifanno dopo 5 minuti), `ic-01-b2` B2-15 (la finta Firebase non applica le regole: vedi emulatore), `col-a01-dati`
+  (Google Drive vero), più i 3 parziali di `ic-07-b15` (uno per ciclo, qui sotto). `cf-indip`: 4.000 codici fiscali, 0 differenze.
+- Flussi critici in tre cicli indipendenti, uguali: `ic-01-b10` 26/0 · `ic-01-b2` 16/0 (+1 NV) · `ic-01-b3` 22/0 · `ic-04-b12` 25/0 · `ic-05-b13` 11/0 ·
+  `ic-06-b14` **29/0** (B14-C7 ora controllato anche in Fogli ore, che usa la v3) · `ic-07-b15` 11/0 + 1 parziale.
+- Nuovo `interconnessioni/ic-07-b15-ferie.cjs`: prospetto ferie INVENTATO di Paghe Infinity (`ore-mensili-dipendenti/collaudo/out/ferie-prova-infinity.pdf`)
+  → Dipendenti «📎 Carica prospetto ferie» → «✔ Inserisci» (nel cloud niente finché non si preme 💾) → 💾 → `report-ore-mensile` (39,49 gg / 143,77 h ·
+  0,33 / 2,11 · 0 / 0) → una riga «modifica dipendente» per persona nel registro → stesso file di nuovo: niente scritto, 💾 spento → Anagrafiche cambia
+  l'indirizzo: arriva in Dipendenti e il residuo ferie resta → «⬇ Backup» con il residuo → «📜» della pagina integrata. Il banco comune non serve
+  pdf.js: la prova lo prende dagli strumenti di Dipendenti (stessa versione 3.11.174). **Parziale B15-06**: nel registro i campi del residuo ferie si
+  chiamano «Anagrafica — ferieAnni[1].id», «… .anno», «… .ferieGG», «… .permH» (etichette tecniche, compare l'identificativo interno della riga).
+- Attesa aggiornata, non aggirata: `int-rev20` N06 (Collaboratori ha la libreria v1, v2 o v3: dalla rev 47 la v3) → 11/0.
+- Regole (emulatore, `regole-25dic26.rules`): `test-regole` 60/60 · `test-23dic26` 21/0 · `test-anagrafiche` 30/0 · `test-registro` 22/0; USOINT 11/0.
+- Tempi di apertura (banco, 3 prove, mediana): Fogli ore 0,16 s · Collaboratori 0,17 s · Anagrafiche 0,08 s · Titolari 0,07 s · Dipendenti 4,3 s
+  (ver255 3,7 s nella stessa prova: +30 KB di codice da compilare con Babel) · Rendicontazione progetti 4,2 s · pagina integrata 4,7 s (apre Dipendenti).
+- ⚠️ Non verificato: Firebase vero, Google Drive vero, telefoni veri, un prospetto ferie di Paghe Infinity diverso da quello di dicembre 2025.
