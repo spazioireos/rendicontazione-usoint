@@ -22,7 +22,7 @@ Uso amministrativo di Christian; Fogli ore è usata anche dagli operatori estern
 |---|---|---|---|---|---|
 | **Pagina integrata** | `rendicontazione-usoint` (cartella `integrata/`) | rev 23 · 26dic26 (registro delle modifiche, anche di Collaboratori) | HTML + JS | nessuno proprio | nessuno |
 | **Anagrafiche** (fonte unica delle persone) | `anagrafiche` | rev 18 · 27dic26 | JS vanilla (`testa.html` + `corpo.js`, `bash build.sh`) | Firebase `spazio-ireos-foglio-ore`, `anagrafiche` (+ `registro`) | solo amministratore |
-| **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver262 · 01gen27 (su `main`) | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
+| **Dipendenti** (Report Ore mensile) | `ore-mensili-dipendenti` | ver263 · 01gen27 (ramo; su `main` ver262) | React + Babel nel browser | Firebase, documento `report-ore-mensile/{uid}` (campi al PRIMO livello) | solo amministratore |
 | **Collaboratori** (Operatori occasionali) | `ore-e-importi-collaboratori` | rev 47 · 27dic26 | JS vanilla ES5 | **browser** (`spazioireos_opoc*`) + backup su Google Drive | PIN locale; login amministratore Firebase in sola lettura |
 | **Titolari P.IVA** | `titolari-p.iva` | rev 15 · 27dic26 | JS vanilla ES5 (build) | Firebase, `incarichiPiva`, `allegatiPiva` (+ `parti`, `registro`) | solo amministratore |
 | **Fogli ore** (gli esterni compilano) | `spazioireos-foglio-ore` | rev 50 · 27dic26 | JS con template string | Firebase, `users`, `timesheets`, `lightsheets`, `svccaps`, `caps`, `locks`, `residui` | registrazione aperta, ruoli admin/worker/editor/viewer/disabled |
